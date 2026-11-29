@@ -93,8 +93,10 @@ The schema, helpers, and RLS policies live in the repo under `supabase/migration
    | 6 | `20240101000050_helpers_and_views.sql` | `regenerate_hearts`, `xp_on_local_date`, leaderboard view |
    | 7 | `20240101000060_rls.sql` | **Row Level Security** policies on every table |
    | 8 | `20240101000070_storage.sql` | `audio` and `avatars` buckets and path-scoped storage policies |
+   | 9 | `20240101000080_grants.sql` | `USAGE` on `public`, plus table, sequence, and routine privileges for `anon`, `authenticated`, and `service_role`. Safe to run again. |
 
 4. For each file: paste the entire file → click **Run** → confirm “Success.” If a file errors, stop and fix it before continuing (later files depend on earlier tables).
+   File 9 must run after the tables exist. Creating them as `postgres` through the session pooler does not grant `anon`, `authenticated`, or `service_role`, and `content/import.py` then fails with `permission denied for table languages` (`42501`). Row visibility is still enforced by RLS. If you already applied these grants by hand, run the file anyway: it does not error the second time.
 5. Confirm the signup trigger is installed **after** `wallets` and `streaks` exist (the migration order above already does this).
 6. You do not need the Supabase CLI for this manual path. If you later install the CLI, `supabase db push` can replace the paste-and-run loop, but it is optional.
 

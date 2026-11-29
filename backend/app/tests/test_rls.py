@@ -50,6 +50,18 @@ def test_learners_cannot_read_exercise_payloads_or_write_wallets():
     assert "for insert" not in wallet
 
 
+def test_api_roles_are_granted_after_rls():
+    grants = (MIGRATIONS / "20240101000080_grants.sql").read_text(encoding="utf-8")
+    folded = grants.lower()
+    assert "grant usage on schema public to anon, authenticated, service_role;" in folded
+    assert "grant all privileges on all tables in schema public to anon, authenticated, service_role;" in folded
+    assert "grant all privileges on all sequences in schema public to anon, authenticated, service_role;" in folded
+    assert "grant all privileges on all routines in schema public to anon, authenticated, service_role;" in folded
+    assert "alter default privileges for role postgres in schema public" in folded
+    for kind in ("tables", "sequences", "routines"):
+        assert f"grant all privileges on {kind} to anon, authenticated, service_role;" in folded
+
+
 def test_letter_mastery_is_created_after_profiles():
     profiles = (MIGRATIONS / "20240101000030_profiles_and_progress.sql").read_text(encoding="utf-8")
     lexemes = (MIGRATIONS / "20240101000020_lexemes.sql").read_text(encoding="utf-8")
