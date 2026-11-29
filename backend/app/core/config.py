@@ -32,9 +32,12 @@ class Settings(BaseSettings):
     streak_freeze_max: int = 2
     daily_goal_default: int = 20
 
-    tts_provider: str = "none"
+    # Bodhan Indic-Speak is the Sanskrit provider. Google and Azure remain
+    # available, but their public catalogs only have Hindi voices.
+    tts_provider: str = "bodhan"
     tts_api_key: str = ""
-    tts_language: str = ""
+    bodhan_api_key: str = ""
+    tts_language: str = "sa"
     tts_voice: str = ""
     tts_azure_region: str = ""
     tts_audio_bucket: str = "audio"

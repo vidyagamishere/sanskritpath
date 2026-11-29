@@ -1,4 +1,7 @@
-/** Play a cached clip, or fall back to Web Speech Hindi (hi-IN). */
+/**
+ * Play a cached MP3, or fall back to Web Speech Hindi (hi-IN).
+ * Bodhan Indic-Speak has no speed parameter, so Slow uses playbackRate 0.75.
+ */
 
 export interface SpeakRequest {
   text?: string | null;

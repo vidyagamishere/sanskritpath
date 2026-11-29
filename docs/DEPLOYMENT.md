@@ -35,14 +35,15 @@ Do not set `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_JWT_SECRET`, or `TTS_API_KEY` 
 | `GEMS_STREAK_FREEZE_COST` | `10` |
 | `STREAK_FREEZE_MAX` | `2` |
 | `DAILY_GOAL_DEFAULT` | `20` |
-| `TTS_PROVIDER` | `none`, `google`, or `azure` |
-| `TTS_API_KEY` | server only |
-| `TTS_LANGUAGE` | `hi-IN`, or `sa-IN` when a Sanskrit voice exists |
-| `TTS_VOICE` | `hi-IN-Wavenet-A` or `hi-IN-MadhurNeural`, or a `sa-IN` voice |
+| `TTS_PROVIDER` | `bodhan` (default). Also `google`, `azure`, or `none` |
+| `BODHAN_API_KEY` | server only. Required for Bodhan Indic-Speak |
+| `TTS_API_KEY` | Google or Azure key. Not used by Bodhan. Those providers only have Hindi voices |
+| `TTS_LANGUAGE` | `sa` for Bodhan. `hi-IN` for Google or Azure |
+| `TTS_VOICE` | `Bharati` or `Aryaman` for Bodhan. `hi-IN-Wavenet-A` or `hi-IN-MadhurNeural` for the Hindi providers |
 | `TTS_AZURE_REGION` | `eastus` if Azure |
 | `TTS_AUDIO_BUCKET` | `audio` |
-| `TTS_SPEAKING_RATE` | `0.92` |
-| `TTS_SLOW_RATE` | `0.75` |
+| `TTS_SPEAKING_RATE` | `0.92` (Google and Azure only) |
+| `TTS_SLOW_RATE` | `0.75` (Google and Azure slow clips). Bodhan slow replay is client `playbackRate` 0.75 |
 | `LOG_LEVEL` | `INFO` |
 | `SENTRY_DSN` | optional |
 
@@ -55,7 +56,7 @@ Railway sets `PORT`. Start command: `uvicorn app.main:app --host 0.0.0.0 --port 
 3. Deploy Vercel with `VITE_API_BASE_URL` set to that URL.
 4. Add the Vercel origin to Supabase redirect URLs and Railway `CORS_ORIGINS`.
 5. From a laptop that has the service role: `python content/import.py --course sa-en --env local` (point `backend/.env` at production only for that import, and do not commit it).
-6. Optionally `python backend/scripts/pregenerate_audio.py --course sa-en`.
+6. Estimate, then generate, Bodhan audio from a laptop that has `BODHAN_API_KEY` and the service role: `python backend/scripts/pregenerate_audio.py --course sa-en --dry-run`, then the same command without `--dry-run`. Railway needs `ffmpeg` (set in `backend/nixpacks.toml` and the Dockerfile) so WAV responses can be stored as MP3. `lameenc` is the fallback encoder.
 
 Production branch is `main`. Require the CI workflow on `main` before merging; this repo documents that recommendation and does not change GitHub branch-protection settings by itself.
 

@@ -1,3 +1,8 @@
+# ffmpeg converts Bodhan's 24 kHz WAV to MP3. lameenc is installed via pip
+# and encodes the same WAV if the ffmpeg binary is missing at runtime.
+[phases.setup]
+aptPkgs = ["...", "ffmpeg"]
+
 [variables]
 NIXPACKS_PYTHON_VERSION = "3.12"
 
