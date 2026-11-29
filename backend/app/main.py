@@ -298,10 +298,10 @@ def _admin_routes(app: FastAPI, prefix: str) -> None:
 
     @app.post(f"{prefix}/admin/audio/tts")
     def admin_tts(body: dict, request: Request, user: dict = Depends(staff_user)):
-        from app.services.tts import TTSError, ensure_audio
+        from app.services.tts import TTSError, ensure_audio, provider_name
 
         settings = request.app.state.settings
-        if (settings.tts_provider or "none").lower() == "none":
+        if provider_name(settings) == "none":
             raise AppError("TTS_PROVIDER is none. Set a provider before generating audio.", "tts_disabled", 501)
         try:
             url = ensure_audio(get_store(request), settings, audio_key=str(body["audio_key"]), text=str(body["text"]))

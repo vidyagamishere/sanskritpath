@@ -47,13 +47,14 @@ The owner’s full spec is in [docs/BUILD_PROMPT.md](docs/BUILD_PROMPT.md). Supa
    python content/import.py --course sa-en --env local
    ```
 
-10. Optional audio generation (needs `TTS_PROVIDER` and the service role):
+10. Audio generation. Bodhan Indic-Speak is the Sanskrit voice. Put `BODHAN_API_KEY` in `backend/.env` (`TTS_PROVIDER=bodhan`, `TTS_VOICE=Bharati` or `Aryaman`, `TTS_LANGUAGE=sa`) and the service role, then:
 
     ```bash
+    python backend/scripts/pregenerate_audio.py --course sa-en --dry-run
     python backend/scripts/pregenerate_audio.py --course sa-en
     ```
 
-    With `TTS_PROVIDER=none` the script does nothing and the browser speaks with Web Speech `hi-IN`.
+    `--dry-run` prints character counts and an estimate at Rs 6 per 10,000 characters. It does not call the API. A real run retries rate limits with backoff and stores MP3s in the Supabase `audio` bucket. Google and Azure remain available, but they only have Hindi voices. With `TTS_PROVIDER=none` the script does nothing and the browser speaks with Web Speech `hi-IN`. Slow replay of a Bodhan clip uses the browser playback rate, because Indic-Speak has no speed parameter.
 
 11. Tests:
 

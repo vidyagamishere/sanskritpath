@@ -35,7 +35,7 @@ exercises:
       explanation: {en: "अ is the short a, as in alone. आ holds the same sound longer."}
 ```
 
-`audio_key` must exist in `content/courses/sa-en/audio_keys.yaml`. Put the Devanagari to speak in `text_sa`. `python backend/scripts/pregenerate_audio.py --course sa-en` uploads an MP3 and stores `audio_url`.
+`audio_key` must exist in `content/courses/sa-en/audio_keys.yaml`. Put the Devanagari to speak in `text_sa`. `python backend/scripts/pregenerate_audio.py --course sa-en --dry-run` estimates characters and cost at about Rs 6 per 10,000 characters. The same command without `--dry-run` calls Bodhan Indic-Speak (Sanskrit voice Bharati or Aryaman), converts the WAV to MP3, and stores `audio_url`. Google and Azure can still fill the bucket, but they only have Hindi voices.
 
 Tag a minimal pair with `minimal_pair` and `sounds_similar`. Tag a greeting with `conversation`. Tag a “find this letter in a word” item with `find-letter`. Put `lexeme:<slug>` on an exercise, or list `lexemes` on the lesson, so a completed lesson creates review cards.
 

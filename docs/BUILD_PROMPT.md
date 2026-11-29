@@ -25,7 +25,7 @@ These are owner decisions. Do not reopen them, and do not contradict them elsewh
 | No source credits | **Do not add credits or attribution** in the app, README, YAML, or about page for learnsanskrit.org, Samskrita Bharati, Dr. Vishwas, or the handwriting sheets. Because the learnsanskrit.org guide is **CC BY 4.0** (attribution is required if it is adapted), the only compliant way to honor “no credits” is to **write original content and not adapt that guide**. |
 | Grammar depth | Do not put the entire 462-page reference grammar on the skill path. Later chapters can be optional or Phase 2+. |
 | Handwriting sheets | Use only as a model for an original tracing UI. Do not redistribute the PDF. |
-| Pronunciation | Every akshara, word, and sentence has a play button and a slow replay. Letters autoplay the first time they are introduced. Each letter shows IAST, a plain-English approximation, its articulation (guttural, palatal, cerebral, dental, labial), and short/long plus aspirated/unaspirated contrasts. A pluggable backend TTS (Google Cloud `hi-IN`, or `sa-IN` when that voice exists; Azure with `TTS_LANGUAGE`, including `sa-IN`) caches MP3s in the Supabase `audio` bucket. If no file exists, the browser speaks with the Web Speech API, language `hi-IN`. |
+| Pronunciation | Every akshara, word, and sentence has a play button and a slow replay. Letters autoplay the first time they are introduced. Each letter shows IAST, a plain-English approximation, its articulation (guttural, palatal, cerebral, dental, labial), and short/long plus aspirated/unaspirated contrasts. The default TTS provider is Bodhan Indic-Speak (`TTS_PROVIDER=bodhan`, Sanskrit voices Bharati and Aryaman, `TTS_LANGUAGE=sa`). It returns 24 kHz WAV, which the backend converts to MP3 and caches in the Supabase `audio` bucket. Google Cloud TTS and Azure Speech remain available, but they only have Hindi voices. If no file exists, the browser speaks with the Web Speech API, language `hi-IN`. Slow replay of a Bodhan clip uses client `playbackRate` 0.75 because the speech API has no speed parameter. |
 
 ---
 
@@ -462,11 +462,11 @@ Crown levels 2–5 on grammar skills reuse the same patterns with less scaffoldi
 - Every Sanskrit prompt, option, and lexeme should have an audio URL.
 - **v1 strategy (implement both, prefer recorded):**
   1. **Pre-recorded clips** stored in Supabase Storage (bucket `audio`) or a CDN, referenced by `audio_key`. Seed a small set of real recordings if available; otherwise generate high-quality TTS at import time and store the files.
-  2. **TTS fallback:** a backend or import-time job using a Sanskrit-capable or Indic TTS (evaluate services such as Google Cloud TTS with an Indic voice, Azure, or an open model). Document the provider in env vars. Cache generated files in Storage so lessons never call TTS in the request path for known items.
+  2. **TTS fallback:** a backend or import-time job. Bodhan Indic-Speak is the Sanskrit provider (`BODHAN_API_KEY`, voice Bharati or Aryaman, language `sa`). Google Cloud TTS and Azure Speech are optional and only have Hindi voices. Cache generated MP3s in Storage so lessons never call TTS in the request path for known items.
 - Playback: tap-to-replay, auto-play on listen exercises (respect `prefers-reduced-motion` and a user “auto-play audio” setting; default auto-play ON for listen exercises).
 - Slow-play (0.75×) button on listen exercises.
 - Do not block lesson completion if a single audio file 404s; show a visible “audio unavailable” state and log it.
-- **Pronunciation (owner addendum).** Every vowel, consonant, mātrā, anusvāra, visarga, and seeded conjunct, plus every word and sentence, has Play and Slow (0.75×). A letter exercise flagged `introduce` autoplays while that sign is still unseen. The guide on the exercise shows IAST, an English approximation such as “ā as in father”, the articulation point, and the short/long or aspirated/unaspirated contrast. `script_units.audio_url`, `lexemes.audio_url`, and `exercises.audio_url` store the cached clip. `python backend/scripts/pregenerate_audio.py --course sa-en` fills them. Listen-and-pick (`listen_choice`), listen-and-type (`listen_type`), and minimal-pair drills (क/ख, त/ट, स/श/ष) are part of the seed. New env vars: `TTS_LANGUAGE`, `TTS_AZURE_REGION`, `TTS_AUDIO_BUCKET`, `TTS_SPEAKING_RATE`, `TTS_SLOW_RATE`, alongside `TTS_PROVIDER`, `TTS_API_KEY`, and `TTS_VOICE`.
+- **Pronunciation (owner addendum).** Every vowel, consonant, mātrā, anusvāra, visarga, and seeded conjunct, plus every word and sentence, has Play and Slow (0.75×). A letter exercise flagged `introduce` autoplays while that sign is still unseen. The guide on the exercise shows IAST, an English approximation such as “ā as in father”, the articulation point, and the short/long or aspirated/unaspirated contrast. `script_units.audio_url`, `lexemes.audio_url`, and `exercises.audio_url` store the cached clip. `python backend/scripts/pregenerate_audio.py --course sa-en` fills them from Bodhan Indic-Speak (WAV converted to MP3). `--dry-run` estimates character counts and cost at about Rs 6 per 10,000 characters and does not call the API. Retries use exponential backoff. Listen-and-pick (`listen_choice`), listen-and-type (`listen_type`), and minimal-pair drills (क/ख, त/ट, स/श/ष) are part of the seed. Env vars: `TTS_PROVIDER=bodhan`, `BODHAN_API_KEY`, `TTS_LANGUAGE=sa`, `TTS_VOICE` (`Bharati` or `Aryaman`), `TTS_AUDIO_BUCKET`, plus `TTS_API_KEY`, `TTS_AZURE_REGION`, `TTS_SPEAKING_RATE`, and `TTS_SLOW_RATE` for the Hindi-only Google and Azure providers. Bodhan has no speed parameter, so Slow uses client `playbackRate`.
 
 ### 3.6 Devanagari input and keyboard
 
@@ -811,7 +811,7 @@ create table public.media_assets (
   path          text not null,
   duration_ms   int,
   license       text,
-  source        text,                      -- 'recorded' | 'tts:google' | etc.
+  source        text,                      -- 'recorded' | 'tts:bodhan:Bharati' | 'tts:google' | etc.
   created_at    timestamptz not null default now()
 );
 
@@ -2089,9 +2089,11 @@ Vite bakes `VITE_*` in at **build** time. After any change, trigger a **Redeploy
 | `GEMS_STREAK_FREEZE_COST` | `10` | |
 | `STREAK_FREEZE_MAX` | `2` | |
 | `DAILY_GOAL_DEFAULT` | `20` | |
-| `TTS_PROVIDER` | `none` until you add a key | Then `google` / `azure` / etc. |
-| `TTS_API_KEY` | if used | Server only. |
-| `TTS_VOICE` | if used | |
+| `TTS_PROVIDER` | `bodhan` | Recommended Sanskrit provider. `google` and `azure` only have Hindi voices. `none` uses Web Speech `hi-IN`. |
+| `BODHAN_API_KEY` | Bodhan secret | Server only. |
+| `TTS_API_KEY` | if Google or Azure | Server only. Not used by Bodhan. |
+| `TTS_LANGUAGE` | `sa` | Bodhan. Use `hi-IN` for Google or Azure. |
+| `TTS_VOICE` | `Bharati` | Or `Aryaman`. Hindi providers use `hi-IN-Wavenet-A` or `hi-IN-MadhurNeural`. |
 | `LOG_LEVEL` | `INFO` | |
 | `SENTRY_DSN` | optional | |
 
@@ -2185,7 +2187,7 @@ python content/import.py --course sa-en --dry-run
 2. **Vercel** — already connected to that GitHub account. Frontend hosting and `VITE_*` project env vars.
 3. **Railway** — connect with the same GitHub account. Backend hosting and server env vars.
 4. **Supabase** — owner creates manually (see §14.2 and `SUPABASE_SETUP.md`).
-5. **Optional:** a TTS provider account (Google Cloud, Azure, or similar) if recorded audio is not fully supplied.
+5. **Bodhan** — Indic-Speak account and `BODHAN_API_KEY` for Sanskrit audio (Bharati, Aryaman). Google Cloud TTS and Azure Speech are optional and only have Hindi voices.
 6. **Optional:** a custom domain + DNS.
 
 No payment integration is required for MVP. Hosting plans may still require the owner’s billing on Vercel/Railway/Supabase.
@@ -2224,9 +2226,11 @@ GEMS_STREAK_FREEZE_COST=10
 STREAK_FREEZE_MAX=2
 DAILY_GOAL_DEFAULT=20
 
-TTS_PROVIDER=none                      # none | google | azure | openai
-TTS_API_KEY=
-TTS_VOICE=
+TTS_PROVIDER=bodhan                    # bodhan | google | azure | none
+BODHAN_API_KEY=                        # Indic-Speak. Sanskrit voices only
+TTS_API_KEY=                           # Google or Azure. Those catalogs only have Hindi voices
+TTS_LANGUAGE=sa                        # Bodhan: sa. Google/Azure: hi-IN
+TTS_VOICE=Bharati                      # Bharati (F) or Aryaman (M). Hindi: hi-IN-Wavenet-A / hi-IN-MadhurNeural
 
 LOG_LEVEL=INFO
 SENTRY_DSN=                            # optional

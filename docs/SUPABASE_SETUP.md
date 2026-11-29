@@ -223,14 +223,15 @@ Vite bakes `VITE_*` in at **build** time. After any change, trigger a **Redeploy
 | `GEMS_STREAK_FREEZE_COST` | `10` | |
 | `STREAK_FREEZE_MAX` | `2` | |
 | `DAILY_GOAL_DEFAULT` | `20` | |
-| `TTS_PROVIDER` | `none` until you add a key | Then `google` or `azure`. |
-| `TTS_API_KEY` | if used | Server only. Google API key, or Azure Speech key. |
-| `TTS_LANGUAGE` | `hi-IN` to start | Google: `hi-IN` (Devanagari). Pass `sa-IN` only if your project has a Sanskrit voice. Azure: set `sa-IN` together with a real `sa-IN` voice name; otherwise the adapter uses the voice’s own locale. |
-| `TTS_VOICE` | empty uses the default | Google default `hi-IN-Wavenet-A`. Azure default `hi-IN-MadhurNeural`. Set a `sa-IN-…` voice when your Speech resource lists one. |
+| `TTS_PROVIDER` | `bodhan` | Recommended. `google` and `azure` only have Hindi voices. `none` leaves speaking to Web Speech `hi-IN`. |
+| `BODHAN_API_KEY` | Bodhan secret | Server only. Required when `TTS_PROVIDER=bodhan`. |
+| `TTS_API_KEY` | if Google or Azure | Server only. Not used by Bodhan. |
+| `TTS_LANGUAGE` | `sa` | Bodhan Sanskrit. For Google or Azure set `hi-IN`; those catalogs only have Hindi voices. |
+| `TTS_VOICE` | `Bharati` | Bodhan female voice. `Aryaman` is the male Sanskrit voice. Google default `hi-IN-Wavenet-A`. Azure default `hi-IN-MadhurNeural`. |
 | `TTS_AZURE_REGION` | `eastus` when using Azure | Required for `TTS_PROVIDER=azure`. |
-| `TTS_AUDIO_BUCKET` | `audio` | Supabase Storage bucket for cached MP3s. |
-| `TTS_SPEAKING_RATE` | `0.92` | Normal lesson audio. |
-| `TTS_SLOW_RATE` | `0.75` | Slow replay generated only if you call the provider with `slow=true`. The player can also slow a cached file in the browser. |
+| `TTS_AUDIO_BUCKET` | `audio` | Supabase Storage bucket for cached MP3s. Bodhan’s WAV is converted before upload. |
+| `TTS_SPEAKING_RATE` | `0.92` | Google and Azure only. Bodhan’s speech API has no rate field. |
+| `TTS_SLOW_RATE` | `0.75` | Google and Azure slow clips. Bodhan slow replay is the player’s `playbackRate` 0.75. |
 | `LOG_LEVEL` | `INFO` | |
 | `SENTRY_DSN` | optional | |
 

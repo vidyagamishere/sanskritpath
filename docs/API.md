@@ -35,7 +35,7 @@ All JSON routes below are under `/api/v1` except health. Authenticated routes ex
 | POST | `/api/v1/admin/import` | author | `{dry_run, prune, course_slug}` from `content/` |
 | POST | `/api/v1/admin/exercises` | author | Validate and upsert one exercise |
 | DELETE | `/api/v1/admin/exercises/{id}` | author | Delete only if it has no attempts |
-| POST | `/api/v1/admin/audio/tts` | author | `{audio_key, text}` synthesize and cache |
+| POST | `/api/v1/admin/audio/tts` | author | `{audio_key, text}` synthesize with the configured TTS provider (Bodhan Indic-Speak by default) and cache the MP3 |
 | POST | `/api/v1/dev/session` | no | Preview token. Refused unless `DEV_PREVIEW` and `APP_ENV=development` and Supabase is unset. |
 
 Errors are `{"detail", "code"}` with 401 for a bad token and 403 for a locked lesson or a learner calling an author route.
