@@ -1,0 +1,15 @@
+name: E2E
+
+on:
+  workflow_dispatch:
+
+jobs:
+  note:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: How to run the browser path
+        run: |
+          echo "Install browsers locally with: cd frontend && pnpm add -D @playwright/test && pnpm exec playwright install chromium"
+          echo "Start the API with DEV_PREVIEW=true and the Vite app, then: cd frontend && pnpm exec playwright test"
+          echo "frontend/e2e/preview.spec.ts is skipped until that stack is up."

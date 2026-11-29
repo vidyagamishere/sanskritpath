@@ -1,0 +1,3127 @@
+slug: unit-script-vowels
+title: The vowels
+description: Meet the Sanskrit svaras, then hear them inside a few short traditional greetings.
+sort_order: 1
+is_published: true
+skills:
+- slug: sk-vowels-a-i
+  title: अ आ इ ई
+  sort_order: 1
+  color: '#2B8A6E'
+  icon_key: sk-vowels-a-i
+  is_checkpoint: false
+  is_published: true
+  lessons:
+  - slug: ls-sk-vowels-a-i-1
+    title: अ आ
+    sort_order: 1
+    lesson_kind: teach
+    heart_mode: infinite
+    exercises:
+    - slug: ls-sk-vowels-a-i-1-1
+      type: script_recognize
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - introduce
+      payload:
+        prompt:
+          en: What sound does अ make?
+          sa: अ
+        glyph: अ
+        iast: a
+        audio_key: vowel_a
+        script_units: &id001
+        - vowel-a
+        introduce: true
+        options:
+        - id: a
+          label: a
+          label_iast: a
+        - id: b
+          label: ā
+          label_iast: ā
+        - id: c
+          label: i
+          label_iast: i
+        correct_option_id: a
+        explanation:
+          en: अ (a) — a as in alone. अ is short and relaxed. आ is the same sound held longer, as in father.
+    - slug: ls-sk-vowels-a-i-1-2
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      payload:
+        prompt:
+          en: Listen, then pick the letter.
+          sa: null
+        audio_key: vowel_a
+        script_units:
+        - vowel-a
+        options:
+        - id: a
+          label: अ
+          label_iast: a
+        - id: b
+          label: आ
+          label_iast: ā
+        - id: c
+          label: इ
+          label_iast: i
+        correct_option_id: a
+        explanation:
+          en: 'You heard अ (a): a as in alone.'
+    - slug: ls-sk-vowels-a-i-1-3
+      type: listen_type
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_type
+      payload:
+        prompt:
+          en: Listen and type the letter. Devanagari or IAST both count.
+          sa: null
+        audio_key: vowel_a
+        input: type
+        expected_script: either
+        script_units: *id001
+        accepted_answers:
+        - अ
+        accepted_iast:
+        - a
+        hints:
+        - It is a as in alone.
+        explanation:
+          en: अ is a. a as in alone.
+    - slug: ex-find-a
+      type: script_recognize
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - find-letter
+      payload:
+        prompt:
+          en: The word अस्ति begins with a vowel you know. Which letter is first?
+          sa: अस्ति
+        glyph: अ
+        audio_key: word_asti
+        script_units:
+        - vowel-a
+        options:
+        - id: a
+          label: a
+          label_iast: a
+        - id: b
+          label: ā
+          label_iast: ā
+        - id: c
+          label: i
+          label_iast: i
+        correct_option_id: a
+        explanation:
+          en: अस्ति starts with अ. You do not need to read the whole word yet.
+    - slug: ls-sk-vowels-a-i-1-5
+      type: script_recognize
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - introduce
+      payload:
+        prompt:
+          en: What sound does आ make?
+          sa: आ
+        glyph: आ
+        iast: ā
+        audio_key: vowel_aa
+        script_units: &id002
+        - vowel-aa
+        introduce: true
+        options:
+        - id: a
+          label: ā
+          label_iast: ā
+        - id: b
+          label: a
+          label_iast: a
+        - id: c
+          label: i
+          label_iast: i
+        correct_option_id: a
+        explanation:
+          en: आ (ā) — ā as in father. आ is long. Do not shorten it to the quick अ of alone.
+    - slug: ls-sk-vowels-a-i-1-6
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - minimal_pair
+      - sounds_similar
+      payload:
+        prompt:
+          en: These sounds are easy to mix up. Which one is ā?
+          sa: null
+        audio_key: vowel_aa
+        script_units:
+        - vowel-aa
+        - vowel-a
+        options:
+        - id: a
+          label: आ
+          label_iast: ā
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: अ
+          label_iast: a
+        correct_option_id: a
+        explanation:
+          en: आ is long. Do not shorten it to the quick अ of alone.
+    - slug: ls-sk-vowels-a-i-1-7
+      type: listen_type
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_type
+      payload:
+        prompt:
+          en: Listen and type the letter. Devanagari or IAST both count.
+          sa: null
+        audio_key: vowel_aa
+        input: type
+        expected_script: either
+        script_units: *id002
+        accepted_answers:
+        - आ
+        accepted_iast:
+        - ā
+        hints:
+        - It is ā as in father.
+        explanation:
+          en: आ is ā. ā as in father.
+    - slug: ex-conv-aam
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - conversation
+      - script
+      - listen
+      payload:
+        prompt:
+          en: 'Sītā answers a small question with one warm word: yes. Which line is it?'
+          sa: आम्
+        audio_key: sent_aam
+        script_units:
+        - vowel-aa
+        - cons-ma
+        - mark-anusvara
+        options:
+        - id: a
+          label: आम्
+          label_iast: ām
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: इ
+          label_iast: i
+        correct_option_id: a
+        explanation:
+          en: आम् (ām) is a gentle yes. The long आ is the vowel you just practiced.
+  - slug: ls-sk-vowels-a-i-2
+    title: इ ई
+    sort_order: 2
+    lesson_kind: teach
+    heart_mode: infinite
+    exercises:
+    - slug: ls-sk-vowels-a-i-2-1
+      type: script_recognize
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - introduce
+      payload:
+        prompt:
+          en: What sound does इ make?
+          sa: इ
+        glyph: इ
+        iast: i
+        audio_key: vowel_i
+        script_units: &id003
+        - vowel-i
+        introduce: true
+        options:
+        - id: a
+          label: i
+          label_iast: i
+        - id: b
+          label: a
+          label_iast: a
+        - id: c
+          label: ā
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: इ (i) — i as in pin. इ is short, as in pin. ई is the same sound held longer, as in machine.
+    - slug: ls-sk-vowels-a-i-2-2
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      payload:
+        prompt:
+          en: Listen, then pick the letter.
+          sa: null
+        audio_key: vowel_i
+        script_units:
+        - vowel-i
+        options:
+        - id: a
+          label: इ
+          label_iast: i
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard इ (i): i as in pin.'
+    - slug: ls-sk-vowels-a-i-2-3
+      type: listen_type
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_type
+      payload:
+        prompt:
+          en: Listen and type the letter. Devanagari or IAST both count.
+          sa: null
+        audio_key: vowel_i
+        input: type
+        expected_script: either
+        script_units: *id003
+        accepted_answers:
+        - इ
+        accepted_iast:
+        - i
+        hints:
+        - It is i as in pin.
+        explanation:
+          en: इ is i. i as in pin.
+    - slug: ls-sk-vowels-a-i-2-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: इ
+        iast: i
+        mode: reveal_then_recognize
+        audio_key: vowel_i
+        script_units: *id003
+        options:
+        - id: a
+          label: इ
+          label_iast: i
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is इ (i). i as in pin.
+    - slug: ls-sk-vowels-a-i-2-5
+      type: script_recognize
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - introduce
+      payload:
+        prompt:
+          en: What sound does ई make?
+          sa: ई
+        glyph: ई
+        iast: ī
+        audio_key: vowel_ii
+        script_units: &id004
+        - vowel-ii
+        introduce: true
+        options:
+        - id: a
+          label: ī
+          label_iast: ī
+        - id: b
+          label: a
+          label_iast: a
+        - id: c
+          label: ā
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: ई (ī) — ī as in machine. ई is long. इ is the short partner.
+    - slug: ls-sk-vowels-a-i-2-6
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - minimal_pair
+      - sounds_similar
+      payload:
+        prompt:
+          en: These sounds are easy to mix up. Which one is ī?
+          sa: null
+        audio_key: vowel_ii
+        script_units:
+        - vowel-ii
+        - vowel-i
+        options:
+        - id: a
+          label: ई
+          label_iast: ī
+        - id: b
+          label: इ
+          label_iast: i
+        - id: c
+          label: अ
+          label_iast: a
+        correct_option_id: a
+        explanation:
+          en: ई is long. इ is the short partner.
+    - slug: ls-sk-vowels-a-i-2-7
+      type: listen_type
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_type
+      payload:
+        prompt:
+          en: Listen and type the letter. Devanagari or IAST both count.
+          sa: null
+        audio_key: vowel_ii
+        input: type
+        expected_script: either
+        script_units: *id004
+        accepted_answers:
+        - ई
+        accepted_iast:
+        - ī
+        hints:
+        - It is ī as in machine.
+        explanation:
+          en: ई is ī. ī as in machine.
+    - slug: ls-sk-vowels-a-i-2-8
+      type: match_pairs
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - match
+      payload:
+        prompt:
+          en: Match each letter to its sound.
+          sa: null
+        script_units:
+        - vowel-i
+        - vowel-ii
+        - vowel-a
+        - vowel-aa
+        pairs:
+        - left: इ
+          left_iast: i
+          right: i as in pin
+          audio_key: vowel_i
+        - left: ई
+          left_iast: ī
+          right: ī as in machine
+          audio_key: vowel_ii
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
+        - left: आ
+          left_iast: ā
+          right: ā as in father
+          audio_key: vowel_aa
+        explanation:
+          en: Say each one aloud as you match it. The short line under a new letter is its sound.
+- slug: sk-vowels-u-au
+  title: उ ऊ ए ऐ ओ औ
+  sort_order: 2
+  color: '#1F6F5B'
+  icon_key: sk-vowels-u-au
+  is_checkpoint: false
+  is_published: true
+  lessons:
+  - slug: ls-sk-vowels-u-au-1
+    title: उ ऊ
+    sort_order: 1
+    lesson_kind: teach
+    heart_mode: infinite
+    exercises:
+    - slug: ls-sk-vowels-u-au-1-1
+      type: script_recognize
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - introduce
+      payload:
+        prompt:
+          en: What sound does उ make?
+          sa: उ
+        glyph: उ
+        iast: u
+        audio_key: vowel_u
+        script_units: &id005
+        - vowel-u
+        introduce: true
+        options:
+        - id: a
+          label: u
+          label_iast: u
+        - id: b
+          label: a
+          label_iast: a
+        - id: c
+          label: ā
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: उ (u) — u as in put. उ is short, with rounded lips. ऊ holds that rounding longer.
+    - slug: ls-sk-vowels-u-au-1-2
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      payload:
+        prompt:
+          en: Listen, then pick the letter.
+          sa: null
+        audio_key: vowel_u
+        script_units:
+        - vowel-u
+        options:
+        - id: a
+          label: उ
+          label_iast: u
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard उ (u): u as in put.'
+    - slug: ls-sk-vowels-u-au-1-3
+      type: listen_type
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_type
+      payload:
+        prompt:
+          en: Listen and type the letter. Devanagari or IAST both count.
+          sa: null
+        audio_key: vowel_u
+        input: type
+        expected_script: either
+        script_units: *id005
+        accepted_answers:
+        - उ
+        accepted_iast:
+        - u
+        hints:
+        - It is u as in put.
+        explanation:
+          en: उ is u. u as in put.
+    - slug: ls-sk-vowels-u-au-1-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: उ
+        iast: u
+        mode: reveal_then_recognize
+        audio_key: vowel_u
+        script_units: *id005
+        options:
+        - id: a
+          label: उ
+          label_iast: u
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is उ (u). u as in put.
+    - slug: ls-sk-vowels-u-au-1-5
+      type: script_recognize
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - introduce
+      payload:
+        prompt:
+          en: What sound does ऊ make?
+          sa: ऊ
+        glyph: ऊ
+        iast: ū
+        audio_key: vowel_uu
+        script_units: &id006
+        - vowel-uu
+        introduce: true
+        options:
+        - id: a
+          label: ū
+          label_iast: ū
+        - id: b
+          label: a
+          label_iast: a
+        - id: c
+          label: ā
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: ऊ (ū) — ū as in rule. ऊ is the long partner of उ.
+    - slug: ls-sk-vowels-u-au-1-6
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - minimal_pair
+      - sounds_similar
+      payload:
+        prompt:
+          en: These sounds are easy to mix up. Which one is ū?
+          sa: null
+        audio_key: vowel_uu
+        script_units:
+        - vowel-uu
+        - vowel-u
+        options:
+        - id: a
+          label: ऊ
+          label_iast: ū
+        - id: b
+          label: उ
+          label_iast: u
+        - id: c
+          label: अ
+          label_iast: a
+        correct_option_id: a
+        explanation:
+          en: ऊ is the long partner of उ.
+    - slug: ls-sk-vowels-u-au-1-7
+      type: listen_type
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_type
+      payload:
+        prompt:
+          en: Listen and type the letter. Devanagari or IAST both count.
+          sa: null
+        audio_key: vowel_uu
+        input: type
+        expected_script: either
+        script_units: *id006
+        accepted_answers:
+        - ऊ
+        accepted_iast:
+        - ū
+        hints:
+        - It is ū as in rule.
+        explanation:
+          en: ऊ is ū. ū as in rule.
+    - slug: ls-sk-vowels-u-au-1-8
+      type: match_pairs
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - match
+      payload:
+        prompt:
+          en: Match each letter to its sound.
+          sa: null
+        script_units:
+        - vowel-u
+        - vowel-uu
+        - vowel-a
+        - vowel-aa
+        pairs:
+        - left: उ
+          left_iast: u
+          right: u as in put
+          audio_key: vowel_u
+        - left: ऊ
+          left_iast: ū
+          right: ū as in rule
+          audio_key: vowel_uu
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
+        - left: आ
+          left_iast: ā
+          right: ā as in father
+          audio_key: vowel_aa
+        explanation:
+          en: Say each one aloud as you match it. The short line under a new letter is its sound.
+  - slug: ls-sk-vowels-u-au-2
+    title: ए ऐ
+    sort_order: 2
+    lesson_kind: teach
+    heart_mode: infinite
+    exercises:
+    - slug: ls-sk-vowels-u-au-2-1
+      type: script_recognize
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - introduce
+      payload:
+        prompt:
+          en: What sound does ए make?
+          sa: ए
+        glyph: ए
+        iast: e
+        audio_key: vowel_e
+        script_units: &id007
+        - vowel-e
+        introduce: true
+        options:
+        - id: a
+          label: e
+          label_iast: e
+        - id: b
+          label: a
+          label_iast: a
+        - id: c
+          label: ā
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: ए (e) — e as in they. ए is a long e. ऐ glides, like the vowel in aisle.
+    - slug: ls-sk-vowels-u-au-2-2
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      payload:
+        prompt:
+          en: Listen, then pick the letter.
+          sa: null
+        audio_key: vowel_e
+        script_units:
+        - vowel-e
+        options:
+        - id: a
+          label: ए
+          label_iast: e
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard ए (e): e as in they.'
+    - slug: ls-sk-vowels-u-au-2-3
+      type: listen_type
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_type
+      payload:
+        prompt:
+          en: Listen and type the letter. Devanagari or IAST both count.
+          sa: null
+        audio_key: vowel_e
+        input: type
+        expected_script: either
+        script_units: *id007
+        accepted_answers:
+        - ए
+        accepted_iast:
+        - e
+        hints:
+        - It is e as in they.
+        explanation:
+          en: ए is e. e as in they.
+    - slug: ls-sk-vowels-u-au-2-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: ए
+        iast: e
+        mode: reveal_then_recognize
+        audio_key: vowel_e
+        script_units: *id007
+        options:
+        - id: a
+          label: ए
+          label_iast: e
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is ए (e). e as in they.
+    - slug: ls-sk-vowels-u-au-2-5
+      type: script_recognize
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - introduce
+      payload:
+        prompt:
+          en: What sound does ऐ make?
+          sa: ऐ
+        glyph: ऐ
+        iast: ai
+        audio_key: vowel_ai
+        script_units: &id008
+        - vowel-ai
+        introduce: true
+        options:
+        - id: a
+          label: ai
+          label_iast: ai
+        - id: b
+          label: a
+          label_iast: a
+        - id: c
+          label: ā
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: ऐ (ai) — ai as in aisle. ऐ is a glide. ए is a steady e, as in they.
+    - slug: ls-sk-vowels-u-au-2-6
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - minimal_pair
+      - sounds_similar
+      payload:
+        prompt:
+          en: These sounds are easy to mix up. Which one is ai?
+          sa: null
+        audio_key: vowel_ai
+        script_units:
+        - vowel-ai
+        - vowel-e
+        options:
+        - id: a
+          label: ऐ
+          label_iast: ai
+        - id: b
+          label: ए
+          label_iast: e
+        - id: c
+          label: अ
+          label_iast: a
+        correct_option_id: a
+        explanation:
+          en: ऐ is a glide. ए is a steady e, as in they.
+    - slug: ls-sk-vowels-u-au-2-7
+      type: listen_type
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_type
+      payload:
+        prompt:
+          en: Listen and type the letter. Devanagari or IAST both count.
+          sa: null
+        audio_key: vowel_ai
+        input: type
+        expected_script: either
+        script_units: *id008
+        accepted_answers:
+        - ऐ
+        accepted_iast:
+        - ai
+        hints:
+        - It is ai as in aisle.
+        explanation:
+          en: ऐ is ai. ai as in aisle.
+    - slug: ls-sk-vowels-u-au-2-8
+      type: match_pairs
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - match
+      payload:
+        prompt:
+          en: Match each letter to its sound.
+          sa: null
+        script_units:
+        - vowel-e
+        - vowel-ai
+        - vowel-a
+        - vowel-aa
+        pairs:
+        - left: ए
+          left_iast: e
+          right: e as in they
+          audio_key: vowel_e
+        - left: ऐ
+          left_iast: ai
+          right: ai as in aisle
+          audio_key: vowel_ai
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
+        - left: आ
+          left_iast: ā
+          right: ā as in father
+          audio_key: vowel_aa
+        explanation:
+          en: Say each one aloud as you match it. The short line under a new letter is its sound.
+  - slug: ls-sk-vowels-u-au-3
+    title: ओ औ
+    sort_order: 3
+    lesson_kind: teach
+    heart_mode: infinite
+    exercises:
+    - slug: ls-sk-vowels-u-au-3-1
+      type: script_recognize
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - introduce
+      payload:
+        prompt:
+          en: What sound does ओ make?
+          sa: ओ
+        glyph: ओ
+        iast: o
+        audio_key: vowel_o
+        script_units: &id009
+        - vowel-o
+        introduce: true
+        options:
+        - id: a
+          label: o
+          label_iast: o
+        - id: b
+          label: a
+          label_iast: a
+        - id: c
+          label: ā
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: ओ (o) — o as in go. ओ is a steady o. औ glides, as in cow.
+    - slug: ls-sk-vowels-u-au-3-2
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      payload:
+        prompt:
+          en: Listen, then pick the letter.
+          sa: null
+        audio_key: vowel_o
+        script_units:
+        - vowel-o
+        options:
+        - id: a
+          label: ओ
+          label_iast: o
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard ओ (o): o as in go.'
+    - slug: ls-sk-vowels-u-au-3-3
+      type: listen_type
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_type
+      payload:
+        prompt:
+          en: Listen and type the letter. Devanagari or IAST both count.
+          sa: null
+        audio_key: vowel_o
+        input: type
+        expected_script: either
+        script_units: *id009
+        accepted_answers:
+        - ओ
+        accepted_iast:
+        - o
+        hints:
+        - It is o as in go.
+        explanation:
+          en: ओ is o. o as in go.
+    - slug: ls-sk-vowels-u-au-3-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: ओ
+        iast: o
+        mode: reveal_then_recognize
+        audio_key: vowel_o
+        script_units: *id009
+        options:
+        - id: a
+          label: ओ
+          label_iast: o
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is ओ (o). o as in go.
+    - slug: ls-sk-vowels-u-au-3-5
+      type: script_recognize
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - introduce
+      payload:
+        prompt:
+          en: What sound does औ make?
+          sa: औ
+        glyph: औ
+        iast: au
+        audio_key: vowel_au
+        script_units: &id010
+        - vowel-au
+        introduce: true
+        options:
+        - id: a
+          label: au
+          label_iast: au
+        - id: b
+          label: a
+          label_iast: a
+        - id: c
+          label: ā
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: औ (au) — au as in cow. औ is a glide. ओ is the steady o of go.
+    - slug: ls-sk-vowels-u-au-3-6
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - minimal_pair
+      - sounds_similar
+      payload:
+        prompt:
+          en: These sounds are easy to mix up. Which one is au?
+          sa: null
+        audio_key: vowel_au
+        script_units:
+        - vowel-au
+        - vowel-o
+        options:
+        - id: a
+          label: औ
+          label_iast: au
+        - id: b
+          label: ओ
+          label_iast: o
+        - id: c
+          label: अ
+          label_iast: a
+        correct_option_id: a
+        explanation:
+          en: औ is a glide. ओ is the steady o of go.
+    - slug: ls-sk-vowels-u-au-3-7
+      type: listen_type
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_type
+      payload:
+        prompt:
+          en: Listen and type the letter. Devanagari or IAST both count.
+          sa: null
+        audio_key: vowel_au
+        input: type
+        expected_script: either
+        script_units: *id010
+        accepted_answers:
+        - औ
+        accepted_iast:
+        - au
+        hints:
+        - It is au as in cow.
+        explanation:
+          en: औ is au. au as in cow.
+    - slug: ex-conv-om
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - conversation
+      - script
+      - listen
+      payload:
+        prompt:
+          en: A devotee begins a quiet prayer with one syllable. Which line is it?
+          sa: ॐ
+        audio_key: sent_om
+        script_units:
+        - vowel-o
+        - mark-anusvara
+        options:
+        - id: a
+          label: ॐ
+          label_iast: oṃ
+        - id: b
+          label: ए
+          label_iast: e
+        - id: c
+          label: अ
+          label_iast: a
+        correct_option_id: a
+        explanation:
+          en: ॐ (om) opens many traditional recitations. It begins with the vowel ओ.
+- slug: sk-r-and-marks
+  title: ऋ and the marks
+  sort_order: 3
+  color: '#0F3D33'
+  icon_key: sk-r-and-marks
+  is_checkpoint: false
+  is_published: true
+  lessons:
+  - slug: ls-sk-r-and-marks-1
+    title: ऋ अं
+    sort_order: 1
+    lesson_kind: teach
+    heart_mode: infinite
+    exercises:
+    - slug: ls-sk-r-and-marks-1-1
+      type: script_recognize
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - introduce
+      payload:
+        prompt:
+          en: What sound does ऋ make?
+          sa: ऋ
+        glyph: ऋ
+        iast: ṛ
+        audio_key: vowel_r
+        script_units: &id011
+        - vowel-r
+        introduce: true
+        options:
+        - id: a
+          label: ṛ
+          label_iast: ṛ
+        - id: b
+          label: a
+          label_iast: a
+        - id: c
+          label: ā
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: ऋ (ṛ) — ṛ, a short vowel like ri in rig. ऋ is a vowel, not the consonant र. The tongue tip
+            lifts briefly.
+    - slug: ls-sk-r-and-marks-1-2
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      payload:
+        prompt:
+          en: Listen, then pick the letter.
+          sa: null
+        audio_key: vowel_r
+        script_units:
+        - vowel-r
+        options:
+        - id: a
+          label: ऋ
+          label_iast: ṛ
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard ऋ (ṛ): ṛ, a short vowel like ri in rig.'
+    - slug: ls-sk-r-and-marks-1-3
+      type: listen_type
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_type
+      payload:
+        prompt:
+          en: Listen and type the letter. Devanagari or IAST both count.
+          sa: null
+        audio_key: vowel_r
+        input: type
+        expected_script: either
+        script_units: *id011
+        accepted_answers:
+        - ऋ
+        accepted_iast:
+        - ṛ
+        hints:
+        - It is ṛ, a short vowel like ri in rig.
+        explanation:
+          en: ऋ is ṛ. ṛ, a short vowel like ri in rig.
+    - slug: ls-sk-r-and-marks-1-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: ऋ
+        iast: ṛ
+        mode: reveal_then_recognize
+        audio_key: vowel_r
+        script_units: *id011
+        options:
+        - id: a
+          label: ऋ
+          label_iast: ṛ
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is ऋ (ṛ). ṛ, a short vowel like ri in rig.
+    - slug: ls-sk-r-and-marks-1-5
+      type: script_recognize
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - introduce
+      payload:
+        prompt:
+          en: What sound does अं make?
+          sa: अं
+        glyph: अं
+        iast: aṃ
+        audio_key: syll_am
+        script_units: &id012
+        - vowel-a
+        - mark-anusvara
+        introduce: true
+        options:
+        - id: a
+          label: aṃ
+          label_iast: aṃ
+        - id: b
+          label: a
+          label_iast: a
+        - id: c
+          label: ā
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: अं (aṃ) — aṃ. अं adds the nasal mark ं to अ.
+    - slug: ls-sk-r-and-marks-1-6
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - minimal_pair
+      - sounds_similar
+      payload:
+        prompt:
+          en: These sounds are easy to mix up. Which one is aṃ?
+          sa: null
+        audio_key: syll_am
+        script_units:
+        - vowel-a
+        - mark-anusvara
+        - vowel-r
+        options:
+        - id: a
+          label: अं
+          label_iast: aṃ
+        - id: b
+          label: ऋ
+          label_iast: ṛ
+        - id: c
+          label: अ
+          label_iast: a
+        correct_option_id: a
+        explanation:
+          en: अं adds the nasal mark ं to अ.
+    - slug: ls-sk-r-and-marks-1-7
+      type: listen_type
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_type
+      payload:
+        prompt:
+          en: Listen and type the letter. Devanagari or IAST both count.
+          sa: null
+        audio_key: syll_am
+        input: type
+        expected_script: either
+        script_units: *id012
+        accepted_answers:
+        - अं
+        accepted_iast:
+        - aṃ
+        hints:
+        - It is aṃ.
+        explanation:
+          en: अं is aṃ. aṃ.
+    - slug: ex-conv-namah
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - conversation
+      - script
+      - listen
+      payload:
+        prompt:
+          en: Choose the short word of reverence you hear. It ends with a soft breath.
+          sa: नमः
+        audio_key: sent_namah
+        script_units:
+        - cons-na
+        - cons-ma
+        - mark-visarga
+        options:
+        - id: a
+          label: नमः
+          label_iast: namaḥ
+        - id: b
+          label: अः
+          label_iast: aḥ
+        - id: c
+          label: आम्
+          label_iast: ām
+        correct_option_id: a
+        explanation:
+          en: नमः (namaḥ) ends with visarga, the sign ः. You will meet it again inside नमस्ते.
+  - slug: ls-sk-r-and-marks-2
+    title: अः अँ
+    sort_order: 2
+    lesson_kind: teach
+    heart_mode: infinite
+    exercises:
+    - slug: ls-sk-r-and-marks-2-1
+      type: script_recognize
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - introduce
+      payload:
+        prompt:
+          en: What sound does अः make?
+          sa: अः
+        glyph: अः
+        iast: aḥ
+        audio_key: syll_ah
+        script_units: &id013
+        - vowel-a
+        - mark-visarga
+        introduce: true
+        options:
+        - id: a
+          label: aḥ
+          label_iast: aḥ
+        - id: b
+          label: a
+          label_iast: a
+        - id: c
+          label: ā
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: अः (aḥ) — aḥ. अः ends with visarga, a soft echo of breath.
+    - slug: ls-sk-r-and-marks-2-2
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      payload:
+        prompt:
+          en: Listen, then pick the letter.
+          sa: null
+        audio_key: syll_ah
+        script_units:
+        - vowel-a
+        - mark-visarga
+        options:
+        - id: a
+          label: अः
+          label_iast: aḥ
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard अः (aḥ): aḥ.'
+    - slug: ls-sk-r-and-marks-2-3
+      type: listen_type
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_type
+      payload:
+        prompt:
+          en: Listen and type the letter. Devanagari or IAST both count.
+          sa: null
+        audio_key: syll_ah
+        input: type
+        expected_script: either
+        script_units: *id013
+        accepted_answers:
+        - अः
+        accepted_iast:
+        - aḥ
+        hints:
+        - It is aḥ.
+        explanation:
+          en: अः is aḥ. aḥ.
+    - slug: ls-sk-r-and-marks-2-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: अः
+        iast: aḥ
+        mode: reveal_then_recognize
+        audio_key: syll_ah
+        script_units: *id013
+        options:
+        - id: a
+          label: अः
+          label_iast: aḥ
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is अः (aḥ). aḥ.
+    - slug: ls-sk-r-and-marks-2-5
+      type: script_recognize
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - introduce
+      payload:
+        prompt:
+          en: What sound does अँ make?
+          sa: अँ
+        glyph: अँ
+        iast: am̐
+        audio_key: syll_acandra
+        script_units: &id014
+        - vowel-a
+        - mark-candrabindu
+        introduce: true
+        options:
+        - id: a
+          label: am̐
+          label_iast: am̐
+        - id: b
+          label: a
+          label_iast: a
+        - id: c
+          label: ā
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: अँ (am̐) — am̐. अँ nasalizes the vowel itself.
+    - slug: ls-sk-r-and-marks-2-6
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - minimal_pair
+      - sounds_similar
+      payload:
+        prompt:
+          en: These sounds are easy to mix up. Which one is am̐?
+          sa: null
+        audio_key: syll_acandra
+        script_units:
+        - vowel-a
+        - mark-candrabindu
+        - vowel-a
+        - mark-visarga
+        options:
+        - id: a
+          label: अँ
+          label_iast: am̐
+        - id: b
+          label: अः
+          label_iast: aḥ
+        - id: c
+          label: अ
+          label_iast: a
+        correct_option_id: a
+        explanation:
+          en: अँ nasalizes the vowel itself.
+    - slug: ls-sk-r-and-marks-2-7
+      type: listen_type
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_type
+      payload:
+        prompt:
+          en: Listen and type the letter. Devanagari or IAST both count.
+          sa: null
+        audio_key: syll_acandra
+        input: type
+        expected_script: either
+        script_units: *id014
+        accepted_answers:
+        - अँ
+        accepted_iast:
+        - am̐
+        hints:
+        - It is am̐.
+        explanation:
+          en: अँ is am̐. am̐.
+    - slug: ls-sk-r-and-marks-2-8
+      type: match_pairs
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - match
+      payload:
+        prompt:
+          en: Match each letter to its sound.
+          sa: null
+        script_units:
+        - vowel-a
+        - mark-visarga
+        - vowel-a
+        - mark-candrabindu
+        - vowel-a
+        - vowel-aa
+        pairs:
+        - left: अः
+          left_iast: aḥ
+          right: aḥ
+          audio_key: syll_ah
+        - left: अँ
+          left_iast: am̐
+          right: am̐
+          audio_key: syll_acandra
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
+        - left: आ
+          left_iast: ā
+          right: ā as in father
+          audio_key: vowel_aa
+        explanation:
+          en: Say each one aloud as you match it. The short line under a new letter is its sound.
+  - slug: ls-sk-r-and-marks-3
+    title: क् ॠ
+    sort_order: 3
+    lesson_kind: teach
+    heart_mode: infinite
+    exercises:
+    - slug: ls-sk-r-and-marks-3-1
+      type: script_recognize
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - introduce
+      payload:
+        prompt:
+          en: What sound does क् make?
+          sa: क्
+        glyph: क्
+        iast: k
+        audio_key: syll_k_halant
+        script_units: &id015
+        - cons-ka
+        - mark-virama
+        introduce: true
+        options:
+        - id: a
+          label: k
+          label_iast: k
+        - id: b
+          label: a
+          label_iast: a
+        - id: c
+          label: ā
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: क् (k) — k. क् is क with the short a taken away.
+    - slug: ls-sk-r-and-marks-3-2
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      payload:
+        prompt:
+          en: Listen, then pick the letter.
+          sa: null
+        audio_key: syll_k_halant
+        script_units:
+        - cons-ka
+        - mark-virama
+        options:
+        - id: a
+          label: क्
+          label_iast: k
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard क् (k): k.'
+    - slug: ls-sk-r-and-marks-3-3
+      type: listen_type
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_type
+      payload:
+        prompt:
+          en: Listen and type the letter. Devanagari or IAST both count.
+          sa: null
+        audio_key: syll_k_halant
+        input: type
+        expected_script: either
+        script_units: *id015
+        accepted_answers:
+        - क्
+        accepted_iast:
+        - k
+        hints:
+        - It is k.
+        explanation:
+          en: क् is k. k.
+    - slug: ls-sk-r-and-marks-3-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: क्
+        iast: k
+        mode: reveal_then_recognize
+        audio_key: syll_k_halant
+        script_units: *id015
+        options:
+        - id: a
+          label: क्
+          label_iast: k
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is क् (k). k.
+    - slug: ls-sk-r-and-marks-3-5
+      type: script_recognize
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - introduce
+      payload:
+        prompt:
+          en: What sound does ॠ make?
+          sa: ॠ
+        glyph: ॠ
+        iast: ṝ
+        audio_key: vowel_rr
+        script_units: &id016
+        - vowel-rr
+        introduce: true
+        options:
+        - id: a
+          label: ṝ
+          label_iast: ṝ
+        - id: b
+          label: a
+          label_iast: a
+        - id: c
+          label: ā
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: ॠ (ṝ) — ṝ, the long form of ṛ. ॠ is rare. You only need to recognize it.
+    - slug: ls-sk-r-and-marks-3-6
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - minimal_pair
+      - sounds_similar
+      payload:
+        prompt:
+          en: These sounds are easy to mix up. Which one is ṝ?
+          sa: null
+        audio_key: vowel_rr
+        script_units:
+        - vowel-rr
+        - cons-ka
+        - mark-virama
+        options:
+        - id: a
+          label: ॠ
+          label_iast: ṝ
+        - id: b
+          label: क्
+          label_iast: k
+        - id: c
+          label: अ
+          label_iast: a
+        correct_option_id: a
+        explanation:
+          en: ॠ is rare. You only need to recognize it.
+    - slug: ls-sk-r-and-marks-3-7
+      type: listen_type
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_type
+      payload:
+        prompt:
+          en: Listen and type the letter. Devanagari or IAST both count.
+          sa: null
+        audio_key: vowel_rr
+        input: type
+        expected_script: either
+        script_units: *id016
+        accepted_answers:
+        - ॠ
+        accepted_iast:
+        - ṝ
+        hints:
+        - It is ṝ, the long form of ṛ.
+        explanation:
+          en: ॠ is ṝ. ṝ, the long form of ṛ.
+    - slug: ls-sk-r-and-marks-3-8
+      type: match_pairs
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - match
+      payload:
+        prompt:
+          en: Match each letter to its sound.
+          sa: null
+        script_units:
+        - cons-ka
+        - mark-virama
+        - vowel-rr
+        - vowel-a
+        - vowel-aa
+        pairs:
+        - left: क्
+          left_iast: k
+          right: k
+          audio_key: syll_k_halant
+        - left: ॠ
+          left_iast: ṝ
+          right: ṝ, the long form of ṛ
+          audio_key: vowel_rr
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
+        - left: आ
+          left_iast: ā
+          right: ā as in father
+          audio_key: vowel_aa
+        explanation:
+          en: Say each one aloud as you match it. The short line under a new letter is its sound.
+  - slug: ls-sk-r-and-marks-4
+    title: ऌ
+    sort_order: 4
+    lesson_kind: teach
+    heart_mode: infinite
+    exercises:
+    - slug: ls-sk-r-and-marks-4-1
+      type: script_recognize
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - introduce
+      payload:
+        prompt:
+          en: What sound does ऌ make?
+          sa: ऌ
+        glyph: ऌ
+        iast: ḷ
+        audio_key: vowel_l
+        script_units: &id017
+        - vowel-l
+        introduce: true
+        options:
+        - id: a
+          label: ḷ
+          label_iast: ḷ
+        - id: b
+          label: a
+          label_iast: a
+        - id: c
+          label: ā
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: ऌ (ḷ) — ḷ, a rare vowel like li. ऌ is rare. Recognize it; it does not block reading practice.
+    - slug: ls-sk-r-and-marks-4-2
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      payload:
+        prompt:
+          en: Listen, then pick the letter.
+          sa: null
+        audio_key: vowel_l
+        script_units:
+        - vowel-l
+        options:
+        - id: a
+          label: ऌ
+          label_iast: ḷ
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard ऌ (ḷ): ḷ, a rare vowel like li.'
+    - slug: ls-sk-r-and-marks-4-3
+      type: listen_type
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_type
+      payload:
+        prompt:
+          en: Listen and type the letter. Devanagari or IAST both count.
+          sa: null
+        audio_key: vowel_l
+        input: type
+        expected_script: either
+        script_units: *id017
+        accepted_answers:
+        - ऌ
+        accepted_iast:
+        - ḷ
+        hints:
+        - It is ḷ, a rare vowel like li.
+        explanation:
+          en: ऌ is ḷ. ḷ, a rare vowel like li.
+    - slug: ls-sk-r-and-marks-4-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: ऌ
+        iast: ḷ
+        mode: reveal_then_recognize
+        audio_key: vowel_l
+        script_units: *id017
+        options:
+        - id: a
+          label: ऌ
+          label_iast: ḷ
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is ऌ (ḷ). ḷ, a rare vowel like li.
+    - slug: ls-sk-r-and-marks-4-5
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      payload:
+        prompt:
+          en: Listen, then pick the letter.
+          sa: null
+        audio_key: vowel_l
+        script_units:
+        - vowel-l
+        options:
+        - id: a
+          label: ऌ
+          label_iast: ḷ
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard ऌ (ḷ): ḷ, a rare vowel like li.'
+    - slug: ls-sk-r-and-marks-4-6
+      type: match_pairs
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - match
+      payload:
+        prompt:
+          en: Match each letter to its sound.
+          sa: null
+        script_units:
+        - vowel-l
+        - vowel-a
+        - vowel-aa
+        - vowel-a
+        pairs:
+        - left: ऌ
+          left_iast: ḷ
+          right: ḷ, a rare vowel like li
+          audio_key: vowel_l
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
+        - left: आ
+          left_iast: ā
+          right: ā as in father
+          audio_key: vowel_aa
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
+        explanation:
+          en: Say each one aloud as you match it. The short line under a new letter is its sound.
+    - slug: ls-sk-r-and-marks-4-7
+      type: script_recognize
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      payload:
+        prompt:
+          en: What sound does ऌ make?
+          sa: ऌ
+        glyph: ऌ
+        iast: ḷ
+        audio_key: vowel_l
+        script_units: *id017
+        introduce: false
+        options:
+        - id: a
+          label: ḷ
+          label_iast: ḷ
+        - id: b
+          label: ku
+          label_iast: ku
+        - id: c
+          label: kī
+          label_iast: kī
+        correct_option_id: a
+        explanation:
+          en: ऌ (ḷ) — ḷ, a rare vowel like li. ऌ is rare. Recognize it; it does not block reading practice.
+    - slug: ls-sk-r-and-marks-4-8
+      type: listen_type
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_type
+      payload:
+        prompt:
+          en: Listen and type the letter. Devanagari or IAST both count.
+          sa: null
+        audio_key: vowel_l
+        input: type
+        expected_script: either
+        script_units: *id017
+        accepted_answers:
+        - ऌ
+        accepted_iast:
+        - ḷ
+        hints:
+        - It is ḷ, a rare vowel like li.
+        explanation:
+          en: ऌ is ḷ. ḷ, a rare vowel like li.
+- slug: sk-matra-preview
+  title: A first look at vowel signs
+  sort_order: 4
+  color: '#E07A3D'
+  icon_key: sk-matra-preview
+  is_checkpoint: false
+  is_published: true
+  lessons:
+  - slug: ls-sk-matra-preview-1
+    title: का कि
+    sort_order: 1
+    lesson_kind: teach
+    heart_mode: infinite
+    exercises:
+    - slug: ls-sk-matra-preview-1-1
+      type: script_recognize
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - introduce
+      payload:
+        prompt:
+          en: What sound does का make?
+          sa: का
+        glyph: का
+        iast: kā
+        audio_key: syll_kaa
+        script_units: &id018
+        - cons-ka
+        - matra-aa
+        introduce: true
+        options:
+        - id: a
+          label: kā
+          label_iast: kā
+        - id: b
+          label: a
+          label_iast: a
+        - id: c
+          label: ā
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: का (kā) — kā. का uses ा, the long ā sign. का is kā, not ka.
+    - slug: ls-sk-matra-preview-1-2
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      payload:
+        prompt:
+          en: Listen, then pick the letter.
+          sa: null
+        audio_key: syll_kaa
+        script_units:
+        - cons-ka
+        - matra-aa
+        options:
+        - id: a
+          label: का
+          label_iast: kā
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard का (kā): kā.'
+    - slug: ls-sk-matra-preview-1-3
+      type: listen_type
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_type
+      payload:
+        prompt:
+          en: Listen and type the letter. Devanagari or IAST both count.
+          sa: null
+        audio_key: syll_kaa
+        input: type
+        expected_script: either
+        script_units: *id018
+        accepted_answers:
+        - का
+        accepted_iast:
+        - kā
+        hints:
+        - It is kā.
+        explanation:
+          en: का is kā. kā.
+    - slug: ex-find-aa
+      type: multiple_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - find-letter
+      payload:
+        prompt:
+          en: This name is राम (rāma). The long ā you know is the sign ा in the middle. Which vowel sound
+            is that?
+          sa: राम
+        audio_key: word_rama
+        script_units:
+        - matra-aa
+        - cons-ra
+        - cons-ma
+        options:
+        - id: a
+          label: ā
+          label_iast: ā
+        - id: b
+          label: i
+          label_iast: i
+        - id: c
+          label: u
+          label_iast: u
+        correct_option_id: a
+        explanation:
+          en: राम holds the long ā you practiced, written with ा. This is a preview, not a reading test.
+    - slug: ls-sk-matra-preview-1-5
+      type: script_recognize
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - introduce
+      payload:
+        prompt:
+          en: What sound does कि make?
+          sa: कि
+        glyph: कि
+        iast: ki
+        audio_key: syll_ki
+        script_units: &id019
+        - cons-ka
+        - matra-i
+        introduce: true
+        options:
+        - id: a
+          label: ki
+          label_iast: ki
+        - id: b
+          label: a
+          label_iast: a
+        - id: c
+          label: ā
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'कि (ki) — ki. कि uses ि. The sign is written before क, but you say it after: ki.'
+    - slug: ls-sk-matra-preview-1-6
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - minimal_pair
+      - sounds_similar
+      payload:
+        prompt:
+          en: These sounds are easy to mix up. Which one is ki?
+          sa: null
+        audio_key: syll_ki
+        script_units:
+        - cons-ka
+        - matra-i
+        - cons-ka
+        - matra-aa
+        options:
+        - id: a
+          label: कि
+          label_iast: ki
+        - id: b
+          label: का
+          label_iast: kā
+        - id: c
+          label: अ
+          label_iast: a
+        correct_option_id: a
+        explanation:
+          en: 'कि uses ि. The sign is written before क, but you say it after: ki.'
+    - slug: ls-sk-matra-preview-1-7
+      type: listen_type
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_type
+      payload:
+        prompt:
+          en: Listen and type the letter. Devanagari or IAST both count.
+          sa: null
+        audio_key: syll_ki
+        input: type
+        expected_script: either
+        script_units: *id019
+        accepted_answers:
+        - कि
+        accepted_iast:
+        - ki
+        hints:
+        - It is ki.
+        explanation:
+          en: कि is ki. ki.
+    - slug: ls-sk-matra-preview-1-8
+      type: match_pairs
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - match
+      payload:
+        prompt:
+          en: Match each letter to its sound.
+          sa: null
+        script_units:
+        - cons-ka
+        - matra-aa
+        - cons-ka
+        - matra-i
+        - vowel-a
+        - vowel-aa
+        pairs:
+        - left: का
+          left_iast: kā
+          right: kā
+          audio_key: syll_kaa
+        - left: कि
+          left_iast: ki
+          right: ki
+          audio_key: syll_ki
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
+        - left: आ
+          left_iast: ā
+          right: ā as in father
+          audio_key: vowel_aa
+        explanation:
+          en: Say each one aloud as you match it. The short line under a new letter is its sound.
+  - slug: ls-sk-matra-preview-2
+    title: की कु
+    sort_order: 2
+    lesson_kind: teach
+    heart_mode: infinite
+    exercises:
+    - slug: ls-sk-matra-preview-2-1
+      type: script_recognize
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - introduce
+      payload:
+        prompt:
+          en: What sound does की make?
+          sa: की
+        glyph: की
+        iast: kī
+        audio_key: syll_kii
+        script_units: &id020
+        - cons-ka
+        - matra-ii
+        introduce: true
+        options:
+        - id: a
+          label: kī
+          label_iast: kī
+        - id: b
+          label: a
+          label_iast: a
+        - id: c
+          label: ā
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: की (kī) — kī. की is the long ī sign. Hold it longer than कि.
+    - slug: ls-sk-matra-preview-2-2
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      payload:
+        prompt:
+          en: Listen, then pick the letter.
+          sa: null
+        audio_key: syll_kii
+        script_units:
+        - cons-ka
+        - matra-ii
+        options:
+        - id: a
+          label: की
+          label_iast: kī
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard की (kī): kī.'
+    - slug: ls-sk-matra-preview-2-3
+      type: listen_type
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_type
+      payload:
+        prompt:
+          en: Listen and type the letter. Devanagari or IAST both count.
+          sa: null
+        audio_key: syll_kii
+        input: type
+        expected_script: either
+        script_units: *id020
+        accepted_answers:
+        - की
+        accepted_iast:
+        - kī
+        hints:
+        - It is kī.
+        explanation:
+          en: की is kī. kī.
+    - slug: ls-sk-matra-preview-2-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: की
+        iast: kī
+        mode: reveal_then_recognize
+        audio_key: syll_kii
+        script_units: *id020
+        options:
+        - id: a
+          label: की
+          label_iast: kī
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is की (kī). kī.
+    - slug: ls-sk-matra-preview-2-5
+      type: script_recognize
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - introduce
+      payload:
+        prompt:
+          en: What sound does कु make?
+          sa: कु
+        glyph: कु
+        iast: ku
+        audio_key: syll_ku
+        script_units: &id021
+        - cons-ka
+        - matra-u
+        introduce: true
+        options:
+        - id: a
+          label: ku
+          label_iast: ku
+        - id: b
+          label: a
+          label_iast: a
+        - id: c
+          label: ā
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: कु (ku) — ku. कु writes short u under the consonant.
+    - slug: ls-sk-matra-preview-2-6
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - minimal_pair
+      - sounds_similar
+      payload:
+        prompt:
+          en: These sounds are easy to mix up. Which one is ku?
+          sa: null
+        audio_key: syll_ku
+        script_units:
+        - cons-ka
+        - matra-u
+        - cons-ka
+        - matra-ii
+        options:
+        - id: a
+          label: कु
+          label_iast: ku
+        - id: b
+          label: की
+          label_iast: kī
+        - id: c
+          label: अ
+          label_iast: a
+        correct_option_id: a
+        explanation:
+          en: कु writes short u under the consonant.
+    - slug: ls-sk-matra-preview-2-7
+      type: listen_type
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_type
+      payload:
+        prompt:
+          en: Listen and type the letter. Devanagari or IAST both count.
+          sa: null
+        audio_key: syll_ku
+        input: type
+        expected_script: either
+        script_units: *id021
+        accepted_answers:
+        - कु
+        accepted_iast:
+        - ku
+        hints:
+        - It is ku.
+        explanation:
+          en: कु is ku. ku.
+    - slug: ls-sk-matra-preview-2-8
+      type: match_pairs
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - match
+      payload:
+        prompt:
+          en: Match each letter to its sound.
+          sa: null
+        script_units:
+        - cons-ka
+        - matra-ii
+        - cons-ka
+        - matra-u
+        - vowel-a
+        - vowel-aa
+        pairs:
+        - left: की
+          left_iast: kī
+          right: kī
+          audio_key: syll_kii
+        - left: कु
+          left_iast: ku
+          right: ku
+          audio_key: syll_ku
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
+        - left: आ
+          left_iast: ā
+          right: ā as in father
+          audio_key: vowel_aa
+        explanation:
+          en: Say each one aloud as you match it. The short line under a new letter is its sound.
+- slug: sk-vowels-checkpoint
+  title: 'Checkpoint: vowels'
+  sort_order: 5
+  color: '#D4A017'
+  icon_key: sk-vowels-checkpoint
+  is_checkpoint: true
+  is_published: true
+  lessons:
+  - slug: ls-sk-vowels-checkpoint-1
+    title: अ आ
+    sort_order: 1
+    lesson_kind: checkpoint
+    heart_mode: standard
+    exercises:
+    - slug: ls-sk-vowels-checkpoint-1-1
+      type: script_recognize
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - introduce
+      payload:
+        prompt:
+          en: What sound does अ make?
+          sa: अ
+        glyph: अ
+        iast: a
+        audio_key: vowel_a
+        script_units: *id001
+        introduce: true
+        options:
+        - id: a
+          label: a
+          label_iast: a
+        - id: b
+          label: ā
+          label_iast: ā
+        - id: c
+          label: i
+          label_iast: i
+        correct_option_id: a
+        explanation:
+          en: अ (a) — a as in alone. अ is short and relaxed. आ is the same sound held longer, as in father.
+    - slug: ls-sk-vowels-checkpoint-1-2
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      payload:
+        prompt:
+          en: Listen, then pick the letter.
+          sa: null
+        audio_key: vowel_a
+        script_units:
+        - vowel-a
+        options:
+        - id: a
+          label: अ
+          label_iast: a
+        - id: b
+          label: आ
+          label_iast: ā
+        - id: c
+          label: इ
+          label_iast: i
+        correct_option_id: a
+        explanation:
+          en: 'You heard अ (a): a as in alone.'
+    - slug: ls-sk-vowels-checkpoint-1-3
+      type: listen_type
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_type
+      payload:
+        prompt:
+          en: Listen and type the letter. Devanagari or IAST both count.
+          sa: null
+        audio_key: vowel_a
+        input: type
+        expected_script: either
+        script_units: *id001
+        accepted_answers:
+        - अ
+        accepted_iast:
+        - a
+        hints:
+        - It is a as in alone.
+        explanation:
+          en: अ is a. a as in alone.
+    - slug: ls-sk-vowels-checkpoint-1-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: अ
+        iast: a
+        mode: reveal_then_recognize
+        audio_key: vowel_a
+        script_units: *id001
+        options:
+        - id: a
+          label: अ
+          label_iast: a
+        - id: b
+          label: आ
+          label_iast: ā
+        - id: c
+          label: इ
+          label_iast: i
+        correct_option_id: a
+        explanation:
+          en: That shape is अ (a). a as in alone.
+    - slug: ls-sk-vowels-checkpoint-1-5
+      type: script_recognize
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - introduce
+      payload:
+        prompt:
+          en: What sound does आ make?
+          sa: आ
+        glyph: आ
+        iast: ā
+        audio_key: vowel_aa
+        script_units: *id002
+        introduce: true
+        options:
+        - id: a
+          label: ā
+          label_iast: ā
+        - id: b
+          label: a
+          label_iast: a
+        - id: c
+          label: i
+          label_iast: i
+        correct_option_id: a
+        explanation:
+          en: आ (ā) — ā as in father. आ is long. Do not shorten it to the quick अ of alone.
+    - slug: ls-sk-vowels-checkpoint-1-6
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - minimal_pair
+      - sounds_similar
+      payload:
+        prompt:
+          en: These sounds are easy to mix up. Which one is ā?
+          sa: null
+        audio_key: vowel_aa
+        script_units:
+        - vowel-aa
+        - vowel-a
+        options:
+        - id: a
+          label: आ
+          label_iast: ā
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: अ
+          label_iast: a
+        correct_option_id: a
+        explanation:
+          en: आ is long. Do not shorten it to the quick अ of alone.
+    - slug: ls-sk-vowels-checkpoint-1-7
+      type: listen_type
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_type
+      payload:
+        prompt:
+          en: Listen and type the letter. Devanagari or IAST both count.
+          sa: null
+        audio_key: vowel_aa
+        input: type
+        expected_script: either
+        script_units: *id002
+        accepted_answers:
+        - आ
+        accepted_iast:
+        - ā
+        hints:
+        - It is ā as in father.
+        explanation:
+          en: आ is ā. ā as in father.
+    - slug: ex-conv-namaste
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - conversation
+      - script
+      - listen
+      payload:
+        prompt:
+          en: Rāma greets Sītā. Choose his greeting.
+          sa: नमस्ते
+        audio_key: sent_namaste
+        script_units:
+        - cons-na
+        - cons-ma
+        - cons-sa
+        - cons-ta
+        - matra-e
+        options:
+        - id: a
+          label: नमस्ते
+          label_iast: namaste
+        - id: b
+          label: आम्
+          label_iast: ām
+        - id: c
+          label: अस्ति
+          label_iast: asti
+        correct_option_id: a
+        explanation:
+          en: नमस्ते (namaste) is a respectful greeting. The ए you learned sits in the last syllable.
+  - slug: ls-sk-vowels-checkpoint-2
+    title: उ ए
+    sort_order: 2
+    lesson_kind: checkpoint
+    heart_mode: standard
+    exercises:
+    - slug: ls-sk-vowels-checkpoint-2-1
+      type: script_recognize
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - introduce
+      payload:
+        prompt:
+          en: What sound does उ make?
+          sa: उ
+        glyph: उ
+        iast: u
+        audio_key: vowel_u
+        script_units: *id005
+        introduce: true
+        options:
+        - id: a
+          label: u
+          label_iast: u
+        - id: b
+          label: a
+          label_iast: a
+        - id: c
+          label: ā
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: उ (u) — u as in put. उ is short, with rounded lips. ऊ holds that rounding longer.
+    - slug: ls-sk-vowels-checkpoint-2-2
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      payload:
+        prompt:
+          en: Listen, then pick the letter.
+          sa: null
+        audio_key: vowel_u
+        script_units:
+        - vowel-u
+        options:
+        - id: a
+          label: उ
+          label_iast: u
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard उ (u): u as in put.'
+    - slug: ls-sk-vowels-checkpoint-2-3
+      type: listen_type
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_type
+      payload:
+        prompt:
+          en: Listen and type the letter. Devanagari or IAST both count.
+          sa: null
+        audio_key: vowel_u
+        input: type
+        expected_script: either
+        script_units: *id005
+        accepted_answers:
+        - उ
+        accepted_iast:
+        - u
+        hints:
+        - It is u as in put.
+        explanation:
+          en: उ is u. u as in put.
+    - slug: ls-sk-vowels-checkpoint-2-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: उ
+        iast: u
+        mode: reveal_then_recognize
+        audio_key: vowel_u
+        script_units: *id005
+        options:
+        - id: a
+          label: उ
+          label_iast: u
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is उ (u). u as in put.
+    - slug: ls-sk-vowels-checkpoint-2-5
+      type: script_recognize
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - introduce
+      payload:
+        prompt:
+          en: What sound does ए make?
+          sa: ए
+        glyph: ए
+        iast: e
+        audio_key: vowel_e
+        script_units: *id007
+        introduce: true
+        options:
+        - id: a
+          label: e
+          label_iast: e
+        - id: b
+          label: a
+          label_iast: a
+        - id: c
+          label: ā
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: ए (e) — e as in they. ए is a long e. ऐ glides, like the vowel in aisle.
+    - slug: ls-sk-vowels-checkpoint-2-6
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - minimal_pair
+      - sounds_similar
+      payload:
+        prompt:
+          en: These sounds are easy to mix up. Which one is e?
+          sa: null
+        audio_key: vowel_e
+        script_units:
+        - vowel-e
+        - vowel-u
+        options:
+        - id: a
+          label: ए
+          label_iast: e
+        - id: b
+          label: उ
+          label_iast: u
+        - id: c
+          label: अ
+          label_iast: a
+        correct_option_id: a
+        explanation:
+          en: ए is a long e. ऐ glides, like the vowel in aisle.
+    - slug: ls-sk-vowels-checkpoint-2-7
+      type: listen_type
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_type
+      payload:
+        prompt:
+          en: Listen and type the letter. Devanagari or IAST both count.
+          sa: null
+        audio_key: vowel_e
+        input: type
+        expected_script: either
+        script_units: *id007
+        accepted_answers:
+        - ए
+        accepted_iast:
+        - e
+        hints:
+        - It is e as in they.
+        explanation:
+          en: ए is e. e as in they.
+    - slug: ls-sk-vowels-checkpoint-2-8
+      type: match_pairs
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - match
+      payload:
+        prompt:
+          en: Match each letter to its sound.
+          sa: null
+        script_units:
+        - vowel-u
+        - vowel-e
+        - vowel-a
+        - vowel-aa
+        pairs:
+        - left: उ
+          left_iast: u
+          right: u as in put
+          audio_key: vowel_u
+        - left: ए
+          left_iast: e
+          right: e as in they
+          audio_key: vowel_e
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
+        - left: आ
+          left_iast: ā
+          right: ā as in father
+          audio_key: vowel_aa
+        explanation:
+          en: Say each one aloud as you match it. The short line under a new letter is its sound.

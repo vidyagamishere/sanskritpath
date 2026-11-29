@@ -1,0 +1,98 @@
+achievements:
+- slug: first-lesson
+  title: First steps
+  description: Finish your first lesson.
+  xp_reward: 10
+  gem_reward: 1
+  rule:
+    type: lessons_completed
+    count: 1
+  icon_key: first-lesson
+- slug: first-sentence
+  title: A first sentence
+  description: Finish the first-sentences skill.
+  xp_reward: 15
+  gem_reward: 2
+  rule:
+    type: skill_complete
+    skill_slug: sk-first-sentences
+  icon_key: first-sentence
+- slug: script-starter
+  title: Script starter
+  description: Finish the vowels unit.
+  xp_reward: 20
+  gem_reward: 2
+  rule:
+    type: unit_complete
+    unit_slug: unit-script-vowels
+  icon_key: script-starter
+- slug: script-adept
+  title: Script adept
+  description: Finish the consonants unit.
+  xp_reward: 25
+  gem_reward: 3
+  rule:
+    type: unit_complete
+    unit_slug: unit-script-consonants
+  icon_key: script-adept
+- slug: streak-3
+  title: Three mornings
+  description: Meet your goal three days in a row.
+  xp_reward: 15
+  gem_reward: 2
+  rule:
+    type: streak
+    days: 3
+  icon_key: streak-3
+- slug: streak-7
+  title: A week of practice
+  description: Meet your goal seven days in a row.
+  xp_reward: 30
+  gem_reward: 4
+  rule:
+    type: streak
+    days: 7
+  icon_key: streak-7
+- slug: xp-100
+  title: One hundred
+  description: Earn 100 XP.
+  xp_reward: 10
+  gem_reward: 1
+  rule:
+    type: lifetime_xp
+    xp: 100
+  icon_key: xp-100
+- slug: words-10
+  title: Ten words
+  description: Review ten words at least once.
+  xp_reward: 15
+  gem_reward: 2
+  rule:
+    type: words_reviewed
+    count: 10
+  icon_key: words-10
+- slug: perfect-lesson
+  title: Clean lesson
+  description: Finish a lesson with no mistakes.
+  xp_reward: 10
+  gem_reward: 1
+  rule:
+    type: perfect_lesson
+  icon_key: perfect-lesson
+- slug: letters-10
+  title: Ten letters
+  description: Master ten script signs, so their sounds can fade.
+  xp_reward: 15
+  gem_reward: 2
+  rule:
+    type: letters_mastered
+    count: 10
+  icon_key: letters-10
+- slug: script-reader
+  title: Script reader
+  description: Master the vowels and consonants that gate reading.
+  xp_reward: 40
+  gem_reward: 5
+  rule:
+    type: script_reader
+  icon_key: script-reader

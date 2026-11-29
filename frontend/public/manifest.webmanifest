@@ -1,0 +1,9 @@
+{
+  "name": "SanskritPath",
+  "short_name": "SanskritPath",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F1E3",
+  "theme_color": "#0F3D33",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

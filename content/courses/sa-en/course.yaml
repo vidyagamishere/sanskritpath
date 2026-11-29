@@ -1,0 +1,104 @@
+slug: sa-en
+target_lang: sa
+instruction_lang: en
+title: Sanskrit
+description: Learn to read, write, and understand Sanskrit through English. Start with the Devanagari
+  letters, then everyday words, first sentences, and step up to richer grammar — short lessons, every
+  day.
+is_published: true
+sort_order: 1
+roadmap:
+- slug: unit-script-vowels
+  title: The vowels
+  description: Hear, read, and trace the independent vowels, then use them in a short greeting.
+- slug: unit-script-consonants
+  title: The consonants and first words
+  description: Read the consonant rows and a few first sentences.
+- slug: unit-conjuncts-and-sounds
+  title: Conjuncts, syllables, and digits
+  status: coming_soon
+  description: Read common joins such as क्ष and the digits ०–९.
+- slug: unit-names-greetings
+  title: Names and greetings
+  status: coming_soon
+  description: Say your name and answer a polite greeting.
+- slug: unit-this-and-that
+  title: This and that
+  status: coming_soon
+  description: Point to someone or something with this and that.
+- slug: unit-things-around-us
+  title: Things around us
+  status: coming_soon
+  description: Say that a thing is here, or that it is not.
+- slug: unit-doing-words
+  title: Doing words
+  status: coming_soon
+  description: Talk about going, reading, and simple actions.
+- slug: unit-numbers
+  title: Numbers and how many
+  status: coming_soon
+  description: Count and ask how many.
+- slug: unit-nouns-a-stems
+  title: 'Nouns I: gender and a-stems'
+  status: coming_soon
+  description: Put a name and an object in a short sentence.
+- slug: unit-plurals
+  title: More than one
+  status: coming_soon
+  description: Speak about more than one person or thing.
+- slug: unit-pronouns
+  title: I, you, this, who
+  status: coming_soon
+  description: Use the everyday pronouns.
+- slug: unit-cases
+  title: Where things are
+  status: coming_soon
+  description: Add a simple of, in, or from to a sentence you know.
+- slug: unit-questions
+  title: Questions and time
+  status: coming_soon
+  description: Ask where, when, and how.
+- slug: unit-family
+  title: Family, work, and the day
+  status: coming_soon
+  description: Talk about the people and hours of a day.
+- slug: unit-feminine
+  title: Feminine stems and adjectives
+  status: coming_soon
+  description: Match a describing word to a feminine noun.
+- slug: unit-sandhi
+  title: Sandhi you can hear
+  status: coming_soon
+  description: Hear two words blend, then see the join.
+- slug: unit-verbs-ii
+  title: Verbs II
+  status: coming_soon
+  description: Meet a few more everyday verbs.
+- slug: unit-past
+  title: Talking about the past
+  status: coming_soon
+  description: Say what was, in a short line.
+- slug: unit-future
+  title: Talking about the future
+  status: coming_soon
+  description: Say what will be.
+- slug: unit-manner
+  title: Color and manner
+  status: coming_soon
+  description: Add quickly, slowly, and a few opposites.
+- slug: unit-gerunds
+  title: Having done, and in order to
+  status: coming_soon
+  description: Link two actions in one line.
+- slug: unit-longer
+  title: Longer sentences
+  status: coming_soon
+  description: Join ideas with when, if, and although.
+- slug: unit-compounds
+  title: Word-joining
+  status: coming_soon
+  description: Notice when two familiar words have been joined.
+- slug: unit-reading
+  title: A first classical reading
+  status: coming_soon
+  description: Read one short traditional line, word by word.

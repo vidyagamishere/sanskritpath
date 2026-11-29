@@ -1,0 +1,386 @@
+{
+  "vowels": {
+    "अ": {
+      "slug": "vowel-a",
+      "iast": "a"
+    },
+    "आ": {
+      "slug": "vowel-aa",
+      "iast": "ā"
+    },
+    "इ": {
+      "slug": "vowel-i",
+      "iast": "i"
+    },
+    "ई": {
+      "slug": "vowel-ii",
+      "iast": "ī"
+    },
+    "उ": {
+      "slug": "vowel-u",
+      "iast": "u"
+    },
+    "ऊ": {
+      "slug": "vowel-uu",
+      "iast": "ū"
+    },
+    "ऋ": {
+      "slug": "vowel-r",
+      "iast": "ṛ"
+    },
+    "ॠ": {
+      "slug": "vowel-rr",
+      "iast": "ṝ"
+    },
+    "ऌ": {
+      "slug": "vowel-l",
+      "iast": "ḷ"
+    },
+    "ॡ": {
+      "slug": "vowel-ll",
+      "iast": "ḹ"
+    },
+    "ए": {
+      "slug": "vowel-e",
+      "iast": "e"
+    },
+    "ऐ": {
+      "slug": "vowel-ai",
+      "iast": "ai"
+    },
+    "ओ": {
+      "slug": "vowel-o",
+      "iast": "o"
+    },
+    "औ": {
+      "slug": "vowel-au",
+      "iast": "au"
+    }
+  },
+  "consonants": {
+    "क": {
+      "slug": "cons-ka",
+      "stem": "k"
+    },
+    "ख": {
+      "slug": "cons-kha",
+      "stem": "kh"
+    },
+    "ग": {
+      "slug": "cons-ga",
+      "stem": "g"
+    },
+    "घ": {
+      "slug": "cons-gha",
+      "stem": "gh"
+    },
+    "ङ": {
+      "slug": "cons-nga",
+      "stem": "ṅ"
+    },
+    "च": {
+      "slug": "cons-ca",
+      "stem": "c"
+    },
+    "छ": {
+      "slug": "cons-cha",
+      "stem": "ch"
+    },
+    "ज": {
+      "slug": "cons-ja",
+      "stem": "j"
+    },
+    "झ": {
+      "slug": "cons-jha",
+      "stem": "jh"
+    },
+    "ञ": {
+      "slug": "cons-nya",
+      "stem": "ñ"
+    },
+    "ट": {
+      "slug": "cons-tta",
+      "stem": "ṭ"
+    },
+    "ठ": {
+      "slug": "cons-ttha",
+      "stem": "ṭh"
+    },
+    "ड": {
+      "slug": "cons-dda",
+      "stem": "ḍ"
+    },
+    "ढ": {
+      "slug": "cons-ddha",
+      "stem": "ḍh"
+    },
+    "ण": {
+      "slug": "cons-nna",
+      "stem": "ṇ"
+    },
+    "त": {
+      "slug": "cons-ta",
+      "stem": "t"
+    },
+    "थ": {
+      "slug": "cons-tha",
+      "stem": "th"
+    },
+    "द": {
+      "slug": "cons-da",
+      "stem": "d"
+    },
+    "ध": {
+      "slug": "cons-dha",
+      "stem": "dh"
+    },
+    "न": {
+      "slug": "cons-na",
+      "stem": "n"
+    },
+    "प": {
+      "slug": "cons-pa",
+      "stem": "p"
+    },
+    "फ": {
+      "slug": "cons-pha",
+      "stem": "ph"
+    },
+    "ब": {
+      "slug": "cons-ba",
+      "stem": "b"
+    },
+    "भ": {
+      "slug": "cons-bha",
+      "stem": "bh"
+    },
+    "म": {
+      "slug": "cons-ma",
+      "stem": "m"
+    },
+    "य": {
+      "slug": "cons-ya",
+      "stem": "y"
+    },
+    "र": {
+      "slug": "cons-ra",
+      "stem": "r"
+    },
+    "ल": {
+      "slug": "cons-la",
+      "stem": "l"
+    },
+    "व": {
+      "slug": "cons-va",
+      "stem": "v"
+    },
+    "श": {
+      "slug": "cons-sha",
+      "stem": "ś"
+    },
+    "ष": {
+      "slug": "cons-ssa",
+      "stem": "ṣ"
+    },
+    "स": {
+      "slug": "cons-sa",
+      "stem": "s"
+    },
+    "ह": {
+      "slug": "cons-ha",
+      "stem": "h"
+    }
+  },
+  "matras": {
+    "ा": {
+      "slug": "matra-aa",
+      "stem": "ā"
+    },
+    "ि": {
+      "slug": "matra-i",
+      "stem": "i"
+    },
+    "ी": {
+      "slug": "matra-ii",
+      "stem": "ī"
+    },
+    "ु": {
+      "slug": "matra-u",
+      "stem": "u"
+    },
+    "ू": {
+      "slug": "matra-uu",
+      "stem": "ū"
+    },
+    "ृ": {
+      "slug": "matra-r",
+      "stem": "ṛ"
+    },
+    "ॄ": {
+      "slug": "matra-rr",
+      "stem": "ṝ"
+    },
+    "ॢ": {
+      "slug": "matra-l",
+      "stem": "ḷ"
+    },
+    "े": {
+      "slug": "matra-e",
+      "stem": "e"
+    },
+    "ै": {
+      "slug": "matra-ai",
+      "stem": "ai"
+    },
+    "ो": {
+      "slug": "matra-o",
+      "stem": "o"
+    },
+    "ौ": {
+      "slug": "matra-au",
+      "stem": "au"
+    }
+  },
+  "digits": {
+    "०": {
+      "slug": "digit-0",
+      "iast": "0"
+    },
+    "१": {
+      "slug": "digit-1",
+      "iast": "1"
+    },
+    "२": {
+      "slug": "digit-2",
+      "iast": "2"
+    },
+    "३": {
+      "slug": "digit-3",
+      "iast": "3"
+    },
+    "४": {
+      "slug": "digit-4",
+      "iast": "4"
+    },
+    "५": {
+      "slug": "digit-5",
+      "iast": "5"
+    },
+    "६": {
+      "slug": "digit-6",
+      "iast": "6"
+    },
+    "७": {
+      "slug": "digit-7",
+      "iast": "7"
+    },
+    "८": {
+      "slug": "digit-8",
+      "iast": "8"
+    },
+    "९": {
+      "slug": "digit-9",
+      "iast": "9"
+    }
+  },
+  "conjuncts": {
+    "क्ष": "conj-ksha",
+    "त्र": "conj-tra",
+    "ज्ञ": "conj-jna",
+    "द्व": "conj-dva",
+    "त्व": "conj-tva",
+    "प्र": "conj-pra",
+    "न्द": "conj-nda"
+  },
+  "gates": {
+    "vowel-a": true,
+    "vowel-aa": true,
+    "vowel-i": true,
+    "vowel-ii": true,
+    "vowel-u": true,
+    "vowel-uu": true,
+    "vowel-r": true,
+    "vowel-rr": false,
+    "vowel-l": false,
+    "vowel-ll": false,
+    "vowel-e": true,
+    "vowel-ai": true,
+    "vowel-o": true,
+    "vowel-au": true,
+    "mark-anusvara": true,
+    "mark-visarga": true,
+    "mark-candrabindu": true,
+    "mark-virama": true,
+    "matra-aa": true,
+    "matra-i": true,
+    "matra-ii": true,
+    "matra-u": true,
+    "matra-uu": true,
+    "matra-r": true,
+    "matra-rr": false,
+    "matra-l": false,
+    "matra-e": true,
+    "matra-ai": true,
+    "matra-o": true,
+    "matra-au": true,
+    "cons-ka": true,
+    "cons-kha": true,
+    "cons-ga": true,
+    "cons-gha": true,
+    "cons-nga": false,
+    "cons-ca": true,
+    "cons-cha": true,
+    "cons-ja": true,
+    "cons-jha": true,
+    "cons-nya": false,
+    "cons-tta": true,
+    "cons-ttha": true,
+    "cons-dda": true,
+    "cons-ddha": true,
+    "cons-nna": true,
+    "cons-ta": true,
+    "cons-tha": true,
+    "cons-da": true,
+    "cons-dha": true,
+    "cons-na": true,
+    "cons-pa": true,
+    "cons-pha": true,
+    "cons-ba": true,
+    "cons-bha": true,
+    "cons-ma": true,
+    "cons-ya": true,
+    "cons-ra": true,
+    "cons-la": true,
+    "cons-va": true,
+    "cons-sha": true,
+    "cons-ssa": true,
+    "cons-sa": true,
+    "cons-ha": true,
+    "conj-ksha": true,
+    "conj-tra": true,
+    "conj-jna": true,
+    "conj-dva": true,
+    "conj-tva": true,
+    "conj-pra": true,
+    "conj-nda": true,
+    "digit-0": false,
+    "digit-1": false,
+    "digit-2": false,
+    "digit-3": false,
+    "digit-4": false,
+    "digit-5": false,
+    "digit-6": false,
+    "digit-7": false,
+    "digit-8": false,
+    "digit-9": false
+  },
+  "marks": {
+    "anusvara": "ं",
+    "visarga": "ः",
+    "candra": "ँ",
+    "virama": "्",
+    "anusvaraIast": "ṃ",
+    "visargaIast": "ḥ",
+    "candraIast": "m̐"
+  }
+}

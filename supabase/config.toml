@@ -1,0 +1,6 @@
+# Optional Supabase CLI config. The owner can paste migrations in the SQL Editor
+# instead of using the CLI. See docs/SUPABASE_SETUP.md.
+project_id = "sanskritpath"
+
+[db]
+major_version = 15
