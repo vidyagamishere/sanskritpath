@@ -1,0 +1,316 @@
+lexemes:
+- slug: lx-a
+  lemma: अ
+  lemma_latin: a
+  pos: letter
+  gender: null
+  audio_key: vowel_a
+  gloss: the short vowel a
+  tags:
+  - letter
+- slug: lx-aa
+  lemma: आ
+  lemma_latin: ā
+  pos: letter
+  gender: null
+  audio_key: vowel_aa
+  gloss: the long vowel ā
+  tags:
+  - letter
+- slug: lx-i
+  lemma: इ
+  lemma_latin: i
+  pos: letter
+  gender: null
+  audio_key: vowel_i
+  gloss: the short vowel i
+  tags:
+  - letter
+- slug: lx-ii
+  lemma: ई
+  lemma_latin: ī
+  pos: letter
+  gender: null
+  audio_key: vowel_ii
+  gloss: the long vowel ī
+  tags:
+  - letter
+- slug: lx-u
+  lemma: उ
+  lemma_latin: u
+  pos: letter
+  gender: null
+  audio_key: vowel_u
+  gloss: the short vowel u
+  tags:
+  - letter
+- slug: lx-uu
+  lemma: ऊ
+  lemma_latin: ū
+  pos: letter
+  gender: null
+  audio_key: vowel_uu
+  gloss: the long vowel ū
+  tags:
+  - letter
+- slug: lx-e
+  lemma: ए
+  lemma_latin: e
+  pos: letter
+  gender: null
+  audio_key: vowel_e
+  gloss: the vowel e
+  tags:
+  - letter
+- slug: lx-o
+  lemma: ओ
+  lemma_latin: o
+  pos: letter
+  gender: null
+  audio_key: vowel_o
+  gloss: the vowel o
+  tags:
+  - letter
+- slug: lx-ka
+  lemma: क
+  lemma_latin: ka
+  pos: letter
+  gender: null
+  audio_key: cons_ka
+  gloss: the consonant ka
+  tags:
+  - letter
+- slug: lx-ca
+  lemma: च
+  lemma_latin: ca
+  pos: letter
+  gender: null
+  audio_key: cons_ca
+  gloss: the consonant ca
+  tags:
+  - letter
+- slug: lx-tta
+  lemma: ट
+  lemma_latin: ṭa
+  pos: letter
+  gender: null
+  audio_key: cons_tta
+  gloss: the consonant ṭa
+  tags:
+  - letter
+- slug: lx-ta
+  lemma: त
+  lemma_latin: ta
+  pos: letter
+  gender: null
+  audio_key: cons_ta
+  gloss: the consonant ta
+  tags:
+  - letter
+- slug: lx-pa
+  lemma: प
+  lemma_latin: pa
+  pos: letter
+  gender: null
+  audio_key: cons_pa
+  gloss: the consonant pa
+  tags:
+  - letter
+- slug: lx-rama
+  lemma: राम
+  lemma_latin: rāma
+  pos: noun
+  gender: m
+  audio_key: word_rama
+  gloss: Rāma, a traditional name
+  tags:
+  - core
+- slug: lx-sita
+  lemma: सीता
+  lemma_latin: sītā
+  pos: noun
+  gender: f
+  audio_key: word_sita
+  gloss: Sītā, a traditional name
+  tags:
+  - core
+- slug: lx-kamala
+  lemma: कमल
+  lemma_latin: kamala
+  pos: noun
+  gender: n
+  audio_key: word_kamala
+  gloss: lotus
+  tags:
+  - core
+- slug: lx-guru
+  lemma: गुरु
+  lemma_latin: guru
+  pos: noun
+  gender: m
+  audio_key: word_guru
+  gloss: teacher
+  tags:
+  - core
+- slug: lx-phala
+  lemma: फल
+  lemma_latin: phala
+  pos: noun
+  gender: n
+  audio_key: word_phala
+  gloss: fruit
+  tags:
+  - core
+- slug: lx-phalam
+  lemma: फलम्
+  lemma_latin: phalam
+  pos: noun
+  gender: n
+  audio_key: word_phalam
+  gloss: a fruit
+  tags:
+  - core
+- slug: lx-jala
+  lemma: जल
+  lemma_latin: jala
+  pos: noun
+  gender: n
+  audio_key: word_jala
+  gloss: water
+  tags:
+  - core
+- slug: lx-jalam
+  lemma: जलम्
+  lemma_latin: jalam
+  pos: noun
+  gender: n
+  audio_key: word_jalam
+  gloss: water
+  tags:
+  - core
+- slug: lx-nara
+  lemma: नर
+  lemma_latin: nara
+  pos: noun
+  gender: m
+  audio_key: word_nara
+  gloss: man
+  tags:
+  - core
+- slug: lx-vana
+  lemma: वन
+  lemma_latin: vana
+  pos: noun
+  gender: n
+  audio_key: word_vana
+  gloss: forest
+  tags:
+  - core
+- slug: lx-grham
+  lemma: गृहम्
+  lemma_latin: gṛham
+  pos: noun
+  gender: n
+  audio_key: word_grham
+  gloss: house
+  tags:
+  - core
+- slug: lx-pustakam
+  lemma: पुस्तकम्
+  lemma_latin: pustakam
+  pos: noun
+  gender: n
+  audio_key: word_pustakam
+  gloss: book
+  tags:
+  - core
+- slug: lx-namaste
+  lemma: नमस्ते
+  lemma_latin: namaste
+  pos: phrase
+  gender: null
+  audio_key: word_namaste
+  gloss: a respectful greeting
+  tags:
+  - core
+- slug: lx-dhanyavadah
+  lemma: धन्यवादः
+  lemma_latin: dhanyavādaḥ
+  pos: phrase
+  gender: null
+  audio_key: word_dhanyavadah
+  gloss: thank you
+  tags:
+  - core
+- slug: lx-asti
+  lemma: अस्ति
+  lemma_latin: asti
+  pos: verb
+  gender: null
+  audio_key: word_asti
+  gloss: is; there is
+  tags:
+  - core
+- slug: lx-nasti
+  lemma: नास्ति
+  lemma_latin: nāsti
+  pos: verb
+  gender: null
+  audio_key: word_nasti
+  gloss: is not; there is not
+  tags:
+  - core
+- slug: lx-gacchati
+  lemma: गच्छति
+  lemma_latin: gacchati
+  pos: verb
+  gender: null
+  audio_key: word_gacchati
+  gloss: goes
+  tags:
+  - core
+- slug: lx-pathati
+  lemma: पठति
+  lemma_latin: paṭhati
+  pos: verb
+  gender: null
+  audio_key: word_pathati
+  gloss: reads; studies
+  tags:
+  - core
+- slug: lx-aham
+  lemma: अहम्
+  lemma_latin: aham
+  pos: pronoun
+  gender: null
+  audio_key: word_aham
+  gloss: I
+  tags:
+  - core
+- slug: lx-bhavan
+  lemma: भवान्
+  lemma_latin: bhavān
+  pos: pronoun
+  gender: m
+  audio_key: word_bhavan
+  gloss: you (polite)
+  tags:
+  - core
+- slug: lx-atra
+  lemma: अत्र
+  lemma_latin: atra
+  pos: adverb
+  gender: null
+  audio_key: word_atra
+  gloss: here
+  tags:
+  - core
+- slug: lx-tatra
+  lemma: तत्र
+  lemma_latin: tatra
+  pos: adverb
+  gender: null
+  audio_key: word_tatra
+  gloss: there
+  tags:
+  - core

@@ -1,0 +1,1204 @@
+script_units:
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: a as in alone
+  articulation: guttural
+  length_class: short
+  aspiration: null
+  voicing: null
+  contrast_note: अ is short and relaxed. आ is the same sound held longer, as in father.
+  slug: vowel-a
+  glyph: अ
+  iast: a
+  kind: vowel
+  audio_key: vowel_a
+  sort_order: 1
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: ā as in father
+  articulation: guttural
+  length_class: long
+  aspiration: null
+  voicing: null
+  contrast_note: आ is long. Do not shorten it to the quick अ of alone.
+  slug: vowel-aa
+  glyph: आ
+  iast: ā
+  kind: vowel
+  audio_key: vowel_aa
+  sort_order: 2
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: i as in pin
+  articulation: palatal
+  length_class: short
+  aspiration: null
+  voicing: null
+  contrast_note: इ is short, as in pin. ई is the same sound held longer, as in machine.
+  slug: vowel-i
+  glyph: इ
+  iast: i
+  kind: vowel
+  audio_key: vowel_i
+  sort_order: 3
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: ī as in machine
+  articulation: palatal
+  length_class: long
+  aspiration: null
+  voicing: null
+  contrast_note: ई is long. इ is the short partner.
+  slug: vowel-ii
+  glyph: ई
+  iast: ī
+  kind: vowel
+  audio_key: vowel_ii
+  sort_order: 4
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: u as in put
+  articulation: labial
+  length_class: short
+  aspiration: null
+  voicing: null
+  contrast_note: उ is short, with rounded lips. ऊ holds that rounding longer.
+  slug: vowel-u
+  glyph: उ
+  iast: u
+  kind: vowel
+  audio_key: vowel_u
+  sort_order: 5
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: ū as in rule
+  articulation: labial
+  length_class: long
+  aspiration: null
+  voicing: null
+  contrast_note: ऊ is the long partner of उ.
+  slug: vowel-uu
+  glyph: ऊ
+  iast: ū
+  kind: vowel
+  audio_key: vowel_uu
+  sort_order: 6
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: ṛ, a short vowel like ri in rig
+  articulation: cerebral
+  length_class: short
+  aspiration: null
+  voicing: null
+  contrast_note: ऋ is a vowel, not the consonant र. The tongue tip lifts briefly.
+  slug: vowel-r
+  glyph: ऋ
+  iast: ṛ
+  kind: vowel
+  audio_key: vowel_r
+  sort_order: 7
+- language_code: sa
+  is_mastery_gate: false
+  audio_url: null
+  approx_en: ṝ, the long form of ṛ
+  articulation: cerebral
+  length_class: long
+  aspiration: null
+  voicing: null
+  contrast_note: ॠ is rare. You only need to recognize it.
+  slug: vowel-rr
+  glyph: ॠ
+  iast: ṝ
+  kind: vowel
+  audio_key: vowel_rr
+  sort_order: 8
+- language_code: sa
+  is_mastery_gate: false
+  audio_url: null
+  approx_en: ḷ, a rare vowel like li
+  articulation: dental
+  length_class: short
+  aspiration: null
+  voicing: null
+  contrast_note: ऌ is rare. Recognize it; it does not block reading practice.
+  slug: vowel-l
+  glyph: ऌ
+  iast: ḷ
+  kind: vowel
+  audio_key: vowel_l
+  sort_order: 9
+- language_code: sa
+  is_mastery_gate: false
+  audio_url: null
+  approx_en: ḹ, the long form of ḷ
+  articulation: dental
+  length_class: long
+  aspiration: null
+  voicing: null
+  contrast_note: ॡ is very rare. Recognition is enough.
+  slug: vowel-ll
+  glyph: ॡ
+  iast: ḹ
+  kind: vowel
+  audio_key: vowel_ll
+  sort_order: 10
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: e as in they
+  articulation: palatal
+  length_class: long
+  aspiration: null
+  voicing: null
+  contrast_note: ए is a long e. ऐ glides, like the vowel in aisle.
+  slug: vowel-e
+  glyph: ए
+  iast: e
+  kind: vowel
+  audio_key: vowel_e
+  sort_order: 11
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: ai as in aisle
+  articulation: palatal
+  length_class: long
+  aspiration: null
+  voicing: null
+  contrast_note: ऐ is a glide. ए is a steady e, as in they.
+  slug: vowel-ai
+  glyph: ऐ
+  iast: ai
+  kind: vowel
+  audio_key: vowel_ai
+  sort_order: 12
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: o as in go
+  articulation: labial
+  length_class: long
+  aspiration: null
+  voicing: null
+  contrast_note: ओ is a steady o. औ glides, as in cow.
+  slug: vowel-o
+  glyph: ओ
+  iast: o
+  kind: vowel
+  audio_key: vowel_o
+  sort_order: 13
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: au as in cow
+  articulation: labial
+  length_class: long
+  aspiration: null
+  voicing: null
+  contrast_note: औ is a glide. ओ is the steady o of go.
+  slug: vowel-au
+  glyph: औ
+  iast: au
+  kind: vowel
+  audio_key: vowel_au
+  sort_order: 14
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: a nasal hum; the exact n or m follows the next sound
+  articulation: nasal
+  length_class: null
+  aspiration: null
+  voicing: null
+  contrast_note: ं borrows the nasal of the following consonant. Before a pause it is a simple hum.
+  slug: mark-anusvara
+  glyph: ं
+  iast: ṃ
+  kind: mark
+  audio_key: mark_anusvara
+  sort_order: 15
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: a soft echo of h after the vowel
+  articulation: guttural
+  length_class: null
+  aspiration: null
+  voicing: null
+  contrast_note: ः is a light breath after the vowel, as at the end of नमः.
+  slug: mark-visarga
+  glyph: ः
+  iast: ḥ
+  kind: mark
+  audio_key: mark_visarga
+  sort_order: 16
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: a light nasal color on the vowel
+  articulation: nasal
+  length_class: null
+  aspiration: null
+  voicing: null
+  contrast_note: ँ nasalizes the vowel itself. ं is a separate nasal consonant sound.
+  slug: mark-candrabindu
+  glyph: ँ
+  iast: m̐
+  kind: mark
+  audio_key: mark_candrabindu
+  sort_order: 17
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: no vowel; the consonant stops short
+  articulation: mark
+  length_class: null
+  aspiration: null
+  voicing: null
+  contrast_note: ् cancels the short a that a consonant letter otherwise carries. क is ka; क् is k.
+  slug: mark-virama
+  glyph: ्
+  iast: ∅
+  kind: mark
+  audio_key: mark_virama
+  sort_order: 18
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: ā as in father, written after the consonant
+  articulation: guttural
+  length_class: long
+  aspiration: null
+  voicing: null
+  contrast_note: ा lengthens the inherent a. का is kā, not ka.
+  slug: matra-aa
+  glyph: ा
+  iast: ā
+  kind: matra
+  audio_key: matra_aa
+  sort_order: 19
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: i as in pin, written before the consonant
+  articulation: palatal
+  length_class: short
+  aspiration: null
+  voicing: null
+  contrast_note: ि is short i. The sign sits before the consonant, but you say it after.
+  slug: matra-i
+  glyph: ि
+  iast: i
+  kind: matra
+  audio_key: matra_i
+  sort_order: 20
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: ī as in machine
+  articulation: palatal
+  length_class: long
+  aspiration: null
+  voicing: null
+  contrast_note: ी is the long partner of ि.
+  slug: matra-ii
+  glyph: ी
+  iast: ī
+  kind: matra
+  audio_key: matra_ii
+  sort_order: 21
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: u as in put, written under the consonant
+  articulation: labial
+  length_class: short
+  aspiration: null
+  voicing: null
+  contrast_note: ु is short u. ू is the same sound held longer.
+  slug: matra-u
+  glyph: ु
+  iast: u
+  kind: matra
+  audio_key: matra_u
+  sort_order: 22
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: ū as in rule
+  articulation: labial
+  length_class: long
+  aspiration: null
+  voicing: null
+  contrast_note: ू is long u.
+  slug: matra-uu
+  glyph: ू
+  iast: ū
+  kind: matra
+  audio_key: matra_uu
+  sort_order: 23
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: ṛ, the vowel ri under the consonant
+  articulation: cerebral
+  length_class: short
+  aspiration: null
+  voicing: null
+  contrast_note: ृ is the vowel ऋ attached to a consonant. कृ is kṛ.
+  slug: matra-r
+  glyph: ृ
+  iast: ṛ
+  kind: matra
+  audio_key: matra_r
+  sort_order: 24
+- language_code: sa
+  is_mastery_gate: false
+  audio_url: null
+  approx_en: ṝ, the long vocalic r
+  articulation: cerebral
+  length_class: long
+  aspiration: null
+  voicing: null
+  contrast_note: ॄ is rare. Recognize it.
+  slug: matra-rr
+  glyph: ॄ
+  iast: ṝ
+  kind: matra
+  audio_key: matra_rr
+  sort_order: 25
+- language_code: sa
+  is_mastery_gate: false
+  audio_url: null
+  approx_en: ḷ, the rare vocalic l
+  articulation: dental
+  length_class: short
+  aspiration: null
+  voicing: null
+  contrast_note: ॢ is rare. Recognize it.
+  slug: matra-l
+  glyph: ॢ
+  iast: ḷ
+  kind: matra
+  audio_key: matra_l
+  sort_order: 26
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: e as in they
+  articulation: palatal
+  length_class: long
+  aspiration: null
+  voicing: null
+  contrast_note: े is a steady e. ै glides.
+  slug: matra-e
+  glyph: े
+  iast: e
+  kind: matra
+  audio_key: matra_e
+  sort_order: 27
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: ai as in aisle
+  articulation: palatal
+  length_class: long
+  aspiration: null
+  voicing: null
+  contrast_note: ै is the glide. े is the steady e.
+  slug: matra-ai
+  glyph: ै
+  iast: ai
+  kind: matra
+  audio_key: matra_ai
+  sort_order: 28
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: o as in go
+  articulation: labial
+  length_class: long
+  aspiration: null
+  voicing: null
+  contrast_note: ो is a steady o. ौ glides, as in cow.
+  slug: matra-o
+  glyph: ो
+  iast: o
+  kind: matra
+  audio_key: matra_o
+  sort_order: 29
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: au as in cow
+  articulation: labial
+  length_class: long
+  aspiration: null
+  voicing: null
+  contrast_note: ौ is the glide. ो is the steady o.
+  slug: matra-au
+  glyph: ौ
+  iast: au
+  kind: matra
+  audio_key: matra_au
+  sort_order: 30
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: k as in skin, with a short a
+  articulation: guttural
+  length_class: null
+  aspiration: unaspirated
+  voicing: voiceless
+  contrast_note: क has no puff of air. ख adds a clear puff. English k in kite is closer to ख.
+  slug: cons-ka
+  glyph: क
+  iast: ka
+  kind: consonant
+  audio_key: cons_ka
+  sort_order: 31
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: kh, a k with a puff of air
+  articulation: guttural
+  length_class: null
+  aspiration: aspirated
+  voicing: voiceless
+  contrast_note: ख is क plus a puff of breath. Hold a hand in front of your mouth and feel it.
+  slug: cons-kha
+  glyph: ख
+  iast: kha
+  kind: consonant
+  audio_key: cons_kha
+  sort_order: 32
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: g as in go, with a short a
+  articulation: guttural
+  length_class: null
+  aspiration: unaspirated
+  voicing: voiced
+  contrast_note: ग is voiced, like g in go. घ adds a puff of air to that voiced g.
+  slug: cons-ga
+  glyph: ग
+  iast: ga
+  kind: consonant
+  audio_key: cons_ga
+  sort_order: 33
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: gh, a voiced g with a puff of air
+  articulation: guttural
+  length_class: null
+  aspiration: aspirated
+  voicing: voiced
+  contrast_note: घ is the aspirated partner of ग.
+  slug: cons-gha
+  glyph: घ
+  iast: gha
+  kind: consonant
+  audio_key: cons_gha
+  sort_order: 34
+- language_code: sa
+  is_mastery_gate: false
+  audio_url: null
+  approx_en: ng as in sing, usually before k or g
+  articulation: guttural
+  length_class: null
+  aspiration: unaspirated
+  voicing: nasal
+  contrast_note: ङ is the nasal of the क row. You mostly meet it inside clusters. Recognition is enough
+    for now.
+  slug: cons-nga
+  glyph: ङ
+  iast: ṅa
+  kind: consonant
+  audio_key: cons_nga
+  sort_order: 35
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: ch as in church, tighter and without a puff
+  articulation: palatal
+  length_class: null
+  aspiration: unaspirated
+  voicing: voiceless
+  contrast_note: च is unaspirated. छ is the same place with a puff of air.
+  slug: cons-ca
+  glyph: च
+  iast: ca
+  kind: consonant
+  audio_key: cons_ca
+  sort_order: 36
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: ch with a strong puff of air
+  articulation: palatal
+  length_class: null
+  aspiration: aspirated
+  voicing: voiceless
+  contrast_note: छ is the aspirated partner of च.
+  slug: cons-cha
+  glyph: छ
+  iast: cha
+  kind: consonant
+  audio_key: cons_cha
+  sort_order: 37
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: j as in jam
+  articulation: palatal
+  length_class: null
+  aspiration: unaspirated
+  voicing: voiced
+  contrast_note: ज is voiced. झ adds a puff.
+  slug: cons-ja
+  glyph: ज
+  iast: ja
+  kind: consonant
+  audio_key: cons_ja
+  sort_order: 38
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: jh, a voiced j with a puff of air
+  articulation: palatal
+  length_class: null
+  aspiration: aspirated
+  voicing: voiced
+  contrast_note: झ is the aspirated partner of ज.
+  slug: cons-jha
+  glyph: झ
+  iast: jha
+  kind: consonant
+  audio_key: cons_jha
+  sort_order: 39
+- language_code: sa
+  is_mastery_gate: false
+  audio_url: null
+  approx_en: ny as in canyon
+  articulation: palatal
+  length_class: null
+  aspiration: unaspirated
+  voicing: nasal
+  contrast_note: ञ is the nasal of the च row. Recognition is enough for now.
+  slug: cons-nya
+  glyph: ञ
+  iast: ña
+  kind: consonant
+  audio_key: cons_nya
+  sort_order: 40
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: ṭ, a t with the tongue curled back
+  articulation: cerebral
+  length_class: null
+  aspiration: unaspirated
+  voicing: voiceless
+  contrast_note: ट curls the tongue back to the roof of the mouth. त touches the teeth. They are different
+    letters.
+  slug: cons-tta
+  glyph: ट
+  iast: ṭa
+  kind: consonant
+  audio_key: cons_tta
+  sort_order: 41
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: ṭh, a curled-back t with a puff of air
+  articulation: cerebral
+  length_class: null
+  aspiration: aspirated
+  voicing: voiceless
+  contrast_note: ठ is the aspirated partner of ट.
+  slug: cons-ttha
+  glyph: ठ
+  iast: ṭha
+  kind: consonant
+  audio_key: cons_ttha
+  sort_order: 42
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: ḍ, a curled-back d
+  articulation: cerebral
+  length_class: null
+  aspiration: unaspirated
+  voicing: voiced
+  contrast_note: ड is the voiced cerebral stop. ढ adds a puff.
+  slug: cons-dda
+  glyph: ड
+  iast: ḍa
+  kind: consonant
+  audio_key: cons_dda
+  sort_order: 43
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: ḍh, a curled-back d with a puff of air
+  articulation: cerebral
+  length_class: null
+  aspiration: aspirated
+  voicing: voiced
+  contrast_note: ढ is the aspirated partner of ड.
+  slug: cons-ddha
+  glyph: ढ
+  iast: ḍha
+  kind: consonant
+  audio_key: cons_ddha
+  sort_order: 44
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: ṇ, an n with the tongue curled back
+  articulation: cerebral
+  length_class: null
+  aspiration: unaspirated
+  voicing: nasal
+  contrast_note: ण is cerebral. न is dental, with the tongue on the teeth.
+  slug: cons-nna
+  glyph: ण
+  iast: ṇa
+  kind: consonant
+  audio_key: cons_nna
+  sort_order: 45
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: t with the tongue on the teeth, no puff
+  articulation: dental
+  length_class: null
+  aspiration: unaspirated
+  voicing: voiceless
+  contrast_note: त touches the teeth and has no puff. ट curls the tongue back. थ adds a puff to त.
+  slug: cons-ta
+  glyph: त
+  iast: ta
+  kind: consonant
+  audio_key: cons_ta
+  sort_order: 46
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: th, a dental t with a puff of air (not English th)
+  articulation: dental
+  length_class: null
+  aspiration: aspirated
+  voicing: voiceless
+  contrast_note: थ is त plus a puff. It is not the th of think.
+  slug: cons-tha
+  glyph: थ
+  iast: tha
+  kind: consonant
+  audio_key: cons_tha
+  sort_order: 47
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: d with the tongue on the teeth
+  articulation: dental
+  length_class: null
+  aspiration: unaspirated
+  voicing: voiced
+  contrast_note: द is a dental d. ध adds a puff of air.
+  slug: cons-da
+  glyph: द
+  iast: da
+  kind: consonant
+  audio_key: cons_da
+  sort_order: 48
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: dh, a dental d with a puff of air
+  articulation: dental
+  length_class: null
+  aspiration: aspirated
+  voicing: voiced
+  contrast_note: ध is the aspirated partner of द.
+  slug: cons-dha
+  glyph: ध
+  iast: dha
+  kind: consonant
+  audio_key: cons_dha
+  sort_order: 49
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: n with the tongue on the teeth
+  articulation: dental
+  length_class: null
+  aspiration: unaspirated
+  voicing: nasal
+  contrast_note: न is the dental nasal. ण is the curled-back nasal.
+  slug: cons-na
+  glyph: न
+  iast: na
+  kind: consonant
+  audio_key: cons_na
+  sort_order: 50
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: p as in spin, with a short a
+  articulation: labial
+  length_class: null
+  aspiration: unaspirated
+  voicing: voiceless
+  contrast_note: प has no puff. फ adds one. फ is not the English f.
+  slug: cons-pa
+  glyph: प
+  iast: pa
+  kind: consonant
+  audio_key: cons_pa
+  sort_order: 51
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: ph, a p with a puff of air, not English f
+  articulation: labial
+  length_class: null
+  aspiration: aspirated
+  voicing: voiceless
+  contrast_note: फ is प plus a puff of breath.
+  slug: cons-pha
+  glyph: फ
+  iast: pha
+  kind: consonant
+  audio_key: cons_pha
+  sort_order: 52
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: b as in boy
+  articulation: labial
+  length_class: null
+  aspiration: unaspirated
+  voicing: voiced
+  contrast_note: ब is voiced. भ adds a puff.
+  slug: cons-ba
+  glyph: ब
+  iast: ba
+  kind: consonant
+  audio_key: cons_ba
+  sort_order: 53
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: bh, a b with a puff of air
+  articulation: labial
+  length_class: null
+  aspiration: aspirated
+  voicing: voiced
+  contrast_note: भ is the aspirated partner of ब.
+  slug: cons-bha
+  glyph: भ
+  iast: bha
+  kind: consonant
+  audio_key: cons_bha
+  sort_order: 54
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: m as in moon
+  articulation: labial
+  length_class: null
+  aspiration: unaspirated
+  voicing: nasal
+  contrast_note: म is the labial nasal, the m of नमः.
+  slug: cons-ma
+  glyph: म
+  iast: ma
+  kind: consonant
+  audio_key: cons_ma
+  sort_order: 55
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: y as in yes
+  articulation: palatal
+  length_class: null
+  aspiration: unaspirated
+  voicing: voiced
+  contrast_note: य glides, like y in yes.
+  slug: cons-ya
+  glyph: य
+  iast: ya
+  kind: consonant
+  audio_key: cons_ya
+  sort_order: 56
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: a tapped r
+  articulation: cerebral
+  length_class: null
+  aspiration: unaspirated
+  voicing: voiced
+  contrast_note: र is a quick tap. ऋ is a vowel; र is a consonant.
+  slug: cons-ra
+  glyph: र
+  iast: ra
+  kind: consonant
+  audio_key: cons_ra
+  sort_order: 57
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: l as in let
+  articulation: dental
+  length_class: null
+  aspiration: unaspirated
+  voicing: voiced
+  contrast_note: ल touches the teeth, like a clear l.
+  slug: cons-la
+  glyph: ल
+  iast: la
+  kind: consonant
+  audio_key: cons_la
+  sort_order: 58
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: a soft v, between v and w
+  articulation: labial
+  length_class: null
+  aspiration: unaspirated
+  voicing: voiced
+  contrast_note: व is softer than English v. The lips come close, and the teeth barely touch.
+  slug: cons-va
+  glyph: व
+  iast: va
+  kind: consonant
+  audio_key: cons_va
+  sort_order: 59
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: sh as in ship, with the tongue forward
+  articulation: palatal
+  length_class: null
+  aspiration: unaspirated
+  voicing: voiceless
+  contrast_note: श is a forward sh. ष curls the tongue back. स is a plain s.
+  slug: cons-sha
+  glyph: श
+  iast: śa
+  kind: consonant
+  audio_key: cons_sha
+  sort_order: 60
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: ṣ, an sh with the tongue curled back
+  articulation: cerebral
+  length_class: null
+  aspiration: unaspirated
+  voicing: voiceless
+  contrast_note: ष is cerebral. श is palatal. स is a dental s.
+  slug: cons-ssa
+  glyph: ष
+  iast: ṣa
+  kind: consonant
+  audio_key: cons_ssa
+  sort_order: 61
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: s as in sun
+  articulation: dental
+  length_class: null
+  aspiration: unaspirated
+  voicing: voiceless
+  contrast_note: स is a sharp s. श and ष are both sh sounds, made in different places.
+  slug: cons-sa
+  glyph: स
+  iast: sa
+  kind: consonant
+  audio_key: cons_sa
+  sort_order: 62
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: h as in home
+  articulation: guttural
+  length_class: null
+  aspiration: unaspirated
+  voicing: voiced
+  contrast_note: ह is a voiced breath from the throat. ः is only an echo after a vowel.
+  slug: cons-ha
+  glyph: ह
+  iast: ha
+  kind: consonant
+  audio_key: cons_ha
+  sort_order: 63
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: kṣa, क joined to ष
+  articulation: conjunct
+  length_class: null
+  aspiration: null
+  voicing: null
+  contrast_note: क्ष is क् plus ष. Say k and then the curled-back sh, as one beat.
+  slug: conj-ksha
+  glyph: क्ष
+  iast: kṣa
+  kind: conjunct
+  audio_key: conj_ksha
+  sort_order: 64
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: tra, त joined to र
+  articulation: conjunct
+  length_class: null
+  aspiration: null
+  voicing: null
+  contrast_note: त्र is त् plus र.
+  slug: conj-tra
+  glyph: त्र
+  iast: tra
+  kind: conjunct
+  audio_key: conj_tra
+  sort_order: 65
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: jña, ज joined to ञ
+  articulation: conjunct
+  length_class: null
+  aspiration: null
+  voicing: null
+  contrast_note: ज्ञ is ज् plus ञ. A common reading is gya in later speech; the written join is ja plus
+    ña.
+  slug: conj-jna
+  glyph: ज्ञ
+  iast: jña
+  kind: conjunct
+  audio_key: conj_jna
+  sort_order: 66
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: dva, द joined to व
+  articulation: conjunct
+  length_class: null
+  aspiration: null
+  voicing: null
+  contrast_note: द्व is द् plus व.
+  slug: conj-dva
+  glyph: द्व
+  iast: dva
+  kind: conjunct
+  audio_key: conj_dva
+  sort_order: 67
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: tva, त joined to व
+  articulation: conjunct
+  length_class: null
+  aspiration: null
+  voicing: null
+  contrast_note: त्व is त् plus व.
+  slug: conj-tva
+  glyph: त्व
+  iast: tva
+  kind: conjunct
+  audio_key: conj_tva
+  sort_order: 68
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: pra, प joined to र
+  articulation: conjunct
+  length_class: null
+  aspiration: null
+  voicing: null
+  contrast_note: प्र is प् plus र.
+  slug: conj-pra
+  glyph: प्र
+  iast: pra
+  kind: conjunct
+  audio_key: conj_pra
+  sort_order: 69
+- language_code: sa
+  is_mastery_gate: true
+  audio_url: null
+  approx_en: nda, न joined to द
+  articulation: conjunct
+  length_class: null
+  aspiration: null
+  voicing: null
+  contrast_note: न्द is न् plus द.
+  slug: conj-nda
+  glyph: न्द
+  iast: nda
+  kind: conjunct
+  audio_key: conj_nda
+  sort_order: 70
+- language_code: sa
+  is_mastery_gate: false
+  audio_url: null
+  approx_en: digit 0
+  articulation: digit
+  length_class: null
+  aspiration: null
+  voicing: null
+  contrast_note: null
+  slug: digit-0
+  glyph: ०
+  iast: '0'
+  kind: digit
+  audio_key: digit_0
+  sort_order: 71
+- language_code: sa
+  is_mastery_gate: false
+  audio_url: null
+  approx_en: digit 1
+  articulation: digit
+  length_class: null
+  aspiration: null
+  voicing: null
+  contrast_note: null
+  slug: digit-1
+  glyph: १
+  iast: '1'
+  kind: digit
+  audio_key: digit_1
+  sort_order: 72
+- language_code: sa
+  is_mastery_gate: false
+  audio_url: null
+  approx_en: digit 2
+  articulation: digit
+  length_class: null
+  aspiration: null
+  voicing: null
+  contrast_note: null
+  slug: digit-2
+  glyph: २
+  iast: '2'
+  kind: digit
+  audio_key: digit_2
+  sort_order: 73
+- language_code: sa
+  is_mastery_gate: false
+  audio_url: null
+  approx_en: digit 3
+  articulation: digit
+  length_class: null
+  aspiration: null
+  voicing: null
+  contrast_note: null
+  slug: digit-3
+  glyph: ३
+  iast: '3'
+  kind: digit
+  audio_key: digit_3
+  sort_order: 74
+- language_code: sa
+  is_mastery_gate: false
+  audio_url: null
+  approx_en: digit 4
+  articulation: digit
+  length_class: null
+  aspiration: null
+  voicing: null
+  contrast_note: null
+  slug: digit-4
+  glyph: ४
+  iast: '4'
+  kind: digit
+  audio_key: digit_4
+  sort_order: 75
+- language_code: sa
+  is_mastery_gate: false
+  audio_url: null
+  approx_en: digit 5
+  articulation: digit
+  length_class: null
+  aspiration: null
+  voicing: null
+  contrast_note: null
+  slug: digit-5
+  glyph: ५
+  iast: '5'
+  kind: digit
+  audio_key: digit_5
+  sort_order: 76
+- language_code: sa
+  is_mastery_gate: false
+  audio_url: null
+  approx_en: digit 6
+  articulation: digit
+  length_class: null
+  aspiration: null
+  voicing: null
+  contrast_note: null
+  slug: digit-6
+  glyph: ६
+  iast: '6'
+  kind: digit
+  audio_key: digit_6
+  sort_order: 77
+- language_code: sa
+  is_mastery_gate: false
+  audio_url: null
+  approx_en: digit 7
+  articulation: digit
+  length_class: null
+  aspiration: null
+  voicing: null
+  contrast_note: null
+  slug: digit-7
+  glyph: ७
+  iast: '7'
+  kind: digit
+  audio_key: digit_7
+  sort_order: 78
+- language_code: sa
+  is_mastery_gate: false
+  audio_url: null
+  approx_en: digit 8
+  articulation: digit
+  length_class: null
+  aspiration: null
+  voicing: null
+  contrast_note: null
+  slug: digit-8
+  glyph: ८
+  iast: '8'
+  kind: digit
+  audio_key: digit_8
+  sort_order: 79
+- language_code: sa
+  is_mastery_gate: false
+  audio_url: null
+  approx_en: digit 9
+  articulation: digit
+  length_class: null
+  aspiration: null
+  voicing: null
+  contrast_note: null
+  slug: digit-9
+  glyph: ९
+  iast: '9'
+  kind: digit
+  audio_key: digit_9
+  sort_order: 80

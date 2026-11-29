@@ -1,0 +1,19 @@
+languages:
+- code: sa
+  name_en: Sanskrit
+  native_name: संस्कृतम्
+  script: Deva
+  is_target: true
+  is_instruction: false
+- code: en
+  name_en: English
+  native_name: English
+  script: Latn
+  is_target: false
+  is_instruction: true
+- code: hi
+  name_en: Hindi
+  native_name: हिन्दी
+  script: Deva
+  is_target: true
+  is_instruction: true

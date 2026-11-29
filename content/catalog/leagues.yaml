@@ -1,0 +1,21 @@
+leagues:
+- slug: seed
+  title: Seed
+  sort_order: 1
+  min_xp: 0
+- slug: sprout
+  title: Sprout
+  sort_order: 2
+  min_xp: 50
+- slug: lotus
+  title: Lotus
+  sort_order: 3
+  min_xp: 150
+- slug: sandalwood
+  title: Sandalwood
+  sort_order: 4
+  min_xp: 300
+- slug: himalaya
+  title: Himalaya
+  sort_order: 5
+  min_xp: 600
