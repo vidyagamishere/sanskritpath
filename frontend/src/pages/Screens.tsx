@@ -5,23 +5,30 @@ import { z } from "zod";
 import { LessonPlayer } from "@/components/LessonPlayer";
 import { LetterMasteryGrid } from "@/components/PronunciationGuide";
 import { api, appName, defaultCourse } from "@/lib/api";
+import { authRedirectTo, consumeAuthRedirect } from "@/lib/auth-callback";
+import { hasGuestProgress } from "@/lib/guest";
 import { devPreviewEnabled, supabase } from "@/lib/supabase";
 import type { CoursePath, GradeResponse, Guide, Me, Stem } from "@/lib/types";
 import { useAuth } from "@/stores/auth";
 
 export function LandingPage() {
   const token = useAuth((state) => state.token);
+  const ready = useAuth((state) => state.ready);
+  if (!ready) return <main className="p-6">Loading…</main>;
   if (token) return <Navigate to="/learn" replace />;
+  const guestStarted = hasGuestProgress();
   return (
     <main className="mx-auto grid min-h-screen max-w-5xl items-center gap-8 px-6 py-16 md:grid-cols-2">
       <div>
         <p className="text-sm uppercase tracking-widest text-saffron">{appName}</p>
         <h1 className="mt-2 text-5xl font-semibold text-pine">Learn Sanskrit the way you’d learn a living language.</h1>
         <p className="mt-4 text-lg">From अ to a first sentence, one short lesson a day. Devanagari is on screen from the start, with the sound written underneath until you can read each letter.</p>
-        <div className="mt-6 flex gap-3">
-          <Link className="rounded-full bg-saffron px-5 py-3 text-cream" to="/signup">Start learning</Link>
-          <Link className="rounded-full border border-pine px-5 py-3" to="/login">Log in</Link>
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <Link className="rounded-full bg-saffron px-6 py-4 text-lg font-semibold text-cream shadow-md" to="/try">{guestStarted ? "Continue your free lessons" : "Start learning — try it free"}</Link>
+          <Link className="rounded-full border border-pine px-5 py-3" to="/signup">Create account</Link>
+          <Link className="px-3 py-3 underline" to="/login">Log in</Link>
         </div>
+        <p className="mt-2 text-sm text-pine/80">No sign-up needed for the first lessons.</p>
       </div>
       <div className="rounded-3xl bg-pine p-8 text-cream">
         <p className="deva text-6xl">नमस्ते</p>
@@ -37,9 +44,11 @@ export function AuthPage({ mode }: { mode: "login" | "signup" }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   async function submit(event: FormEvent) {
     event.preventDefault();
     setError("");
+    setNotice("");
     if (password.length < 8 || !/[A-Za-z]/.test(password) || !/\d/.test(password)) {
       setError("Use at least 8 characters with a letter and a number.");
       return;
@@ -49,10 +58,12 @@ export function AuthPage({ mode }: { mode: "login" | "signup" }) {
       return;
     }
     const result = mode === "signup"
-      ? await supabase.auth.signUp({ email, password })
+      ? await supabase.auth.signUp({ email, password, options: { emailRedirectTo: authRedirectTo() } })
       : await supabase.auth.signInWithPassword({ email, password });
     if (result.error) setError(result.error.message);
-    else navigate("/learn");
+    else if (mode === "signup" && !result.data.session) {
+      setNotice("Check your email for a confirmation link. Open it in this browser to start learning.");
+    } else navigate("/learn");
   }
   return (
     <main className="mx-auto max-w-md px-6 py-16">
@@ -62,9 +73,10 @@ export function AuthPage({ mode }: { mode: "login" | "signup" }) {
         <label>Password<input className="mt-1 w-full rounded-xl border p-3" type="password" required value={password} onChange={(event) => setPassword(event.target.value)} /></label>
         <p className="text-sm">At least 8 characters, including a letter and a number.</p>
         {error && <p role="alert">{error}</p>}
+        {notice && <p role="status">{notice}</p>}
         <button className="rounded-full bg-saffron text-cream" type="submit">{mode === "login" ? "Log in" : "Sign up"}</button>
       </form>
-      <button className="mt-3 w-full rounded-full border border-pine" type="button" onClick={() => supabase?.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.origin + "/learn" } })}>Continue with Google</button>
+      <button className="mt-3 w-full rounded-full border border-pine" type="button" onClick={() => supabase?.auth.signInWithOAuth({ provider: "google", options: { redirectTo: authRedirectTo() } })}>Continue with Google</button>
       {devPreviewEnabled && <button className="mt-3 w-full rounded-full bg-pine text-cream" type="button" onClick={async () => {
         const session = await api<{ access_token: string }>("/api/v1/dev/session", { method: "POST", body: JSON.stringify({ role: "learner" }) });
         useAuth.getState().setToken(session.access_token);
@@ -98,6 +110,11 @@ export function ForgotPasswordPage() {
 export function ResetPasswordPage() {
   const [password, setPassword] = useState("");
   const [note, setNote] = useState("");
+  useEffect(() => {
+    void consumeAuthRedirect(window.location.href).then((result) => {
+      if (result.session?.access_token) useAuth.getState().setToken(result.session.access_token);
+    });
+  }, []);
   return (
     <main className="mx-auto max-w-md px-6 py-16">
       <h1 className="text-3xl text-pine">Choose a new password</h1>
