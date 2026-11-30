@@ -40,7 +40,9 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: pip install -e ".[dev]"
       - run: ruff check app scripts
-      - run: pytest
+      # Unit tests only. tests/sanity talks to production and is excluded here
+      # and in backend/pyproject.toml (testpaths + --ignore).
+      - run: pytest app/tests
 
   content:
     runs-on: ubuntu-latest
