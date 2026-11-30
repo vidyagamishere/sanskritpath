@@ -1,7 +1,9 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useEffect } from "react";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes, useLocation, useNavigate } from "react-router-dom";
+import { AUTH_CALLBACK_PATH, urlHasAuthParams } from "@/lib/auth-callback";
 import { supabase } from "@/lib/supabase";
+import { AuthCallbackPage } from "@/pages/AuthCallback";
 import {
   AdminPage,
   AuthPage,
@@ -23,6 +25,20 @@ import { GuestLearnPage, GuestLessonPage, GuestMigration } from "@/pages/Guest";
 import { useAuth } from "@/stores/auth";
 
 const queryClient = new QueryClient();
+
+function CaptureAuthParams() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (location.pathname === AUTH_CALLBACK_PATH) return;
+    if (location.pathname === "/reset-password") return;
+    const href = window.location.href;
+    if (urlHasAuthParams(href)) {
+      navigate(`${AUTH_CALLBACK_PATH}${location.search}${location.hash}`, { replace: true });
+    }
+  }, [location.hash, location.pathname, location.search, navigate]);
+  return null;
+}
 
 export default function App() {
   useEffect(() => {
@@ -50,10 +66,12 @@ export default function App() {
     <QueryClientProvider client={queryClient}>
       <GuestMigration />
       <BrowserRouter>
+        <CaptureAuthParams />
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<AuthPage mode="login" />} />
           <Route path="/signup" element={<AuthPage mode="signup" />} />
+          <Route path="/auth/callback" element={<AuthCallbackPage />} />
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
           <Route path="/reset-password" element={<ResetPasswordPage />} />
           <Route path="/try" element={<GuestLearnPage />} />

@@ -50,6 +50,19 @@ def test_learners_cannot_read_exercise_payloads_or_write_wallets():
     assert "for insert" not in wallet
 
 
+def test_profiles_select_is_own_row_only():
+    tighten = (MIGRATIONS / "20240101000090_profiles_rls_tighten.sql").read_text(encoding="utf-8")
+    assert 'drop policy if exists "profiles read own or public subset"' in tighten
+    assert 'create policy "profiles select own"' in tighten
+    assert "to authenticated" in tighten
+    assert "(select auth.uid()) = id" in tighten
+    assert "revoke select on table public.profiles from anon" in tighten
+    assert "grant select, insert, update, delete on table public.profiles to service_role" in tighten
+    assert "security_invoker = true" in tighten
+    policy = tighten.split('create policy "profiles select own"')[1].split(";")[0]
+    assert "using (true)" not in policy
+
+
 def test_letter_mastery_is_created_after_profiles():
     profiles = (MIGRATIONS / "20240101000030_profiles_and_progress.sql").read_text(encoding="utf-8")
     lexemes = (MIGRATIONS / "20240101000020_lexemes.sql").read_text(encoding="utf-8")
