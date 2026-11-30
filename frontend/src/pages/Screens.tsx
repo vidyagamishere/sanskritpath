@@ -5,6 +5,7 @@ import { z } from "zod";
 import { LessonPlayer } from "@/components/LessonPlayer";
 import { LetterMasteryGrid } from "@/components/PronunciationGuide";
 import { api, appName, defaultCourse } from "@/lib/api";
+import { hasGuestProgress } from "@/lib/guest";
 import { devPreviewEnabled, supabase } from "@/lib/supabase";
 import type { CoursePath, GradeResponse, Guide, Me, Stem } from "@/lib/types";
 import { useAuth } from "@/stores/auth";
@@ -12,16 +13,19 @@ import { useAuth } from "@/stores/auth";
 export function LandingPage() {
   const token = useAuth((state) => state.token);
   if (token) return <Navigate to="/learn" replace />;
+  const guestStarted = hasGuestProgress();
   return (
     <main className="mx-auto grid min-h-screen max-w-5xl items-center gap-8 px-6 py-16 md:grid-cols-2">
       <div>
         <p className="text-sm uppercase tracking-widest text-saffron">{appName}</p>
         <h1 className="mt-2 text-5xl font-semibold text-pine">Learn Sanskrit the way you’d learn a living language.</h1>
         <p className="mt-4 text-lg">From अ to a first sentence, one short lesson a day. Devanagari is on screen from the start, with the sound written underneath until you can read each letter.</p>
-        <div className="mt-6 flex gap-3">
-          <Link className="rounded-full bg-saffron px-5 py-3 text-cream" to="/signup">Start learning</Link>
-          <Link className="rounded-full border border-pine px-5 py-3" to="/login">Log in</Link>
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <Link className="rounded-full bg-saffron px-6 py-4 text-lg font-semibold text-cream shadow-md" to="/try">{guestStarted ? "Continue your free lessons" : "Start learning — try it free"}</Link>
+          <Link className="rounded-full border border-pine px-5 py-3" to="/signup">Create account</Link>
+          <Link className="px-3 py-3 underline" to="/login">Log in</Link>
         </div>
+        <p className="mt-2 text-sm text-pine/80">No sign-up needed for the first lessons.</p>
       </div>
       <div className="rounded-3xl bg-pine p-8 text-cream">
         <p className="deva text-6xl">नमस्ते</p>

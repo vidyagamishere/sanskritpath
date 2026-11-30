@@ -19,6 +19,7 @@ import {
   SettingsPage,
   ShopPage,
 } from "@/pages/Screens";
+import { GuestLearnPage, GuestLessonPage, GuestMigration } from "@/pages/Guest";
 import { useAuth } from "@/stores/auth";
 
 const queryClient = new QueryClient();
@@ -47,6 +48,7 @@ export default function App() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <GuestMigration />
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<LandingPage />} />
@@ -54,6 +56,8 @@ export default function App() {
           <Route path="/signup" element={<AuthPage mode="signup" />} />
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
           <Route path="/reset-password" element={<ResetPasswordPage />} />
+          <Route path="/try" element={<GuestLearnPage />} />
+          <Route path="/try/lesson/:lessonId" element={<GuestLessonPage />} />
           <Route element={<RequireAuth />}>
             <Route path="/onboarding" element={<OnboardingPage />} />
             <Route path="/learn" element={<LearnPage />} />
