@@ -15,6 +15,7 @@ from app.core.config import Settings, get_settings
 from app.core.errors import AppError
 from app.core.security import decode_access_token, issue_dev_token
 from app.db.memory import MemoryStore
+from app.services.guest import GuestService
 from app.services.importer import apply_bundle, content_root, load_bundle
 from app.services.learning import LearningService
 from app.services.serialize import jsonable
@@ -46,6 +47,7 @@ def create_app(settings: Settings | None = None, store=None) -> FastAPI:
     app.state.settings = settings
     app.state.store = store
     app.state.limiter = RateLimiter()
+    app.state.guest_limiter = RateLimiter(limit=120, window=60)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origin_list or ["http://localhost:5173"],
@@ -251,6 +253,49 @@ def register_routes(app: FastAPI) -> None:
     @app.post(f"{settings_prefix}/friends/{{other_id}}/accept")
     def accept_friend(other_id: str, user: dict = Depends(current_user), service: LearningService = Depends(learning)):
         return jsonable(service.accept_friend(user, other_id))
+
+    # --- guest preview: read-only, no account, no database writes ---------
+
+    def guest(request: Request) -> GuestService:
+        return GuestService(learning(request))
+
+    def _guest_limit(request: Request) -> None:
+        host = request.client.host if request.client else "unknown"
+        forwarded = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+        if not request.app.state.guest_limiter.allow(f"guest:{forwarded or host}"):
+            raise AppError("Too many requests, slow down a moment", "rate_limited", 429)
+
+    @app.get(f"{settings_prefix}/guest/courses/{{slug}}/preview")
+    def guest_preview(slug: str, request: Request):
+        _guest_limit(request)
+        return jsonable(guest(request).preview(slug))
+
+    @app.get(f"{settings_prefix}/guest/courses/{{slug}}/lessons/{{lesson_id}}")
+    def guest_lesson(slug: str, lesson_id: str, request: Request):
+        _guest_limit(request)
+        return jsonable(guest(request).lesson(slug, lesson_id))
+
+    @app.post(f"{settings_prefix}/guest/grade")
+    def guest_grade(body: dict, request: Request):
+        _guest_limit(request)
+        submitted = body.get("submitted") or {}
+        if not isinstance(submitted, dict):
+            raise AppError("Invalid answer", "invalid_answer", 422)
+        return jsonable(
+            guest(request).grade(
+                str(body.get("course_slug") or "sa-en"),
+                str(body.get("lesson_id") or ""),
+                str(body.get("exercise_id") or ""),
+                submitted,
+            )
+        )
+
+    @app.post(f"{settings_prefix}/me/import-guest-progress")
+    def import_guest_progress(body: dict, request: Request, user: dict = Depends(current_user)):
+        lesson_ids = body.get("completed_lesson_ids") or []
+        if not isinstance(lesson_ids, list):
+            raise AppError("completed_lesson_ids must be a list", "invalid_body", 422)
+        return jsonable(guest(request).import_progress(user, str(body.get("course_slug") or "sa-en"), lesson_ids[:50]))
 
     @app.post(f"{settings_prefix}/dev/session")
     def dev_session(body: dict, request: Request):
