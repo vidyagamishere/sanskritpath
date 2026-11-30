@@ -54,7 +54,8 @@ If the dashboard UI has been renamed slightly, look for **Settings → API** and
 
 1. Open **Authentication** → **Providers** (or **Sign In / Providers**).
 2. **Email** — enable it. **Email + password is required for v1.**
-   - For development you may turn **Confirm email** off so you can sign up without an inbox. For production, leave **Confirm email** **on** and (optional) customize the email template.
+   - For development you may turn **Confirm email** off so you can sign up without an inbox. For production, leave **Confirm email** **on**.
+   - If you customize the **Confirm signup** email template, the button or link must use `{{ .ConfirmationURL }}` (this is the `/auth/v1/verify?token=...` address). Do not use `{{ .SiteURL }}` or a bare `https://sanskritpath.vercel.app` link: that opens the marketing home page and **never confirms the account**.
    - Enable **email + password**. Magic link is optional.
 3. **Google — required for v1** (do not ship without it):
    - In Supabase, enable the **Google** provider.
@@ -74,7 +75,7 @@ If the dashboard UI has been renamed slightly, look for **Settings → API** and
      - `https://<YOUR_VERCEL_PROD_DOMAIN>/auth/callback`
      - `https://*-<YOUR_VERCEL_TEAM>.vercel.app/**` (optional, for preview deploys)
 
-   Email sign-up and Google sign-in send people to `/auth/callback` (`emailRedirectTo` / `redirectTo`). Confirmation links will not finish signing the learner in until that path is on this list.
+   Email sign-up and Google sign-in send people to `/auth/callback` (`emailRedirectTo` / `redirectTo`). Add both `https://sanskritpath.vercel.app/**` and the exact `https://sanskritpath.vercel.app/auth/callback` entry. If `/auth/callback` is missing from the allow list, Supabase silently falls back to the Site URL after verify, which used to look like a failed confirmation (the current app rewrites those hash tokens to `/auth/callback`).
 5. Save. Until these URLs are listed, sign-up confirmation and OAuth redirects will fail.
 
 ---
