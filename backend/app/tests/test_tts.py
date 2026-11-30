@@ -335,3 +335,11 @@ def test_pregenerate_requires_key_and_passes_retries(monkeypatch, capsys):
     assert {call["audio_key"] for call in seen} >= {"vowel_a", "vowel_aa"}
     assert store.units[0]["audio_url"] == "memory://audio/tts/vowel_a.mp3"
     assert store.lexemes[0]["audio_url"] == "memory://audio/tts/vowel_aa.mp3"
+
+
+def test_wav_body_labelled_mpeg_is_still_encoded():
+    """Bodhan Indic-Speak answers `content-type: audio/mpeg` with a RIFF WAV body."""
+    client = Client([Response(200, content=_wav(), headers={"content-type": "audio/mpeg"})])
+    audio = synthesize(_bodhan(), "राम", client=client, attempts=1)
+    assert _mp3ish(audio)
+    assert not audio.startswith(b"RIFF")

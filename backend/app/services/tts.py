@@ -298,6 +298,9 @@ def _mp3_from_bodhan(response: httpx.Response) -> bytes:
     raw = headers.get("content-type", "")
     if isinstance(raw, str):
         header = raw.lower()
+    # Bodhan labels its WAV body `audio/mpeg`, so look at the bytes first.
+    if body.startswith(b"RIFF"):
+        return wav_to_mp3(body)
     if "mpeg" in header or "mp3" in header or _looks_like_mp3(body):
         return body
     return wav_to_mp3(body)
@@ -344,7 +347,7 @@ def _mp3_via_lameenc(wav_bytes: bytes) -> bytes:
     data = encoder.encode(pcm) + encoder.flush()
     if not data:
         raise TTSError("lameenc produced empty MP3")
-    return data
+    return bytes(data)
 
 
 def _bodhan_voice(name: str) -> str:
