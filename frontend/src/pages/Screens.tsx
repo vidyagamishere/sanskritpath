@@ -39,12 +39,17 @@ export function LandingPage() {
   );
 }
 
+export function isEmailUnconfirmedError(message: string): boolean {
+  return /email not confirmed/i.test(message);
+}
+
 export function AuthPage({ mode }: { mode: "login" | "signup" }) {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [resending, setResending] = useState(false);
   async function submit(event: FormEvent) {
     event.preventDefault();
     setError("");
@@ -62,8 +67,18 @@ export function AuthPage({ mode }: { mode: "login" | "signup" }) {
       : await supabase.auth.signInWithPassword({ email, password });
     if (result.error) setError(result.error.message);
     else if (mode === "signup" && !result.data.session) {
-      setNotice("Check your email for a confirmation link. Open it in this browser to start learning.");
+      setNotice("Check your email for a confirmation link. You can open it on this device or another — then you'll be signed in.");
     } else navigate("/learn");
+  }
+  async function resendConfirmation() {
+    if (!supabase) return;
+    setResending(true);
+    setError("");
+    setNotice("");
+    const result = await supabase.auth.resend({ type: "signup", email, options: { emailRedirectTo: authRedirectTo() } });
+    setResending(false);
+    if (result.error) setError(result.error.message);
+    else setNotice("We sent a new confirmation email. Open the new link to finish signing in. Older links will no longer work.");
   }
   return (
     <main className="mx-auto max-w-md px-6 py-16">
@@ -75,6 +90,11 @@ export function AuthPage({ mode }: { mode: "login" | "signup" }) {
         {error && <p role="alert">{error}</p>}
         {notice && <p role="status">{notice}</p>}
         <button className="rounded-full bg-saffron text-cream" type="submit">{mode === "login" ? "Log in" : "Sign up"}</button>
+        {mode === "login" && isEmailUnconfirmedError(error) && (
+          <button className="rounded-full border border-pine" type="button" onClick={() => void resendConfirmation()} disabled={resending || !email}>
+            {resending ? "Sending…" : "Resend confirmation email"}
+          </button>
+        )}
       </form>
       <button className="mt-3 w-full rounded-full border border-pine" type="button" onClick={() => supabase?.auth.signInWithOAuth({ provider: "google", options: { redirectTo: authRedirectTo() } })}>Continue with Google</button>
       {devPreviewEnabled && <button className="mt-3 w-full rounded-full bg-pine text-cream" type="button" onClick={async () => {
