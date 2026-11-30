@@ -114,3 +114,14 @@ def test_budget_and_rate_limit(monkeypatch):
     assert busy.json()["code"] == "tts_busy"
     client.app.state.audio_limiter.limit = 0
     assert client.get("/api/v1/audio", params={"key": "vowel_i"}).status_code == 429
+
+
+def test_no_clip_text_is_a_bare_vowel_sign_or_mark():
+    """Indic-Speak can return seconds of noise for a sign with no base letter."""
+    import unicodedata
+
+    carried = {"matra_aa", "matra_i", "matra_u", "matra_o", "matra_au", "mark_anusvara", "mark_candrabindu", "mark_virama"}
+    for key in carried:
+        text = audio.registry()[key]
+        assert unicodedata.category(text[0]) not in {"Mn", "Mc"}, key
+        assert text.startswith("क"), key

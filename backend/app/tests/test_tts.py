@@ -281,7 +281,7 @@ def test_dry_run_estimates_cost_without_calling_the_api(capsys, monkeypatch):
     assert "voice: Bharati" in output
     assert "language: sa" in output
     assert "clips: 120" in output
-    assert "characters: 292" in output
+    assert "characters: 300" in output
     assert "Rs 0.18" in output
     assert "Rs 6 per 10,000 characters" in output
     assert "playbackRate 0.75" in output
