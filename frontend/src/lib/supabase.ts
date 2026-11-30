@@ -7,6 +7,10 @@ const key = import.meta.env.VITE_SUPABASE_ANON_KEY;
 export const supabase: SupabaseClient | null = url && key
   ? createClient(url, key, {
       auth: {
+        // Implicit grant puts tokens in the URL hash so a confirmation email
+        // opened on another phone or browser can still sign the learner in
+        // (PKCE would require the code verifier from the original tab).
+        flowType: "implicit",
         detectSessionInUrl: true,
         persistSession: true,
         autoRefreshToken: true,

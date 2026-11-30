@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { AUTH_CALLBACK_PATH, authRedirectTo, parseAuthParams, urlHasAuthParams } from "@/lib/auth-callback";
+import { AUTH_CALLBACK_PATH, authRedirectTo, describeAuthFailure, parseAuthParams, urlHasAuthParams } from "@/lib/auth-callback";
+import { hrefHasAuthParams, rewriteAuthCallbackPath } from "@/lib/initial-url";
 
 describe("auth callback parsing", () => {
   it("reads implicit-grant tokens from the hash", () => {
@@ -52,6 +53,7 @@ describe("auth callback parsing", () => {
       accessToken: null,
       refreshToken: null,
       error: null,
+      errorCode: null,
       errorDescription: null,
     });
     expect(urlHasAuthParams(href)).toBe(false);
@@ -65,6 +67,7 @@ describe("auth callback parsing", () => {
       accessToken: null,
       refreshToken: null,
       error: null,
+      errorCode: null,
       errorDescription: null,
     });
   });
@@ -76,4 +79,49 @@ describe("auth callback parsing", () => {
     );
     expect(authRedirectTo("http://localhost:5173")).toBe("http://localhost:5173/auth/callback");
   });
+  it("keeps error and error_code separate", () => {
+    const params = parseAuthParams(
+      "https://sanskritpath.vercel.app/auth/callback#error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid+or+has+expired",
+    );
+    expect(params.error).toBe("access_denied");
+    expect(params.errorCode).toBe("otp_expired");
+    expect(params.errorDescription).toBe("Email link is invalid or has expired");
+    expect(urlHasAuthParams("https://sanskritpath.vercel.app/#error_code=otp_expired")).toBe(true);
+  });
+
+  it("explains an expired confirmation link", () => {
+    const params = parseAuthParams(
+      "https://sanskritpath.vercel.app/#error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid+or+has+expired",
+    );
+    const result = describeAuthFailure(params, params.errorDescription);
+    expect(result.expired).toBe(true);
+    expect(result.emailLikelyConfirmed).toBe(false);
+    expect(result.error).toMatch(/expired/i);
+    expect(result.error).toMatch(/new confirmation email/i);
+  });
+
+  it("asks the learner to sign in when the PKCE verifier is missing", () => {
+    const result = describeAuthFailure(parseAuthParams("https://sanskritpath.vercel.app/auth/callback?code=abc"), "AuthPKCECodeVerifierMissingError: No verifier found");
+    expect(result.emailLikelyConfirmed).toBe(true);
+    expect(result.expired).toBe(false);
+    expect(result.error).toMatch(/email is confirmed/i);
+  });
+});
+
+describe("rewriteAuthCallbackPath", () => {
+  it("treats hash errors on the home page as auth params", () => {
+    expect(hrefHasAuthParams("https://sanskritpath.vercel.app/#error=access_denied&error_code=otp_expired")).toBe(true);
+  });
+
+  it("rewrites a home-page hash token to /auth/callback", () => {
+    const href = "https://sanskritpath.vercel.app/#access_token=aaa&refresh_token=bbb&type=signup";
+    const written = rewriteAuthCallbackPath(href);
+    expect(written).toBe("/auth/callback#access_token=aaa&refresh_token=bbb&type=signup");
+    expect(window.location.pathname).toBe("/auth/callback");
+  });
+
+  it("does not rewrite /reset-password", () => {
+    expect(rewriteAuthCallbackPath("https://sanskritpath.vercel.app/reset-password#access_token=aaa")).toBeNull();
+  });
+
 });
