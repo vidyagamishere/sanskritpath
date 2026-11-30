@@ -16,6 +16,7 @@ import {
   type GuestLesson,
   type GuestProgress,
 } from "@/lib/guest";
+import { authRedirectTo } from "@/lib/auth-callback";
 import { supabase } from "@/lib/supabase";
 import type { CoursePath, LessonNode } from "@/lib/types";
 import { useAuth } from "@/stores/auth";
@@ -64,7 +65,7 @@ export function SignupModal({ onClose, progress }: { onClose: () => void; progre
           <button
             type="button"
             className="rounded-full border border-pine px-5 py-3"
-            onClick={() => supabase?.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.origin + "/learn" } })}
+            onClick={() => supabase?.auth.signInWithOAuth({ provider: "google", options: { redirectTo: authRedirectTo() } })}
           >
             Continue with Google
           </button>

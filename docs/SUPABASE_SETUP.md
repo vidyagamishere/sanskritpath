@@ -68,9 +68,13 @@ If the dashboard UI has been renamed slightly, look for **Settings → API** and
    - **Redirect URLs** — add all of these (adjust the Vercel hostname after first deploy):
      - `http://localhost:5173/**`
      - `http://localhost:5173/reset-password`
+     - `http://localhost:5173/auth/callback`
      - `https://<YOUR_VERCEL_PROD_DOMAIN>/**`
      - `https://<YOUR_VERCEL_PROD_DOMAIN>/reset-password`
+     - `https://<YOUR_VERCEL_PROD_DOMAIN>/auth/callback`
      - `https://*-<YOUR_VERCEL_TEAM>.vercel.app/**` (optional, for preview deploys)
+
+   Email sign-up and Google sign-in send people to `/auth/callback` (`emailRedirectTo` / `redirectTo`). Confirmation links will not finish signing the learner in until that path is on this list.
 5. Save. Until these URLs are listed, sign-up confirmation and OAuth redirects will fail.
 
 ---
@@ -93,6 +97,7 @@ The schema, helpers, and RLS policies live in the repo under `supabase/migration
    | 6 | `20240101000050_helpers_and_views.sql` | `regenerate_hearts`, `xp_on_local_date`, leaderboard view |
    | 7 | `20240101000060_rls.sql` | **Row Level Security** policies on every table |
    | 8 | `20240101000070_storage.sql` | `audio` and `avatars` buckets and path-scoped storage policies |
+   | 9 | `20240101000090_profiles_rls_tighten.sql` | Replace the open `profiles` SELECT policy. Authenticated users can select only their own row; `anon` has no SELECT; `service_role` keeps full access. `leaderboard_weekly` becomes `security_invoker` so it cannot bypass that policy. Safe to re-run. If `20240101000080_grants.sql` is in the folder, run it before this file. |
 
 4. For each file: paste the entire file → click **Run** → confirm “Success.” If a file errors, stop and fix it before continuing (later files depend on earlier tables).
 5. Confirm the signup trigger is installed **after** `wallets` and `streaks` exist (the migration order above already does this).
@@ -122,7 +127,8 @@ After step 4:
 1. In **SQL Editor**, confirm `rowsecurity` is true for all `public` tables (query above).
 2. Spot-check that `public.exercises` has **no** policy allowing ordinary authenticated users to `SELECT` the raw `payload` (answers live there). The backend must read exercises with the **service role**.
 3. Spot-check that `public.wallets` allows learners to **SELECT** their own row only, and has **no** `INSERT`/`UPDATE` policy for the `anon` or `authenticated` roles. Wallet changes go through Railway / FastAPI.
-4. Do **not** turn off RLS “just to test” on the production project.
+4. Spot-check `public.profiles`. After `20240101000090_profiles_rls_tighten.sql`, `anon` cannot `SELECT` the table, and an authenticated user can select only the row where `id = auth.uid()`. The weekly leaderboard does not read other profiles from the browser; the API uses the service role. `public.leaderboard_weekly` is `security_invoker`, so it follows those policies instead of exposing every display name.
+5. Do **not** turn off RLS “just to test” on the production project.
 
 ---
 
