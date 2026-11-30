@@ -772,9 +772,23 @@ LEAGUES = [
 ]
 
 
+# A vowel sign or mark on its own has no base letter, and Indic-Speak can
+# return several seconds of noise for it. Speak these on the carrier क.
+SPOKEN_WITH_CARRIER = {
+    "matra_aa": "का",
+    "matra_i": "कि",
+    "matra_u": "कु",
+    "matra_o": "को",
+    "matra_au": "कौ",
+    "mark_anusvara": "कं",
+    "mark_candrabindu": "कँ",
+    "mark_virama": "क्",
+}
+
+
 def main() -> None:
     for row in SCRIPT_UNITS:
-        audio(row["audio_key"], row["glyph"], row["kind"])
+        audio(row["audio_key"], SPOKEN_WITH_CARRIER.get(row["audio_key"], row["glyph"]), row["kind"])
     for _slug, lemma, _iast, _pos, _gender, key, _gloss in LEXEMES:
         audio(key, lemma, "lexeme")
     units = build_units()
