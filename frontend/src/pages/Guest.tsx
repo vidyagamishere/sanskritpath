@@ -54,7 +54,11 @@ export function SignupModal({ onClose, progress }: { onClose: () => void; progre
       >
         <p className="deva text-5xl text-saffron">🔒</p>
         <h2 id="signup-modal-title" className="mt-2 text-2xl font-semibold text-pine">Create a free account to keep going</h2>
-        <p className="mt-2">Sign up to unlock the whole path and save your progress{done ? ` — your ${done} finished lesson${done === 1 ? "" : "s"} and ${progress?.xp ?? 0} XP come with you` : ""}.</p>
+        <p className="mt-2">
+          {done
+            ? `Sign up to unlock the whole path and save your progress — your ${done} finished lesson${done === 1 ? "" : "s"} come${done === 1 ? "s" : ""} with you. Only the exercise XP is saved: no lesson-completion bonus, no perfect bonus, and no gems.`
+            : "Sign up to unlock the whole path and save your progress."}
+        </p>
         <div className="mt-5 grid gap-3">
           <Link to="/signup" className="rounded-full bg-saffron px-5 py-3 font-semibold text-cream">Sign up with email</Link>
           <button
@@ -112,7 +116,7 @@ export function GuestLearnPage() {
           <p className="mt-1" role="status">The free lessons are being set up. Create a free account to start learning right away.</p>
         ) : (
           <p className="mt-1">
-            Play the first {preview.data?.lesson_ids.length ?? 3} lessons of “{course.data!.units[0]?.title}” with no account. {progress.completedLessonIds.filter((id) => playable.has(id)).length} of {playable.size || "…"} done.
+            Play the first {preview.data?.lesson_ids.length ?? 5} lessons of “{course.data!.units[0]?.title}” with no account. {progress.completedLessonIds.filter((id) => playable.has(id)).length} of {playable.size || "…"} done.
           </p>
         )}
         <div className="mt-4 flex flex-wrap gap-3">

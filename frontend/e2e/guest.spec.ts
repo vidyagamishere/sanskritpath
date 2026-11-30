@@ -145,8 +145,14 @@ test("guest plays a free lesson, meets the sign-up modal at a locked lesson, and
     const doneHref = await page.getByRole("link", { name: /\(done\)/ }).getAttribute("href");
     expect(doneHref).toMatch(/^\/try\/lesson\//);
     const preview = await (await fetch(`${apiUrl}/api/v1/guest/courses/sa-en/preview`)).json();
+    expect(preview.lesson_ids).toHaveLength(5);
     const path = await (await fetch(`${apiUrl}/api/v1/courses/sa-en`)).json();
-    const beyond = path.units[0].skills.flatMap((skill: { lessons: { id: string }[] }) => skill.lessons).find((lesson: { id: string }) => !preview.lesson_ids.includes(lesson.id));
+    const vowelLessons = path.units[0].skills.flatMap((skill: { lessons: { id: string; title: string }[] }) => skill.lessons);
+    expect(vowelLessons.slice(0, 5).map((lesson: { id: string }) => lesson.id)).toEqual(preview.lesson_ids);
+    expect(vowelLessons[3].title).toBe("ए ऐ");
+    expect(vowelLessons[4].title).toBe("ओ औ");
+    const beyond = vowelLessons[5];
+    expect(beyond.title).toBe("ऋ अं");
     await page.goto(`/try/lesson/${beyond.id}`);
     await expect(page.getByRole("dialog")).toContainText("Create a free account to keep going");
     await shot(page, "06b-locked-lesson-url", false);

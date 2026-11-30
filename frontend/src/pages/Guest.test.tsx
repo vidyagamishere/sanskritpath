@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { GUEST_KEY } from "@/lib/guest";
 import { GuestLearnPage, GuestLessonPage } from "@/pages/Guest";
 import { LandingPage } from "@/pages/Screens";
 import { useAuth } from "@/stores/auth";
@@ -83,6 +84,19 @@ describe("guest preview", () => {
     await user.click(screen.getByRole("button", { name: /इ ई \(locked\)/ }));
     expect(screen.getByRole("dialog")).toHaveTextContent("Create a free account to keep going");
     expect(screen.getByRole("button", { name: /continue with google/i })).toBeInTheDocument();
+  });
+
+  it("says only exercise XP carries over, not bonuses or gems", async () => {
+    localStorage.setItem(
+      GUEST_KEY,
+      JSON.stringify({ completedLessonIds: ["l1"], xp: 25, streak: 1, lastActiveDate: "2026-11-29", hearts: 5 }),
+    );
+    const user = userEvent.setup();
+    renderAt("/try");
+    await user.click(await screen.findByRole("button", { name: /इ ई \(locked\)/ }));
+    const dialog = screen.getByRole("dialog");
+    expect(dialog).toHaveTextContent("your 1 finished lesson comes with you");
+    expect(dialog).toHaveTextContent("Only the exercise XP is saved: no lesson-completion bonus, no perfect bonus, and no gems.");
   });
 
   it("opens the sign-up modal for a lesson outside the preview", async () => {

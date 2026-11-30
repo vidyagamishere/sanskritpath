@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from app.core.errors import AppError
 from app.services.grading import grade
-from app.services.learning import LESSON_BONUS_XP, LearningService
+from app.services.learning import LearningService
 
-GUEST_PREVIEW_LESSONS = 3
+GUEST_PREVIEW_LESSONS = 5
 
 
 class GuestService:
@@ -86,8 +86,13 @@ class GuestService:
     # --- after sign-up -----------------------------------------------------
 
     def import_progress(self, user: dict, course_slug: str, lesson_ids: list[str]) -> dict:
-        """Credit preview lessons a guest finished. Only preview lessons count,
-        each at most once, so this cannot be used to farm XP."""
+        """Credit preview lessons a guest finished.
+
+        Only preview lessons count, each at most once. The account receives the
+        sum of those exercises' XP and nothing else: no lesson-completion bonus,
+        no perfect bonus, and no gems. XP is recorded directly so a daily-goal
+        or achievement reward cannot add gems on the way in.
+        """
         preview = self.preview_lessons(course_slug)
         wanted = {str(item) for item in lesson_ids or []}
         course = self.store.get_course_by_slug(course_slug)
@@ -100,10 +105,10 @@ class GuestService:
             existing = self.store.get_lesson_progress(user["id"], lesson["id"])
             if existing and existing.get("status") == "completed":
                 continue
-            exercise_xp = sum(int(row.get("xp") or 10) for row in self._exercises(lesson["id"]))
-            xp = exercise_xp + LESSON_BONUS_XP
+            xp = sum(int(row.get("xp") or 10) for row in self._exercises(lesson["id"]))
             self.learning._open_streak(user)
-            self.learning._grant_xp(user, xp, "guest_import", course["id"], lesson["id"])
+            if xp:
+                self.store.add_xp(user["id"], xp, "guest_import", course["id"], lesson["id"], self.learning.now())
             self.store.save_lesson_progress(
                 {
                     "user_id": user["id"],
@@ -118,6 +123,4 @@ class GuestService:
             self.learning._seed_reviews(user, lesson["id"], course["id"])
             imported.append(lesson["id"])
             xp_total += xp
-        if imported:
-            self.learning._award_achievements(user, perfect_now=False)
         return {"course_slug": course_slug, "imported_lesson_ids": imported, "xp_awarded": xp_total}
