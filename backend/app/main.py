@@ -9,7 +9,7 @@ from datetime import UTC, datetime
 
 from fastapi import Depends, FastAPI, Header, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 
 from app.core.config import Settings, get_settings
 from app.core.errors import AppError
@@ -48,6 +48,7 @@ def create_app(settings: Settings | None = None, store=None) -> FastAPI:
     app.state.store = store
     app.state.limiter = RateLimiter()
     app.state.guest_limiter = RateLimiter(limit=120, window=60)
+    app.state.audio_limiter = RateLimiter(limit=240, window=60)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origin_list or ["http://localhost:5173"],
@@ -296,6 +297,21 @@ def register_routes(app: FastAPI) -> None:
         if not isinstance(lesson_ids, list):
             raise AppError("completed_lesson_ids must be a list", "invalid_body", 422)
         return jsonable(guest(request).import_progress(user, str(body.get("course_slug") or "sa-en"), lesson_ids[:50]))
+
+    # --- audio: public, cached, generated once on demand ---------------------
+
+    @app.get(f"{settings_prefix}/audio")
+    def audio(request: Request, key: str | None = None, text: str | None = None, format: str = "redirect"):
+        from app.services.audio import audio_url
+
+        host = request.client.host if request.client else "unknown"
+        forwarded = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+        if not request.app.state.audio_limiter.allow(f"audio:{forwarded or host}"):
+            raise AppError("Too many audio requests, slow down a moment", "rate_limited", 429)
+        url = audio_url(get_store(request), request.app.state.settings, key, text)
+        if format == "json":
+            return {"audio_url": url}
+        return RedirectResponse(url, status_code=302, headers={"Cache-Control": "public, max-age=3600"})
 
     @app.post(f"{settings_prefix}/dev/session")
     def dev_session(body: dict, request: Request):

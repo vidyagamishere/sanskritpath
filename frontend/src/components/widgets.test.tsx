@@ -135,8 +135,25 @@ describe("auth guard", () => {
 });
 
 describe("audio fallback", () => {
-  it("asks Web Speech for hi-IN when no file exists", async () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it("shows visible Play and Slow buttons that ask the server first", async () => {
     const user = userEvent.setup();
+    const sources: string[] = [];
+    vi.spyOn(window.HTMLMediaElement.prototype, "play").mockImplementation(function (this: HTMLMediaElement) {
+      sources.push(this.src);
+      return Promise.resolve();
+    });
+    render(<AudioControls text="अ" />);
+    expect(screen.getByRole("button", { name: /^Play / })).toHaveTextContent("🔊 Play");
+    expect(screen.getByRole("button", { name: /^Slow replay / })).toHaveTextContent("🐢 Slow");
+    await user.click(screen.getByRole("button", { name: /^Slow replay / }));
+    expect(sources[0]).toContain("/api/v1/audio?text=%E0%A4%85");
+  });
+
+  it("asks Web Speech for hi-IN only when the server clip fails", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(window.HTMLMediaElement.prototype, "play").mockRejectedValue(new Error("503"));
     const speak = vi.fn();
     Object.defineProperty(window, "speechSynthesis", {
       configurable: true,

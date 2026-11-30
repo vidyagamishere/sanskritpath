@@ -4,6 +4,7 @@ import { DevanagariText } from "@/components/DevanagariText";
 import { AksharaKeyboard, ChoiceGrid, MatchBoard, TraceOrReveal, WordBank, answerFrom, hasAnswer } from "@/components/Exercises";
 import { PronunciationGuide } from "@/components/PronunciationGuide";
 import { playSpeech } from "@/lib/audio";
+import { speechFor } from "@/lib/speech";
 import { queueAfterAnswer } from "@/lib/mastery";
 import type { GradeResponse, Stem } from "@/lib/types";
 
@@ -43,8 +44,7 @@ export function LessonPlayer({
     const listen = exercise.type.startsWith("listen");
     const unseen = (exercise.guides || []).every((guide) => !guide.seen_count);
     if (listen || (exercise.payload.introduce && unseen)) {
-      const spoken = exercise.payload.prompt?.sa || exercise.payload.glyph || exercise.guides?.[0]?.glyph || "";
-      void playSpeech({ text: spoken, url: exercise.audio_url || exercise.payload.audio_url });
+      void playSpeech(speechFor(exercise));
     }
   }, [exercise, autoplay, grade]);
 
@@ -59,6 +59,8 @@ export function LessonPlayer({
   const state = { optionId, text, sequence, matches };
   const ready = hasAnswer(exercise, state);
   const spoken = exercise.payload.prompt?.sa || exercise.payload.glyph || "";
+  const listening = exercise.type.startsWith("listen");
+  const speech = speechFor(exercise);
 
   function reset() {
     setOptionId("");
@@ -78,9 +80,14 @@ export function LessonPlayer({
         <span>{heartMode === "infinite" ? "Unlimited hearts" : `Hearts ${hearts ?? ""}`}</span>
       </header>
       <p lang="en" className="text-lg">{exercise.payload.prompt?.en}</p>
-      {spoken && (
+      {listening && (speech.audioKey || speech.url || speech.text) && (
+        <div className="my-3 flex justify-center">
+          <AudioControls text={speech.text} url={speech.url} audioKey={speech.audioKey} label="the Sanskrit audio" />
+        </div>
+      )}
+      {spoken && !listening && (
         <div className="my-3">
-          <AudioControls text={spoken} url={exercise.audio_url || exercise.payload.audio_url} />
+          <AudioControls text={spoken} url={speech.url} audioKey={speech.audioKey} />
           <div className="mt-2"><DevanagariText text={spoken} mastered={mastered} alwaysShow={alwaysShow} /></div>
         </div>
       )}

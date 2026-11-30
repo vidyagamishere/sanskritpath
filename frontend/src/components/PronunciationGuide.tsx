@@ -6,7 +6,7 @@ export function PronunciationGuide({ guide }: { guide: Guide }) {
     <aside className="rounded-2xl bg-white/80 p-4 text-left shadow-sm" aria-label={`Pronunciation of ${guide.glyph}`}>
       <div className="flex items-center justify-between gap-3">
         <p lang="sa" className="deva text-5xl">{guide.glyph}</p>
-        <AudioControls text={guide.glyph} url={guide.audio_url} />
+        <AudioControls text={guide.glyph} url={guide.audio_url} audioKey={guide.audio_key} />
       </div>
       <p lang="en"><span className="font-semibold">IAST.</span> {guide.iast}</p>
       {guide.approx_en && <p>{guide.approx_en}</p>}
