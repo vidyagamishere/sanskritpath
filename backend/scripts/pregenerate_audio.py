@@ -149,16 +149,9 @@ def _items(bundle: dict) -> list[tuple[str, str]]:
 
 
 def _attach(store, audio_key: str, url: str | None) -> None:
-    if not url:
-        return
-    for unit in store.list_script_units():
-        if unit.get("audio_key") == audio_key:
-            unit["audio_url"] = url
-            store.upsert_script_unit(unit)
-    for lexeme in store.list_lexemes() if hasattr(store, "list_lexemes") else []:
-        if lexeme.get("audio_key") == audio_key:
-            lexeme["audio_url"] = url
-            store.upsert_lexeme(lexeme)
+    from app.services.audio import attach_audio_url
+
+    attach_audio_url(store, audio_key, url)
 
 
 if __name__ == "__main__":
