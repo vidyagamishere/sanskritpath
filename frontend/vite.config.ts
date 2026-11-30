@@ -9,6 +9,8 @@ export default defineConfig({
     environment: "jsdom",
     globals: true,
     setupFiles: "./src/test/setup.ts",
+    // The production sanity suite is Python under ../tests/sanity, not Vitest.
     include: ["src/**/*.{test,spec}.{ts,tsx}"],
+    exclude: ["../tests/**", "**/node_modules/**", "**/dist/**"],
   },
 });
