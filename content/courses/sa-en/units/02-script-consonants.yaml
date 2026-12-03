@@ -40,11 +40,11 @@ skills:
           label: ka
           label_iast: ka
         - id: b
-          label: kha
-          label_iast: kha
+          label: a
+          label_iast: a
         - id: c
-          label: ga
-          label_iast: ga
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: क (ka) — k as in skin, with a short a. क has no puff of air. ख adds a clear puff. English
@@ -69,68 +69,15 @@ skills:
           label: क
           label_iast: ka
         - id: b
-          label: ख
-          label_iast: kha
+          label: अ
+          label_iast: a
         - id: c
-          label: ग
-          label_iast: ga
+          label: आ
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: 'You heard क (ka): k as in skin, with a short a.'
     - slug: ls-sk-ka-row-1-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: cons_ka
-        input: type
-        expected_script: either
-        script_units: *id001
-        accepted_answers:
-        - क
-        accepted_iast:
-        - ka
-        hints:
-        - It is k as in skin, with a short a.
-        explanation:
-          en: क is ka. k as in skin, with a short a.
-    - slug: ls-sk-ka-row-1-4
-      type: script_trace
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - trace
-      payload:
-        prompt:
-          en: Watch the strokes, then choose the shape you just followed.
-          sa: null
-        glyph: क
-        iast: ka
-        mode: reveal_then_recognize
-        audio_key: cons_ka
-        script_units: *id001
-        options:
-        - id: a
-          label: क
-          label_iast: ka
-        - id: b
-          label: ख
-          label_iast: kha
-        - id: c
-          label: ग
-          label_iast: ga
-        correct_option_id: a
-        explanation:
-          en: That shape is क (ka). k as in skin, with a short a.
-    - slug: ls-sk-ka-row-1-5
       type: script_recognize
       xp: 10
       difficulty: 1
@@ -152,16 +99,46 @@ skills:
           label: kha
           label_iast: kha
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: ga
-          label_iast: ga
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: ख (kha) — kh, a k with a puff of air. ख is क plus a puff of breath. Hold a hand in front
             of your mouth and feel it.
-    - slug: ls-sk-ka-row-1-6
+    - slug: ls-sk-ka-row-1-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      - slot-practice
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: क
+        iast: ka
+        mode: reveal_then_recognize
+        audio_key: cons_ka
+        script_units: *id001
+        options:
+        - id: a
+          label: क
+          label_iast: ka
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is क (ka). k as in skin, with a short a.
+    - slug: ls-sk-ka-row-1-5
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -171,6 +148,7 @@ skills:
       - listen_choice
       - minimal_pair
       - sounds_similar
+      - slot-contrast
       payload:
         prompt:
           en: These sounds are easy to mix up. Which one is kha?
@@ -187,12 +165,12 @@ skills:
           label: क
           label_iast: ka
         - id: c
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         correct_option_id: a
         explanation:
           en: ख is क plus a puff of breath. Hold a hand in front of your mouth and feel it.
-    - slug: ls-sk-ka-row-1-7
+    - slug: ls-sk-ka-row-1-6
       type: listen_type
       xp: 10
       difficulty: 1
@@ -216,6 +194,35 @@ skills:
         - It is kh, a k with a puff of air.
         explanation:
           en: ख is kha. kh, a k with a puff of air.
+    - slug: ls-sk-ka-row-1-7
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - review
+      payload:
+        prompt:
+          en: Review. Listen, then pick a letter you already know.
+          sa: null
+        audio_key: vowel_ii
+        script_units:
+        - vowel-ii
+        options:
+        - id: a
+          label: ई
+          label_iast: ī
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard ई (ī): ī as in machine.'
     - slug: ls-sk-ka-row-1-8
       type: match_pairs
       xp: 10
@@ -223,6 +230,7 @@ skills:
       tags:
       - script
       - match
+      - slot-closer
       payload:
         prompt:
           en: Match each letter to its sound.
@@ -230,8 +238,9 @@ skills:
         script_units:
         - cons-ka
         - cons-kha
-        - cons-ga
-        - cons-gha
+        - vowel-ii
+        - vowel-a
+        - vowel-aa
         pairs:
         - left: क
           left_iast: ka
@@ -241,14 +250,18 @@ skills:
           left_iast: kha
           right: kh, a k with a puff of air
           audio_key: cons_kha
-        - left: ग
-          left_iast: ga
-          right: g as in go, with a short a
-          audio_key: cons_ga
-        - left: घ
-          left_iast: gha
-          right: gh, a voiced g with a puff of air
-          audio_key: cons_gha
+        - left: ई
+          left_iast: ī
+          right: ī as in machine
+          audio_key: vowel_ii
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
+        - left: आ
+          left_iast: ā
+          right: ā as in father
+          audio_key: vowel_aa
         explanation:
           en: Say each one aloud as you match it. The short line under a new letter is its sound.
   - slug: ls-sk-ka-row-2
@@ -279,11 +292,11 @@ skills:
           label: ga
           label_iast: ga
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: ग (ga) — g as in go, with a short a. ग is voiced, like g in go. घ adds a puff of air to
@@ -308,68 +321,15 @@ skills:
           label: ग
           label_iast: ga
         - id: b
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         - id: c
-          label: ख
-          label_iast: kha
+          label: आ
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: 'You heard ग (ga): g as in go, with a short a.'
     - slug: ls-sk-ka-row-2-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: cons_ga
-        input: type
-        expected_script: either
-        script_units: *id003
-        accepted_answers:
-        - ग
-        accepted_iast:
-        - ga
-        hints:
-        - It is g as in go, with a short a.
-        explanation:
-          en: ग is ga. g as in go, with a short a.
-    - slug: ls-sk-ka-row-2-4
-      type: script_trace
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - trace
-      payload:
-        prompt:
-          en: Watch the strokes, then choose the shape you just followed.
-          sa: null
-        glyph: ग
-        iast: ga
-        mode: reveal_then_recognize
-        audio_key: cons_ga
-        script_units: *id003
-        options:
-        - id: a
-          label: ग
-          label_iast: ga
-        - id: b
-          label: क
-          label_iast: ka
-        - id: c
-          label: ख
-          label_iast: kha
-        correct_option_id: a
-        explanation:
-          en: That shape is ग (ga). g as in go, with a short a.
-    - slug: ls-sk-ka-row-2-5
       type: script_recognize
       xp: 10
       difficulty: 1
@@ -391,15 +351,45 @@ skills:
           label: gha
           label_iast: gha
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: घ (gha) — gh, a voiced g with a puff of air. घ is the aspirated partner of ग.
-    - slug: ls-sk-ka-row-2-6
+    - slug: ls-sk-ka-row-2-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      - slot-practice
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: ग
+        iast: ga
+        mode: reveal_then_recognize
+        audio_key: cons_ga
+        script_units: *id003
+        options:
+        - id: a
+          label: ग
+          label_iast: ga
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is ग (ga). g as in go, with a short a.
+    - slug: ls-sk-ka-row-2-5
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -409,6 +399,7 @@ skills:
       - listen_choice
       - minimal_pair
       - sounds_similar
+      - slot-contrast
       payload:
         prompt:
           en: These sounds are easy to mix up. Which one is gha?
@@ -425,12 +416,12 @@ skills:
           label: ग
           label_iast: ga
         - id: c
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         correct_option_id: a
         explanation:
           en: घ is the aspirated partner of ग.
-    - slug: ls-sk-ka-row-2-7
+    - slug: ls-sk-ka-row-2-6
       type: listen_type
       xp: 10
       difficulty: 1
@@ -454,6 +445,35 @@ skills:
         - It is gh, a voiced g with a puff of air.
         explanation:
           en: घ is gha. gh, a voiced g with a puff of air.
+    - slug: ls-sk-ka-row-2-7
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - review
+      payload:
+        prompt:
+          en: Review. Listen, then pick a letter you already know.
+          sa: null
+        audio_key: cons_kha
+        script_units:
+        - cons-kha
+        options:
+        - id: a
+          label: ख
+          label_iast: kha
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard ख (kha): kh, a k with a puff of air.'
     - slug: ls-sk-ka-row-2-8
       type: match_pairs
       xp: 10
@@ -461,6 +481,7 @@ skills:
       tags:
       - script
       - match
+      - slot-closer
       payload:
         prompt:
           en: Match each letter to its sound.
@@ -468,8 +489,9 @@ skills:
         script_units:
         - cons-ga
         - cons-gha
-        - cons-ka
         - cons-kha
+        - vowel-a
+        - vowel-aa
         pairs:
         - left: ग
           left_iast: ga
@@ -479,14 +501,18 @@ skills:
           left_iast: gha
           right: gh, a voiced g with a puff of air
           audio_key: cons_gha
-        - left: क
-          left_iast: ka
-          right: k as in skin, with a short a
-          audio_key: cons_ka
         - left: ख
           left_iast: kha
           right: kh, a k with a puff of air
           audio_key: cons_kha
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
+        - left: आ
+          left_iast: ā
+          right: ā as in father
+          audio_key: vowel_aa
         explanation:
           en: Say each one aloud as you match it. The short line under a new letter is its sound.
   - slug: ls-sk-ka-row-3
@@ -517,11 +543,11 @@ skills:
           label: ṅa
           label_iast: ṅa
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: ङ (ṅa) — ng as in sing, usually before k or g. ङ is the nasal of the क row. You mostly meet
@@ -546,45 +572,22 @@ skills:
           label: ङ
           label_iast: ṅa
         - id: b
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         - id: c
-          label: ख
-          label_iast: kha
+          label: आ
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: 'You heard ङ (ṅa): ng as in sing, usually before k or g.'
     - slug: ls-sk-ka-row-3-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: cons_nga
-        input: type
-        expected_script: either
-        script_units: *id005
-        accepted_answers:
-        - ङ
-        accepted_iast:
-        - ṅa
-        hints:
-        - It is ng as in sing, usually before k or g.
-        explanation:
-          en: ङ is ṅa. ng as in sing, usually before k or g.
-    - slug: ls-sk-ka-row-3-4
       type: script_trace
       xp: 10
       difficulty: 1
       tags:
       - script
       - trace
+      - slot-practice
       payload:
         prompt:
           en: Watch the strokes, then choose the shape you just followed.
@@ -599,15 +602,15 @@ skills:
           label: ङ
           label_iast: ṅa
         - id: b
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         - id: c
-          label: ख
-          label_iast: kha
+          label: आ
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: That shape is ङ (ṅa). ng as in sing, usually before k or g.
-    - slug: ls-sk-ka-row-3-5
+    - slug: ls-sk-ka-row-3-4
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -615,26 +618,57 @@ skills:
       - script
       - listen
       - listen_choice
+      - review
       payload:
         prompt:
-          en: Listen, then pick the letter.
+          en: Review. Listen, then pick a letter you already know.
           sa: null
-        audio_key: cons_nga
+        audio_key: cons_gha
         script_units:
-        - cons-nga
+        - cons-gha
         options:
         - id: a
-          label: ङ
-          label_iast: ṅa
+          label: घ
+          label_iast: gha
         - id: b
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         - id: c
-          label: ख
-          label_iast: kha
+          label: आ
+          label_iast: ā
         correct_option_id: a
         explanation:
-          en: 'You heard ङ (ṅa): ng as in sing, usually before k or g.'
+          en: 'You heard घ (gha): gh, a voiced g with a puff of air.'
+    - slug: ls-sk-ka-row-3-5
+      type: script_recognize
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - review
+      payload:
+        prompt:
+          en: Review. What sound does ग make?
+          sa: ग
+        glyph: ग
+        iast: ga
+        audio_key: cons_ga
+        script_units: *id003
+        introduce: false
+        options:
+        - id: a
+          label: ga
+          label_iast: ga
+        - id: b
+          label: a
+          label_iast: a
+        - id: c
+          label: ā
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: ग (ga) — g as in go, with a short a. ग is voiced, like g in go. घ adds a puff of air to
+            that voiced g.
     - slug: ls-sk-ka-row-3-6
       type: match_pairs
       xp: 10
@@ -642,87 +676,40 @@ skills:
       tags:
       - script
       - match
+      - slot-closer
       payload:
         prompt:
           en: Match each letter to its sound.
           sa: null
         script_units:
         - cons-nga
-        - cons-ka
-        - cons-kha
-        - cons-ka
+        - cons-ga
+        - cons-gha
+        - vowel-a
+        - vowel-aa
         pairs:
         - left: ङ
           left_iast: ṅa
           right: ng as in sing, usually before k or g
           audio_key: cons_nga
-        - left: क
-          left_iast: ka
-          right: k as in skin, with a short a
-          audio_key: cons_ka
-        - left: ख
-          left_iast: kha
-          right: kh, a k with a puff of air
-          audio_key: cons_kha
-        - left: क
-          left_iast: ka
-          right: k as in skin, with a short a
-          audio_key: cons_ka
+        - left: ग
+          left_iast: ga
+          right: g as in go, with a short a
+          audio_key: cons_ga
+        - left: घ
+          left_iast: gha
+          right: gh, a voiced g with a puff of air
+          audio_key: cons_gha
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
+        - left: आ
+          left_iast: ā
+          right: ā as in father
+          audio_key: vowel_aa
         explanation:
           en: Say each one aloud as you match it. The short line under a new letter is its sound.
-    - slug: ls-sk-ka-row-3-7
-      type: script_recognize
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      payload:
-        prompt:
-          en: What sound does ङ make?
-          sa: ङ
-        glyph: ङ
-        iast: ṅa
-        audio_key: cons_nga
-        script_units: *id005
-        introduce: false
-        options:
-        - id: a
-          label: ṅa
-          label_iast: ṅa
-        - id: b
-          label: ha
-          label_iast: ha
-        - id: c
-          label: sa
-          label_iast: sa
-        correct_option_id: a
-        explanation:
-          en: ङ (ṅa) — ng as in sing, usually before k or g. ङ is the nasal of the क row. You mostly meet
-            it inside clusters. Recognition is enough for now.
-    - slug: ls-sk-ka-row-3-8
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: cons_nga
-        input: type
-        expected_script: either
-        script_units: *id005
-        accepted_answers:
-        - ङ
-        accepted_iast:
-        - ṅa
-        hints:
-        - It is ng as in sing, usually before k or g.
-        explanation:
-          en: ङ is ṅa. ng as in sing, usually before k or g.
 - slug: sk-ca-row
   title: च छ ज झ ञ
   sort_order: 2
@@ -759,11 +746,11 @@ skills:
           label: ca
           label_iast: ca
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: च (ca) — ch as in church, tighter and without a puff. च is unaspirated. छ is the same place
@@ -788,68 +775,15 @@ skills:
           label: च
           label_iast: ca
         - id: b
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         - id: c
-          label: ख
-          label_iast: kha
+          label: आ
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: 'You heard च (ca): ch as in church, tighter and without a puff.'
     - slug: ls-sk-ca-row-1-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: cons_ca
-        input: type
-        expected_script: either
-        script_units: *id006
-        accepted_answers:
-        - च
-        accepted_iast:
-        - ca
-        hints:
-        - It is ch as in church, tighter and without a puff.
-        explanation:
-          en: च is ca. ch as in church, tighter and without a puff.
-    - slug: ls-sk-ca-row-1-4
-      type: script_trace
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - trace
-      payload:
-        prompt:
-          en: Watch the strokes, then choose the shape you just followed.
-          sa: null
-        glyph: च
-        iast: ca
-        mode: reveal_then_recognize
-        audio_key: cons_ca
-        script_units: *id006
-        options:
-        - id: a
-          label: च
-          label_iast: ca
-        - id: b
-          label: क
-          label_iast: ka
-        - id: c
-          label: ख
-          label_iast: kha
-        correct_option_id: a
-        explanation:
-          en: That shape is च (ca). ch as in church, tighter and without a puff.
-    - slug: ls-sk-ca-row-1-5
       type: script_recognize
       xp: 10
       difficulty: 1
@@ -871,15 +805,45 @@ skills:
           label: cha
           label_iast: cha
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: छ (cha) — ch with a strong puff of air. छ is the aspirated partner of च.
-    - slug: ls-sk-ca-row-1-6
+    - slug: ls-sk-ca-row-1-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      - slot-practice
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: च
+        iast: ca
+        mode: reveal_then_recognize
+        audio_key: cons_ca
+        script_units: *id006
+        options:
+        - id: a
+          label: च
+          label_iast: ca
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is च (ca). ch as in church, tighter and without a puff.
+    - slug: ls-sk-ca-row-1-5
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -889,6 +853,7 @@ skills:
       - listen_choice
       - minimal_pair
       - sounds_similar
+      - slot-contrast
       payload:
         prompt:
           en: These sounds are easy to mix up. Which one is cha?
@@ -905,12 +870,12 @@ skills:
           label: च
           label_iast: ca
         - id: c
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         correct_option_id: a
         explanation:
           en: छ is the aspirated partner of च.
-    - slug: ls-sk-ca-row-1-7
+    - slug: ls-sk-ca-row-1-6
       type: listen_type
       xp: 10
       difficulty: 1
@@ -934,6 +899,35 @@ skills:
         - It is ch with a strong puff of air.
         explanation:
           en: छ is cha. ch with a strong puff of air.
+    - slug: ls-sk-ca-row-1-7
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - review
+      payload:
+        prompt:
+          en: Review. Listen, then pick a letter you already know.
+          sa: null
+        audio_key: cons_nga
+        script_units:
+        - cons-nga
+        options:
+        - id: a
+          label: ङ
+          label_iast: ṅa
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard ङ (ṅa): ng as in sing, usually before k or g.'
     - slug: ls-sk-ca-row-1-8
       type: match_pairs
       xp: 10
@@ -941,6 +935,7 @@ skills:
       tags:
       - script
       - match
+      - slot-closer
       payload:
         prompt:
           en: Match each letter to its sound.
@@ -948,8 +943,9 @@ skills:
         script_units:
         - cons-ca
         - cons-cha
-        - cons-ka
-        - cons-kha
+        - cons-nga
+        - vowel-a
+        - vowel-aa
         pairs:
         - left: च
           left_iast: ca
@@ -959,14 +955,18 @@ skills:
           left_iast: cha
           right: ch with a strong puff of air
           audio_key: cons_cha
-        - left: क
-          left_iast: ka
-          right: k as in skin, with a short a
-          audio_key: cons_ka
-        - left: ख
-          left_iast: kha
-          right: kh, a k with a puff of air
-          audio_key: cons_kha
+        - left: ङ
+          left_iast: ṅa
+          right: ng as in sing, usually before k or g
+          audio_key: cons_nga
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
+        - left: आ
+          left_iast: ā
+          right: ā as in father
+          audio_key: vowel_aa
         explanation:
           en: Say each one aloud as you match it. The short line under a new letter is its sound.
   - slug: ls-sk-ca-row-2
@@ -997,11 +997,11 @@ skills:
           label: ja
           label_iast: ja
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: ज (ja) — j as in jam. ज is voiced. झ adds a puff.
@@ -1025,68 +1025,15 @@ skills:
           label: ज
           label_iast: ja
         - id: b
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         - id: c
-          label: ख
-          label_iast: kha
+          label: आ
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: 'You heard ज (ja): j as in jam.'
     - slug: ls-sk-ca-row-2-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: cons_ja
-        input: type
-        expected_script: either
-        script_units: *id008
-        accepted_answers:
-        - ज
-        accepted_iast:
-        - ja
-        hints:
-        - It is j as in jam.
-        explanation:
-          en: ज is ja. j as in jam.
-    - slug: ls-sk-ca-row-2-4
-      type: script_trace
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - trace
-      payload:
-        prompt:
-          en: Watch the strokes, then choose the shape you just followed.
-          sa: null
-        glyph: ज
-        iast: ja
-        mode: reveal_then_recognize
-        audio_key: cons_ja
-        script_units: *id008
-        options:
-        - id: a
-          label: ज
-          label_iast: ja
-        - id: b
-          label: क
-          label_iast: ka
-        - id: c
-          label: ख
-          label_iast: kha
-        correct_option_id: a
-        explanation:
-          en: That shape is ज (ja). j as in jam.
-    - slug: ls-sk-ca-row-2-5
       type: script_recognize
       xp: 10
       difficulty: 1
@@ -1108,15 +1055,45 @@ skills:
           label: jha
           label_iast: jha
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: झ (jha) — jh, a voiced j with a puff of air. झ is the aspirated partner of ज.
-    - slug: ls-sk-ca-row-2-6
+    - slug: ls-sk-ca-row-2-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      - slot-practice
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: ज
+        iast: ja
+        mode: reveal_then_recognize
+        audio_key: cons_ja
+        script_units: *id008
+        options:
+        - id: a
+          label: ज
+          label_iast: ja
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is ज (ja). j as in jam.
+    - slug: ls-sk-ca-row-2-5
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -1126,6 +1103,7 @@ skills:
       - listen_choice
       - minimal_pair
       - sounds_similar
+      - slot-contrast
       payload:
         prompt:
           en: These sounds are easy to mix up. Which one is jha?
@@ -1142,12 +1120,12 @@ skills:
           label: ज
           label_iast: ja
         - id: c
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         correct_option_id: a
         explanation:
           en: झ is the aspirated partner of ज.
-    - slug: ls-sk-ca-row-2-7
+    - slug: ls-sk-ca-row-2-6
       type: listen_type
       xp: 10
       difficulty: 1
@@ -1171,6 +1149,35 @@ skills:
         - It is jh, a voiced j with a puff of air.
         explanation:
           en: झ is jha. jh, a voiced j with a puff of air.
+    - slug: ls-sk-ca-row-2-7
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - review
+      payload:
+        prompt:
+          en: Review. Listen, then pick a letter you already know.
+          sa: null
+        audio_key: cons_cha
+        script_units:
+        - cons-cha
+        options:
+        - id: a
+          label: छ
+          label_iast: cha
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard छ (cha): ch with a strong puff of air.'
     - slug: ls-sk-ca-row-2-8
       type: match_pairs
       xp: 10
@@ -1178,6 +1185,7 @@ skills:
       tags:
       - script
       - match
+      - slot-closer
       payload:
         prompt:
           en: Match each letter to its sound.
@@ -1185,8 +1193,9 @@ skills:
         script_units:
         - cons-ja
         - cons-jha
-        - cons-ka
-        - cons-kha
+        - cons-cha
+        - vowel-a
+        - vowel-aa
         pairs:
         - left: ज
           left_iast: ja
@@ -1196,14 +1205,18 @@ skills:
           left_iast: jha
           right: jh, a voiced j with a puff of air
           audio_key: cons_jha
-        - left: क
-          left_iast: ka
-          right: k as in skin, with a short a
-          audio_key: cons_ka
-        - left: ख
-          left_iast: kha
-          right: kh, a k with a puff of air
-          audio_key: cons_kha
+        - left: छ
+          left_iast: cha
+          right: ch with a strong puff of air
+          audio_key: cons_cha
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
+        - left: आ
+          left_iast: ā
+          right: ā as in father
+          audio_key: vowel_aa
         explanation:
           en: Say each one aloud as you match it. The short line under a new letter is its sound.
   - slug: ls-sk-ca-row-3
@@ -1234,11 +1247,11 @@ skills:
           label: ña
           label_iast: ña
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: ञ (ña) — ny as in canyon. ञ is the nasal of the च row. Recognition is enough for now.
@@ -1262,45 +1275,22 @@ skills:
           label: ञ
           label_iast: ña
         - id: b
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         - id: c
-          label: ख
-          label_iast: kha
+          label: आ
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: 'You heard ञ (ña): ny as in canyon.'
     - slug: ls-sk-ca-row-3-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: cons_nya
-        input: type
-        expected_script: either
-        script_units: *id010
-        accepted_answers:
-        - ञ
-        accepted_iast:
-        - ña
-        hints:
-        - It is ny as in canyon.
-        explanation:
-          en: ञ is ña. ny as in canyon.
-    - slug: ls-sk-ca-row-3-4
       type: script_trace
       xp: 10
       difficulty: 1
       tags:
       - script
       - trace
+      - slot-practice
       payload:
         prompt:
           en: Watch the strokes, then choose the shape you just followed.
@@ -1315,15 +1305,15 @@ skills:
           label: ञ
           label_iast: ña
         - id: b
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         - id: c
-          label: ख
-          label_iast: kha
+          label: आ
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: That shape is ञ (ña). ny as in canyon.
-    - slug: ls-sk-ca-row-3-5
+    - slug: ls-sk-ca-row-3-4
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -1331,26 +1321,56 @@ skills:
       - script
       - listen
       - listen_choice
+      - review
       payload:
         prompt:
-          en: Listen, then pick the letter.
+          en: Review. Listen, then pick a letter you already know.
           sa: null
-        audio_key: cons_nya
+        audio_key: cons_jha
         script_units:
-        - cons-nya
+        - cons-jha
         options:
         - id: a
-          label: ञ
-          label_iast: ña
+          label: झ
+          label_iast: jha
         - id: b
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         - id: c
-          label: ख
-          label_iast: kha
+          label: आ
+          label_iast: ā
         correct_option_id: a
         explanation:
-          en: 'You heard ञ (ña): ny as in canyon.'
+          en: 'You heard झ (jha): jh, a voiced j with a puff of air.'
+    - slug: ls-sk-ca-row-3-5
+      type: script_recognize
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - review
+      payload:
+        prompt:
+          en: Review. What sound does ज make?
+          sa: ज
+        glyph: ज
+        iast: ja
+        audio_key: cons_ja
+        script_units: *id008
+        introduce: false
+        options:
+        - id: a
+          label: ja
+          label_iast: ja
+        - id: b
+          label: a
+          label_iast: a
+        - id: c
+          label: ā
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: ज (ja) — j as in jam. ज is voiced. झ adds a puff.
     - slug: ls-sk-ca-row-3-6
       type: match_pairs
       xp: 10
@@ -1358,86 +1378,40 @@ skills:
       tags:
       - script
       - match
+      - slot-closer
       payload:
         prompt:
           en: Match each letter to its sound.
           sa: null
         script_units:
         - cons-nya
-        - cons-ka
-        - cons-kha
-        - cons-ka
+        - cons-ja
+        - cons-jha
+        - vowel-a
+        - vowel-aa
         pairs:
         - left: ञ
           left_iast: ña
           right: ny as in canyon
           audio_key: cons_nya
-        - left: क
-          left_iast: ka
-          right: k as in skin, with a short a
-          audio_key: cons_ka
-        - left: ख
-          left_iast: kha
-          right: kh, a k with a puff of air
-          audio_key: cons_kha
-        - left: क
-          left_iast: ka
-          right: k as in skin, with a short a
-          audio_key: cons_ka
+        - left: ज
+          left_iast: ja
+          right: j as in jam
+          audio_key: cons_ja
+        - left: झ
+          left_iast: jha
+          right: jh, a voiced j with a puff of air
+          audio_key: cons_jha
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
+        - left: आ
+          left_iast: ā
+          right: ā as in father
+          audio_key: vowel_aa
         explanation:
           en: Say each one aloud as you match it. The short line under a new letter is its sound.
-    - slug: ls-sk-ca-row-3-7
-      type: script_recognize
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      payload:
-        prompt:
-          en: What sound does ञ make?
-          sa: ञ
-        glyph: ञ
-        iast: ña
-        audio_key: cons_nya
-        script_units: *id010
-        introduce: false
-        options:
-        - id: a
-          label: ña
-          label_iast: ña
-        - id: b
-          label: ha
-          label_iast: ha
-        - id: c
-          label: sa
-          label_iast: sa
-        correct_option_id: a
-        explanation:
-          en: ञ (ña) — ny as in canyon. ञ is the nasal of the च row. Recognition is enough for now.
-    - slug: ls-sk-ca-row-3-8
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: cons_nya
-        input: type
-        expected_script: either
-        script_units: *id010
-        accepted_answers:
-        - ञ
-        accepted_iast:
-        - ña
-        hints:
-        - It is ny as in canyon.
-        explanation:
-          en: ञ is ña. ny as in canyon.
 - slug: sk-tta-row
   title: ट ठ ड ढ ण
   sort_order: 3
@@ -1474,11 +1448,11 @@ skills:
           label: ṭa
           label_iast: ṭa
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: ट (ṭa) — ṭ, a t with the tongue curled back. ट curls the tongue back to the roof of the
@@ -1503,68 +1477,15 @@ skills:
           label: ट
           label_iast: ṭa
         - id: b
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         - id: c
-          label: ख
-          label_iast: kha
+          label: आ
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: 'You heard ट (ṭa): ṭ, a t with the tongue curled back.'
     - slug: ls-sk-tta-row-1-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: cons_tta
-        input: type
-        expected_script: either
-        script_units: *id011
-        accepted_answers:
-        - ट
-        accepted_iast:
-        - ṭa
-        hints:
-        - It is ṭ, a t with the tongue curled back.
-        explanation:
-          en: ट is ṭa. ṭ, a t with the tongue curled back.
-    - slug: ls-sk-tta-row-1-4
-      type: script_trace
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - trace
-      payload:
-        prompt:
-          en: Watch the strokes, then choose the shape you just followed.
-          sa: null
-        glyph: ट
-        iast: ṭa
-        mode: reveal_then_recognize
-        audio_key: cons_tta
-        script_units: *id011
-        options:
-        - id: a
-          label: ट
-          label_iast: ṭa
-        - id: b
-          label: क
-          label_iast: ka
-        - id: c
-          label: ख
-          label_iast: kha
-        correct_option_id: a
-        explanation:
-          en: That shape is ट (ṭa). ṭ, a t with the tongue curled back.
-    - slug: ls-sk-tta-row-1-5
       type: script_recognize
       xp: 10
       difficulty: 1
@@ -1586,15 +1507,45 @@ skills:
           label: ṭha
           label_iast: ṭha
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: ठ (ṭha) — ṭh, a curled-back t with a puff of air. ठ is the aspirated partner of ट.
-    - slug: ls-sk-tta-row-1-6
+    - slug: ls-sk-tta-row-1-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      - slot-practice
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: ट
+        iast: ṭa
+        mode: reveal_then_recognize
+        audio_key: cons_tta
+        script_units: *id011
+        options:
+        - id: a
+          label: ट
+          label_iast: ṭa
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is ट (ṭa). ṭ, a t with the tongue curled back.
+    - slug: ls-sk-tta-row-1-5
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -1604,6 +1555,7 @@ skills:
       - listen_choice
       - minimal_pair
       - sounds_similar
+      - slot-contrast
       payload:
         prompt:
           en: These sounds are easy to mix up. Which one is ṭha?
@@ -1620,12 +1572,12 @@ skills:
           label: ट
           label_iast: ṭa
         - id: c
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         correct_option_id: a
         explanation:
           en: ठ is the aspirated partner of ट.
-    - slug: ls-sk-tta-row-1-7
+    - slug: ls-sk-tta-row-1-6
       type: listen_type
       xp: 10
       difficulty: 1
@@ -1649,6 +1601,35 @@ skills:
         - It is ṭh, a curled-back t with a puff of air.
         explanation:
           en: ठ is ṭha. ṭh, a curled-back t with a puff of air.
+    - slug: ls-sk-tta-row-1-7
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - review
+      payload:
+        prompt:
+          en: Review. Listen, then pick a letter you already know.
+          sa: null
+        audio_key: cons_nya
+        script_units:
+        - cons-nya
+        options:
+        - id: a
+          label: ञ
+          label_iast: ña
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard ञ (ña): ny as in canyon.'
     - slug: ls-sk-tta-row-1-8
       type: match_pairs
       xp: 10
@@ -1656,6 +1637,7 @@ skills:
       tags:
       - script
       - match
+      - slot-closer
       payload:
         prompt:
           en: Match each letter to its sound.
@@ -1663,8 +1645,9 @@ skills:
         script_units:
         - cons-tta
         - cons-ttha
-        - cons-ka
-        - cons-kha
+        - cons-nya
+        - vowel-a
+        - vowel-aa
         pairs:
         - left: ट
           left_iast: ṭa
@@ -1674,14 +1657,18 @@ skills:
           left_iast: ṭha
           right: ṭh, a curled-back t with a puff of air
           audio_key: cons_ttha
-        - left: क
-          left_iast: ka
-          right: k as in skin, with a short a
-          audio_key: cons_ka
-        - left: ख
-          left_iast: kha
-          right: kh, a k with a puff of air
-          audio_key: cons_kha
+        - left: ञ
+          left_iast: ña
+          right: ny as in canyon
+          audio_key: cons_nya
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
+        - left: आ
+          left_iast: ā
+          right: ā as in father
+          audio_key: vowel_aa
         explanation:
           en: Say each one aloud as you match it. The short line under a new letter is its sound.
   - slug: ls-sk-tta-row-2
@@ -1712,11 +1699,11 @@ skills:
           label: ḍa
           label_iast: ḍa
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: ड (ḍa) — ḍ, a curled-back d. ड is the voiced cerebral stop. ढ adds a puff.
@@ -1740,68 +1727,15 @@ skills:
           label: ड
           label_iast: ḍa
         - id: b
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         - id: c
-          label: ख
-          label_iast: kha
+          label: आ
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: 'You heard ड (ḍa): ḍ, a curled-back d.'
     - slug: ls-sk-tta-row-2-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: cons_dda
-        input: type
-        expected_script: either
-        script_units: *id013
-        accepted_answers:
-        - ड
-        accepted_iast:
-        - ḍa
-        hints:
-        - It is ḍ, a curled-back d.
-        explanation:
-          en: ड is ḍa. ḍ, a curled-back d.
-    - slug: ls-sk-tta-row-2-4
-      type: script_trace
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - trace
-      payload:
-        prompt:
-          en: Watch the strokes, then choose the shape you just followed.
-          sa: null
-        glyph: ड
-        iast: ḍa
-        mode: reveal_then_recognize
-        audio_key: cons_dda
-        script_units: *id013
-        options:
-        - id: a
-          label: ड
-          label_iast: ḍa
-        - id: b
-          label: क
-          label_iast: ka
-        - id: c
-          label: ख
-          label_iast: kha
-        correct_option_id: a
-        explanation:
-          en: That shape is ड (ḍa). ḍ, a curled-back d.
-    - slug: ls-sk-tta-row-2-5
       type: script_recognize
       xp: 10
       difficulty: 1
@@ -1823,15 +1757,45 @@ skills:
           label: ḍha
           label_iast: ḍha
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: ढ (ḍha) — ḍh, a curled-back d with a puff of air. ढ is the aspirated partner of ड.
-    - slug: ls-sk-tta-row-2-6
+    - slug: ls-sk-tta-row-2-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      - slot-practice
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: ड
+        iast: ḍa
+        mode: reveal_then_recognize
+        audio_key: cons_dda
+        script_units: *id013
+        options:
+        - id: a
+          label: ड
+          label_iast: ḍa
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is ड (ḍa). ḍ, a curled-back d.
+    - slug: ls-sk-tta-row-2-5
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -1841,6 +1805,7 @@ skills:
       - listen_choice
       - minimal_pair
       - sounds_similar
+      - slot-contrast
       payload:
         prompt:
           en: These sounds are easy to mix up. Which one is ḍha?
@@ -1857,12 +1822,12 @@ skills:
           label: ड
           label_iast: ḍa
         - id: c
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         correct_option_id: a
         explanation:
           en: ढ is the aspirated partner of ड.
-    - slug: ls-sk-tta-row-2-7
+    - slug: ls-sk-tta-row-2-6
       type: listen_type
       xp: 10
       difficulty: 1
@@ -1886,6 +1851,35 @@ skills:
         - It is ḍh, a curled-back d with a puff of air.
         explanation:
           en: ढ is ḍha. ḍh, a curled-back d with a puff of air.
+    - slug: ls-sk-tta-row-2-7
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - review
+      payload:
+        prompt:
+          en: Review. Listen, then pick a letter you already know.
+          sa: null
+        audio_key: cons_ttha
+        script_units:
+        - cons-ttha
+        options:
+        - id: a
+          label: ठ
+          label_iast: ṭha
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard ठ (ṭha): ṭh, a curled-back t with a puff of air.'
     - slug: ls-sk-tta-row-2-8
       type: match_pairs
       xp: 10
@@ -1893,6 +1887,7 @@ skills:
       tags:
       - script
       - match
+      - slot-closer
       payload:
         prompt:
           en: Match each letter to its sound.
@@ -1900,8 +1895,9 @@ skills:
         script_units:
         - cons-dda
         - cons-ddha
-        - cons-ka
-        - cons-kha
+        - cons-ttha
+        - vowel-a
+        - vowel-aa
         pairs:
         - left: ड
           left_iast: ḍa
@@ -1911,14 +1907,18 @@ skills:
           left_iast: ḍha
           right: ḍh, a curled-back d with a puff of air
           audio_key: cons_ddha
-        - left: क
-          left_iast: ka
-          right: k as in skin, with a short a
-          audio_key: cons_ka
-        - left: ख
-          left_iast: kha
-          right: kh, a k with a puff of air
-          audio_key: cons_kha
+        - left: ठ
+          left_iast: ṭha
+          right: ṭh, a curled-back t with a puff of air
+          audio_key: cons_ttha
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
+        - left: आ
+          left_iast: ā
+          right: ā as in father
+          audio_key: vowel_aa
         explanation:
           en: Say each one aloud as you match it. The short line under a new letter is its sound.
   - slug: ls-sk-tta-row-3
@@ -1949,11 +1949,11 @@ skills:
           label: ṇa
           label_iast: ṇa
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: ण (ṇa) — ṇ, an n with the tongue curled back. ण is cerebral. न is dental, with the tongue
@@ -1978,45 +1978,22 @@ skills:
           label: ण
           label_iast: ṇa
         - id: b
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         - id: c
-          label: ख
-          label_iast: kha
+          label: आ
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: 'You heard ण (ṇa): ṇ, an n with the tongue curled back.'
     - slug: ls-sk-tta-row-3-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: cons_nna
-        input: type
-        expected_script: either
-        script_units: *id015
-        accepted_answers:
-        - ण
-        accepted_iast:
-        - ṇa
-        hints:
-        - It is ṇ, an n with the tongue curled back.
-        explanation:
-          en: ण is ṇa. ṇ, an n with the tongue curled back.
-    - slug: ls-sk-tta-row-3-4
       type: script_trace
       xp: 10
       difficulty: 1
       tags:
       - script
       - trace
+      - slot-practice
       payload:
         prompt:
           en: Watch the strokes, then choose the shape you just followed.
@@ -2031,15 +2008,15 @@ skills:
           label: ण
           label_iast: ṇa
         - id: b
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         - id: c
-          label: ख
-          label_iast: kha
+          label: आ
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: That shape is ण (ṇa). ṇ, an n with the tongue curled back.
-    - slug: ls-sk-tta-row-3-5
+    - slug: ls-sk-tta-row-3-4
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -2047,26 +2024,56 @@ skills:
       - script
       - listen
       - listen_choice
+      - review
       payload:
         prompt:
-          en: Listen, then pick the letter.
+          en: Review. Listen, then pick a letter you already know.
           sa: null
-        audio_key: cons_nna
+        audio_key: cons_ddha
         script_units:
-        - cons-nna
+        - cons-ddha
         options:
         - id: a
-          label: ण
-          label_iast: ṇa
+          label: ढ
+          label_iast: ḍha
         - id: b
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         - id: c
-          label: ख
-          label_iast: kha
+          label: आ
+          label_iast: ā
         correct_option_id: a
         explanation:
-          en: 'You heard ण (ṇa): ṇ, an n with the tongue curled back.'
+          en: 'You heard ढ (ḍha): ḍh, a curled-back d with a puff of air.'
+    - slug: ls-sk-tta-row-3-5
+      type: script_recognize
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - review
+      payload:
+        prompt:
+          en: Review. What sound does ड make?
+          sa: ड
+        glyph: ड
+        iast: ḍa
+        audio_key: cons_dda
+        script_units: *id013
+        introduce: false
+        options:
+        - id: a
+          label: ḍa
+          label_iast: ḍa
+        - id: b
+          label: a
+          label_iast: a
+        - id: c
+          label: ā
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: ड (ḍa) — ḍ, a curled-back d. ड is the voiced cerebral stop. ढ adds a puff.
     - slug: ls-sk-tta-row-3-6
       type: match_pairs
       xp: 10
@@ -2074,87 +2081,40 @@ skills:
       tags:
       - script
       - match
+      - slot-closer
       payload:
         prompt:
           en: Match each letter to its sound.
           sa: null
         script_units:
         - cons-nna
-        - cons-ka
-        - cons-kha
-        - cons-ka
+        - cons-dda
+        - cons-ddha
+        - vowel-a
+        - vowel-aa
         pairs:
         - left: ण
           left_iast: ṇa
           right: ṇ, an n with the tongue curled back
           audio_key: cons_nna
-        - left: क
-          left_iast: ka
-          right: k as in skin, with a short a
-          audio_key: cons_ka
-        - left: ख
-          left_iast: kha
-          right: kh, a k with a puff of air
-          audio_key: cons_kha
-        - left: क
-          left_iast: ka
-          right: k as in skin, with a short a
-          audio_key: cons_ka
+        - left: ड
+          left_iast: ḍa
+          right: ḍ, a curled-back d
+          audio_key: cons_dda
+        - left: ढ
+          left_iast: ḍha
+          right: ḍh, a curled-back d with a puff of air
+          audio_key: cons_ddha
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
+        - left: आ
+          left_iast: ā
+          right: ā as in father
+          audio_key: vowel_aa
         explanation:
           en: Say each one aloud as you match it. The short line under a new letter is its sound.
-    - slug: ls-sk-tta-row-3-7
-      type: script_recognize
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      payload:
-        prompt:
-          en: What sound does ण make?
-          sa: ण
-        glyph: ण
-        iast: ṇa
-        audio_key: cons_nna
-        script_units: *id015
-        introduce: false
-        options:
-        - id: a
-          label: ṇa
-          label_iast: ṇa
-        - id: b
-          label: ha
-          label_iast: ha
-        - id: c
-          label: sa
-          label_iast: sa
-        correct_option_id: a
-        explanation:
-          en: ण (ṇa) — ṇ, an n with the tongue curled back. ण is cerebral. न is dental, with the tongue
-            on the teeth.
-    - slug: ls-sk-tta-row-3-8
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: cons_nna
-        input: type
-        expected_script: either
-        script_units: *id015
-        accepted_answers:
-        - ण
-        accepted_iast:
-        - ṇa
-        hints:
-        - It is ṇ, an n with the tongue curled back.
-        explanation:
-          en: ण is ṇa. ṇ, an n with the tongue curled back.
 - slug: sk-ta-row
   title: त थ द ध न
   sort_order: 4
@@ -2191,11 +2151,11 @@ skills:
           label: ta
           label_iast: ta
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: त (ta) — t with the tongue on the teeth, no puff. त touches the teeth and has no puff. ट
@@ -2220,68 +2180,15 @@ skills:
           label: त
           label_iast: ta
         - id: b
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         - id: c
-          label: ख
-          label_iast: kha
+          label: आ
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: 'You heard त (ta): t with the tongue on the teeth, no puff.'
     - slug: ls-sk-ta-row-1-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: cons_ta
-        input: type
-        expected_script: either
-        script_units: *id016
-        accepted_answers:
-        - त
-        accepted_iast:
-        - ta
-        hints:
-        - It is t with the tongue on the teeth, no puff.
-        explanation:
-          en: त is ta. t with the tongue on the teeth, no puff.
-    - slug: ls-sk-ta-row-1-4
-      type: script_trace
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - trace
-      payload:
-        prompt:
-          en: Watch the strokes, then choose the shape you just followed.
-          sa: null
-        glyph: त
-        iast: ta
-        mode: reveal_then_recognize
-        audio_key: cons_ta
-        script_units: *id016
-        options:
-        - id: a
-          label: त
-          label_iast: ta
-        - id: b
-          label: क
-          label_iast: ka
-        - id: c
-          label: ख
-          label_iast: kha
-        correct_option_id: a
-        explanation:
-          en: That shape is त (ta). t with the tongue on the teeth, no puff.
-    - slug: ls-sk-ta-row-1-5
       type: script_recognize
       xp: 10
       difficulty: 1
@@ -2303,16 +2210,46 @@ skills:
           label: tha
           label_iast: tha
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: थ (tha) — th, a dental t with a puff of air (not English th). थ is त plus a puff. It is
             not the th of think.
-    - slug: ls-sk-ta-row-1-6
+    - slug: ls-sk-ta-row-1-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      - slot-practice
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: त
+        iast: ta
+        mode: reveal_then_recognize
+        audio_key: cons_ta
+        script_units: *id016
+        options:
+        - id: a
+          label: त
+          label_iast: ta
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is त (ta). t with the tongue on the teeth, no puff.
+    - slug: ls-sk-ta-row-1-5
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -2322,6 +2259,7 @@ skills:
       - listen_choice
       - minimal_pair
       - sounds_similar
+      - slot-contrast
       payload:
         prompt:
           en: These sounds are easy to mix up. Which one is tha?
@@ -2338,12 +2276,12 @@ skills:
           label: त
           label_iast: ta
         - id: c
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         correct_option_id: a
         explanation:
           en: थ is त plus a puff. It is not the th of think.
-    - slug: ls-sk-ta-row-1-7
+    - slug: ls-sk-ta-row-1-6
       type: listen_type
       xp: 10
       difficulty: 1
@@ -2367,6 +2305,35 @@ skills:
         - It is th, a dental t with a puff of air (not English th).
         explanation:
           en: थ is tha. th, a dental t with a puff of air (not English th).
+    - slug: ls-sk-ta-row-1-7
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - review
+      payload:
+        prompt:
+          en: Review. Listen, then pick a letter you already know.
+          sa: null
+        audio_key: cons_nna
+        script_units:
+        - cons-nna
+        options:
+        - id: a
+          label: ण
+          label_iast: ṇa
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard ण (ṇa): ṇ, an n with the tongue curled back.'
     - slug: ls-sk-ta-row-1-8
       type: match_pairs
       xp: 10
@@ -2374,6 +2341,7 @@ skills:
       tags:
       - script
       - match
+      - slot-closer
       payload:
         prompt:
           en: Match each letter to its sound.
@@ -2381,8 +2349,9 @@ skills:
         script_units:
         - cons-ta
         - cons-tha
-        - cons-ka
-        - cons-kha
+        - cons-nna
+        - vowel-a
+        - vowel-aa
         pairs:
         - left: त
           left_iast: ta
@@ -2392,14 +2361,18 @@ skills:
           left_iast: tha
           right: th, a dental t with a puff of air (not English th)
           audio_key: cons_tha
-        - left: क
-          left_iast: ka
-          right: k as in skin, with a short a
-          audio_key: cons_ka
-        - left: ख
-          left_iast: kha
-          right: kh, a k with a puff of air
-          audio_key: cons_kha
+        - left: ण
+          left_iast: ṇa
+          right: ṇ, an n with the tongue curled back
+          audio_key: cons_nna
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
+        - left: आ
+          left_iast: ā
+          right: ā as in father
+          audio_key: vowel_aa
         explanation:
           en: Say each one aloud as you match it. The short line under a new letter is its sound.
   - slug: ls-sk-ta-row-2
@@ -2430,11 +2403,11 @@ skills:
           label: da
           label_iast: da
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: द (da) — d with the tongue on the teeth. द is a dental d. ध adds a puff of air.
@@ -2458,68 +2431,15 @@ skills:
           label: द
           label_iast: da
         - id: b
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         - id: c
-          label: ख
-          label_iast: kha
+          label: आ
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: 'You heard द (da): d with the tongue on the teeth.'
     - slug: ls-sk-ta-row-2-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: cons_da
-        input: type
-        expected_script: either
-        script_units: *id018
-        accepted_answers:
-        - द
-        accepted_iast:
-        - da
-        hints:
-        - It is d with the tongue on the teeth.
-        explanation:
-          en: द is da. d with the tongue on the teeth.
-    - slug: ls-sk-ta-row-2-4
-      type: script_trace
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - trace
-      payload:
-        prompt:
-          en: Watch the strokes, then choose the shape you just followed.
-          sa: null
-        glyph: द
-        iast: da
-        mode: reveal_then_recognize
-        audio_key: cons_da
-        script_units: *id018
-        options:
-        - id: a
-          label: द
-          label_iast: da
-        - id: b
-          label: क
-          label_iast: ka
-        - id: c
-          label: ख
-          label_iast: kha
-        correct_option_id: a
-        explanation:
-          en: That shape is द (da). d with the tongue on the teeth.
-    - slug: ls-sk-ta-row-2-5
       type: script_recognize
       xp: 10
       difficulty: 1
@@ -2541,15 +2461,45 @@ skills:
           label: dha
           label_iast: dha
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: ध (dha) — dh, a dental d with a puff of air. ध is the aspirated partner of द.
-    - slug: ls-sk-ta-row-2-6
+    - slug: ls-sk-ta-row-2-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      - slot-practice
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: द
+        iast: da
+        mode: reveal_then_recognize
+        audio_key: cons_da
+        script_units: *id018
+        options:
+        - id: a
+          label: द
+          label_iast: da
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is द (da). d with the tongue on the teeth.
+    - slug: ls-sk-ta-row-2-5
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -2559,6 +2509,7 @@ skills:
       - listen_choice
       - minimal_pair
       - sounds_similar
+      - slot-contrast
       payload:
         prompt:
           en: These sounds are easy to mix up. Which one is dha?
@@ -2575,12 +2526,12 @@ skills:
           label: द
           label_iast: da
         - id: c
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         correct_option_id: a
         explanation:
           en: ध is the aspirated partner of द.
-    - slug: ls-sk-ta-row-2-7
+    - slug: ls-sk-ta-row-2-6
       type: listen_type
       xp: 10
       difficulty: 1
@@ -2604,6 +2555,35 @@ skills:
         - It is dh, a dental d with a puff of air.
         explanation:
           en: ध is dha. dh, a dental d with a puff of air.
+    - slug: ls-sk-ta-row-2-7
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - review
+      payload:
+        prompt:
+          en: Review. Listen, then pick a letter you already know.
+          sa: null
+        audio_key: cons_tha
+        script_units:
+        - cons-tha
+        options:
+        - id: a
+          label: थ
+          label_iast: tha
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard थ (tha): th, a dental t with a puff of air (not English th).'
     - slug: ls-sk-ta-row-2-8
       type: match_pairs
       xp: 10
@@ -2611,6 +2591,7 @@ skills:
       tags:
       - script
       - match
+      - slot-closer
       payload:
         prompt:
           en: Match each letter to its sound.
@@ -2618,8 +2599,9 @@ skills:
         script_units:
         - cons-da
         - cons-dha
-        - cons-ka
-        - cons-kha
+        - cons-tha
+        - vowel-a
+        - vowel-aa
         pairs:
         - left: द
           left_iast: da
@@ -2629,14 +2611,18 @@ skills:
           left_iast: dha
           right: dh, a dental d with a puff of air
           audio_key: cons_dha
-        - left: क
-          left_iast: ka
-          right: k as in skin, with a short a
-          audio_key: cons_ka
-        - left: ख
-          left_iast: kha
-          right: kh, a k with a puff of air
-          audio_key: cons_kha
+        - left: थ
+          left_iast: tha
+          right: th, a dental t with a puff of air (not English th)
+          audio_key: cons_tha
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
+        - left: आ
+          left_iast: ā
+          right: ā as in father
+          audio_key: vowel_aa
         explanation:
           en: Say each one aloud as you match it. The short line under a new letter is its sound.
   - slug: ls-sk-ta-row-3
@@ -2667,11 +2653,11 @@ skills:
           label: na
           label_iast: na
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: न (na) — n with the tongue on the teeth. न is the dental nasal. ण is the curled-back nasal.
@@ -2695,45 +2681,22 @@ skills:
           label: न
           label_iast: na
         - id: b
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         - id: c
-          label: ख
-          label_iast: kha
+          label: आ
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: 'You heard न (na): n with the tongue on the teeth.'
     - slug: ls-sk-ta-row-3-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: cons_na
-        input: type
-        expected_script: either
-        script_units: *id020
-        accepted_answers:
-        - न
-        accepted_iast:
-        - na
-        hints:
-        - It is n with the tongue on the teeth.
-        explanation:
-          en: न is na. n with the tongue on the teeth.
-    - slug: ls-sk-ta-row-3-4
       type: script_trace
       xp: 10
       difficulty: 1
       tags:
       - script
       - trace
+      - slot-practice
       payload:
         prompt:
           en: Watch the strokes, then choose the shape you just followed.
@@ -2748,15 +2711,15 @@ skills:
           label: न
           label_iast: na
         - id: b
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         - id: c
-          label: ख
-          label_iast: kha
+          label: आ
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: That shape is न (na). n with the tongue on the teeth.
-    - slug: ls-sk-ta-row-3-5
+    - slug: ls-sk-ta-row-3-4
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -2764,26 +2727,56 @@ skills:
       - script
       - listen
       - listen_choice
+      - review
       payload:
         prompt:
-          en: Listen, then pick the letter.
+          en: Review. Listen, then pick a letter you already know.
           sa: null
-        audio_key: cons_na
+        audio_key: cons_dha
         script_units:
-        - cons-na
+        - cons-dha
         options:
         - id: a
-          label: न
-          label_iast: na
+          label: ध
+          label_iast: dha
         - id: b
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         - id: c
-          label: ख
-          label_iast: kha
+          label: आ
+          label_iast: ā
         correct_option_id: a
         explanation:
-          en: 'You heard न (na): n with the tongue on the teeth.'
+          en: 'You heard ध (dha): dh, a dental d with a puff of air.'
+    - slug: ls-sk-ta-row-3-5
+      type: script_recognize
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - review
+      payload:
+        prompt:
+          en: Review. What sound does द make?
+          sa: द
+        glyph: द
+        iast: da
+        audio_key: cons_da
+        script_units: *id018
+        introduce: false
+        options:
+        - id: a
+          label: da
+          label_iast: da
+        - id: b
+          label: a
+          label_iast: a
+        - id: c
+          label: ā
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: द (da) — d with the tongue on the teeth. द is a dental d. ध adds a puff of air.
     - slug: ls-sk-ta-row-3-6
       type: match_pairs
       xp: 10
@@ -2791,86 +2784,40 @@ skills:
       tags:
       - script
       - match
+      - slot-closer
       payload:
         prompt:
           en: Match each letter to its sound.
           sa: null
         script_units:
         - cons-na
-        - cons-ka
-        - cons-kha
-        - cons-ka
+        - cons-da
+        - cons-dha
+        - vowel-a
+        - vowel-aa
         pairs:
         - left: न
           left_iast: na
           right: n with the tongue on the teeth
           audio_key: cons_na
-        - left: क
-          left_iast: ka
-          right: k as in skin, with a short a
-          audio_key: cons_ka
-        - left: ख
-          left_iast: kha
-          right: kh, a k with a puff of air
-          audio_key: cons_kha
-        - left: क
-          left_iast: ka
-          right: k as in skin, with a short a
-          audio_key: cons_ka
+        - left: द
+          left_iast: da
+          right: d with the tongue on the teeth
+          audio_key: cons_da
+        - left: ध
+          left_iast: dha
+          right: dh, a dental d with a puff of air
+          audio_key: cons_dha
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
+        - left: आ
+          left_iast: ā
+          right: ā as in father
+          audio_key: vowel_aa
         explanation:
           en: Say each one aloud as you match it. The short line under a new letter is its sound.
-    - slug: ls-sk-ta-row-3-7
-      type: script_recognize
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      payload:
-        prompt:
-          en: What sound does न make?
-          sa: न
-        glyph: न
-        iast: na
-        audio_key: cons_na
-        script_units: *id020
-        introduce: false
-        options:
-        - id: a
-          label: na
-          label_iast: na
-        - id: b
-          label: ha
-          label_iast: ha
-        - id: c
-          label: sa
-          label_iast: sa
-        correct_option_id: a
-        explanation:
-          en: न (na) — n with the tongue on the teeth. न is the dental nasal. ण is the curled-back nasal.
-    - slug: ls-sk-ta-row-3-8
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: cons_na
-        input: type
-        expected_script: either
-        script_units: *id020
-        accepted_answers:
-        - न
-        accepted_iast:
-        - na
-        hints:
-        - It is n with the tongue on the teeth.
-        explanation:
-          en: न is na. n with the tongue on the teeth.
 - slug: sk-pa-row
   title: प फ ब भ म
   sort_order: 5
@@ -2907,11 +2854,11 @@ skills:
           label: pa
           label_iast: pa
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: प (pa) — p as in spin, with a short a. प has no puff. फ adds one. फ is not the English f.
@@ -2935,68 +2882,15 @@ skills:
           label: प
           label_iast: pa
         - id: b
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         - id: c
-          label: ख
-          label_iast: kha
+          label: आ
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: 'You heard प (pa): p as in spin, with a short a.'
     - slug: ls-sk-pa-row-1-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: cons_pa
-        input: type
-        expected_script: either
-        script_units: *id021
-        accepted_answers:
-        - प
-        accepted_iast:
-        - pa
-        hints:
-        - It is p as in spin, with a short a.
-        explanation:
-          en: प is pa. p as in spin, with a short a.
-    - slug: ls-sk-pa-row-1-4
-      type: script_trace
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - trace
-      payload:
-        prompt:
-          en: Watch the strokes, then choose the shape you just followed.
-          sa: null
-        glyph: प
-        iast: pa
-        mode: reveal_then_recognize
-        audio_key: cons_pa
-        script_units: *id021
-        options:
-        - id: a
-          label: प
-          label_iast: pa
-        - id: b
-          label: क
-          label_iast: ka
-        - id: c
-          label: ख
-          label_iast: kha
-        correct_option_id: a
-        explanation:
-          en: That shape is प (pa). p as in spin, with a short a.
-    - slug: ls-sk-pa-row-1-5
       type: script_recognize
       xp: 10
       difficulty: 1
@@ -3018,15 +2912,45 @@ skills:
           label: pha
           label_iast: pha
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: फ (pha) — ph, a p with a puff of air, not English f. फ is प plus a puff of breath.
-    - slug: ls-sk-pa-row-1-6
+    - slug: ls-sk-pa-row-1-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      - slot-practice
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: प
+        iast: pa
+        mode: reveal_then_recognize
+        audio_key: cons_pa
+        script_units: *id021
+        options:
+        - id: a
+          label: प
+          label_iast: pa
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is प (pa). p as in spin, with a short a.
+    - slug: ls-sk-pa-row-1-5
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -3036,6 +2960,7 @@ skills:
       - listen_choice
       - minimal_pair
       - sounds_similar
+      - slot-contrast
       payload:
         prompt:
           en: These sounds are easy to mix up. Which one is pha?
@@ -3052,12 +2977,12 @@ skills:
           label: प
           label_iast: pa
         - id: c
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         correct_option_id: a
         explanation:
           en: फ is प plus a puff of breath.
-    - slug: ls-sk-pa-row-1-7
+    - slug: ls-sk-pa-row-1-6
       type: listen_type
       xp: 10
       difficulty: 1
@@ -3081,6 +3006,35 @@ skills:
         - It is ph, a p with a puff of air, not English f.
         explanation:
           en: फ is pha. ph, a p with a puff of air, not English f.
+    - slug: ls-sk-pa-row-1-7
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - review
+      payload:
+        prompt:
+          en: Review. Listen, then pick a letter you already know.
+          sa: null
+        audio_key: cons_na
+        script_units:
+        - cons-na
+        options:
+        - id: a
+          label: न
+          label_iast: na
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard न (na): n with the tongue on the teeth.'
     - slug: ls-sk-pa-row-1-8
       type: match_pairs
       xp: 10
@@ -3088,6 +3042,7 @@ skills:
       tags:
       - script
       - match
+      - slot-closer
       payload:
         prompt:
           en: Match each letter to its sound.
@@ -3095,8 +3050,9 @@ skills:
         script_units:
         - cons-pa
         - cons-pha
-        - cons-ka
-        - cons-kha
+        - cons-na
+        - vowel-a
+        - vowel-aa
         pairs:
         - left: प
           left_iast: pa
@@ -3106,14 +3062,18 @@ skills:
           left_iast: pha
           right: ph, a p with a puff of air, not English f
           audio_key: cons_pha
-        - left: क
-          left_iast: ka
-          right: k as in skin, with a short a
-          audio_key: cons_ka
-        - left: ख
-          left_iast: kha
-          right: kh, a k with a puff of air
-          audio_key: cons_kha
+        - left: न
+          left_iast: na
+          right: n with the tongue on the teeth
+          audio_key: cons_na
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
+        - left: आ
+          left_iast: ā
+          right: ā as in father
+          audio_key: vowel_aa
         explanation:
           en: Say each one aloud as you match it. The short line under a new letter is its sound.
   - slug: ls-sk-pa-row-2
@@ -3144,11 +3104,11 @@ skills:
           label: ba
           label_iast: ba
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: ब (ba) — b as in boy. ब is voiced. भ adds a puff.
@@ -3172,68 +3132,15 @@ skills:
           label: ब
           label_iast: ba
         - id: b
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         - id: c
-          label: ख
-          label_iast: kha
+          label: आ
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: 'You heard ब (ba): b as in boy.'
     - slug: ls-sk-pa-row-2-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: cons_ba
-        input: type
-        expected_script: either
-        script_units: *id023
-        accepted_answers:
-        - ब
-        accepted_iast:
-        - ba
-        hints:
-        - It is b as in boy.
-        explanation:
-          en: ब is ba. b as in boy.
-    - slug: ls-sk-pa-row-2-4
-      type: script_trace
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - trace
-      payload:
-        prompt:
-          en: Watch the strokes, then choose the shape you just followed.
-          sa: null
-        glyph: ब
-        iast: ba
-        mode: reveal_then_recognize
-        audio_key: cons_ba
-        script_units: *id023
-        options:
-        - id: a
-          label: ब
-          label_iast: ba
-        - id: b
-          label: क
-          label_iast: ka
-        - id: c
-          label: ख
-          label_iast: kha
-        correct_option_id: a
-        explanation:
-          en: That shape is ब (ba). b as in boy.
-    - slug: ls-sk-pa-row-2-5
       type: script_recognize
       xp: 10
       difficulty: 1
@@ -3255,15 +3162,45 @@ skills:
           label: bha
           label_iast: bha
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: भ (bha) — bh, a b with a puff of air. भ is the aspirated partner of ब.
-    - slug: ls-sk-pa-row-2-6
+    - slug: ls-sk-pa-row-2-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      - slot-practice
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: ब
+        iast: ba
+        mode: reveal_then_recognize
+        audio_key: cons_ba
+        script_units: *id023
+        options:
+        - id: a
+          label: ब
+          label_iast: ba
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is ब (ba). b as in boy.
+    - slug: ls-sk-pa-row-2-5
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -3273,6 +3210,7 @@ skills:
       - listen_choice
       - minimal_pair
       - sounds_similar
+      - slot-contrast
       payload:
         prompt:
           en: These sounds are easy to mix up. Which one is bha?
@@ -3289,12 +3227,12 @@ skills:
           label: ब
           label_iast: ba
         - id: c
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         correct_option_id: a
         explanation:
           en: भ is the aspirated partner of ब.
-    - slug: ls-sk-pa-row-2-7
+    - slug: ls-sk-pa-row-2-6
       type: listen_type
       xp: 10
       difficulty: 1
@@ -3318,6 +3256,35 @@ skills:
         - It is bh, a b with a puff of air.
         explanation:
           en: भ is bha. bh, a b with a puff of air.
+    - slug: ls-sk-pa-row-2-7
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - review
+      payload:
+        prompt:
+          en: Review. Listen, then pick a letter you already know.
+          sa: null
+        audio_key: cons_pha
+        script_units:
+        - cons-pha
+        options:
+        - id: a
+          label: फ
+          label_iast: pha
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard फ (pha): ph, a p with a puff of air, not English f.'
     - slug: ls-sk-pa-row-2-8
       type: match_pairs
       xp: 10
@@ -3325,6 +3292,7 @@ skills:
       tags:
       - script
       - match
+      - slot-closer
       payload:
         prompt:
           en: Match each letter to its sound.
@@ -3332,8 +3300,9 @@ skills:
         script_units:
         - cons-ba
         - cons-bha
-        - cons-ka
-        - cons-kha
+        - cons-pha
+        - vowel-a
+        - vowel-aa
         pairs:
         - left: ब
           left_iast: ba
@@ -3343,14 +3312,18 @@ skills:
           left_iast: bha
           right: bh, a b with a puff of air
           audio_key: cons_bha
-        - left: क
-          left_iast: ka
-          right: k as in skin, with a short a
-          audio_key: cons_ka
-        - left: ख
-          left_iast: kha
-          right: kh, a k with a puff of air
-          audio_key: cons_kha
+        - left: फ
+          left_iast: pha
+          right: ph, a p with a puff of air, not English f
+          audio_key: cons_pha
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
+        - left: आ
+          left_iast: ā
+          right: ā as in father
+          audio_key: vowel_aa
         explanation:
           en: Say each one aloud as you match it. The short line under a new letter is its sound.
   - slug: ls-sk-pa-row-3
@@ -3381,11 +3354,11 @@ skills:
           label: ma
           label_iast: ma
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: म (ma) — m as in moon. म is the labial nasal, the m of नमः.
@@ -3409,45 +3382,22 @@ skills:
           label: म
           label_iast: ma
         - id: b
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         - id: c
-          label: ख
-          label_iast: kha
+          label: आ
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: 'You heard म (ma): m as in moon.'
     - slug: ls-sk-pa-row-3-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: cons_ma
-        input: type
-        expected_script: either
-        script_units: *id025
-        accepted_answers:
-        - म
-        accepted_iast:
-        - ma
-        hints:
-        - It is m as in moon.
-        explanation:
-          en: म is ma. m as in moon.
-    - slug: ls-sk-pa-row-3-4
       type: script_trace
       xp: 10
       difficulty: 1
       tags:
       - script
       - trace
+      - slot-practice
       payload:
         prompt:
           en: Watch the strokes, then choose the shape you just followed.
@@ -3462,15 +3412,15 @@ skills:
           label: म
           label_iast: ma
         - id: b
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         - id: c
-          label: ख
-          label_iast: kha
+          label: आ
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: That shape is म (ma). m as in moon.
-    - slug: ls-sk-pa-row-3-5
+    - slug: ls-sk-pa-row-3-4
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -3478,26 +3428,56 @@ skills:
       - script
       - listen
       - listen_choice
+      - review
       payload:
         prompt:
-          en: Listen, then pick the letter.
+          en: Review. Listen, then pick a letter you already know.
           sa: null
-        audio_key: cons_ma
+        audio_key: cons_bha
         script_units:
-        - cons-ma
+        - cons-bha
         options:
         - id: a
-          label: म
-          label_iast: ma
+          label: भ
+          label_iast: bha
         - id: b
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         - id: c
-          label: ख
-          label_iast: kha
+          label: आ
+          label_iast: ā
         correct_option_id: a
         explanation:
-          en: 'You heard म (ma): m as in moon.'
+          en: 'You heard भ (bha): bh, a b with a puff of air.'
+    - slug: ls-sk-pa-row-3-5
+      type: script_recognize
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - review
+      payload:
+        prompt:
+          en: Review. What sound does ब make?
+          sa: ब
+        glyph: ब
+        iast: ba
+        audio_key: cons_ba
+        script_units: *id023
+        introduce: false
+        options:
+        - id: a
+          label: ba
+          label_iast: ba
+        - id: b
+          label: a
+          label_iast: a
+        - id: c
+          label: ā
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: ब (ba) — b as in boy. ब is voiced. भ adds a puff.
     - slug: ls-sk-pa-row-3-6
       type: match_pairs
       xp: 10
@@ -3505,86 +3485,40 @@ skills:
       tags:
       - script
       - match
+      - slot-closer
       payload:
         prompt:
           en: Match each letter to its sound.
           sa: null
         script_units:
         - cons-ma
-        - cons-ka
-        - cons-kha
-        - cons-ka
+        - cons-ba
+        - cons-bha
+        - vowel-a
+        - vowel-aa
         pairs:
         - left: म
           left_iast: ma
           right: m as in moon
           audio_key: cons_ma
-        - left: क
-          left_iast: ka
-          right: k as in skin, with a short a
-          audio_key: cons_ka
-        - left: ख
-          left_iast: kha
-          right: kh, a k with a puff of air
-          audio_key: cons_kha
-        - left: क
-          left_iast: ka
-          right: k as in skin, with a short a
-          audio_key: cons_ka
+        - left: ब
+          left_iast: ba
+          right: b as in boy
+          audio_key: cons_ba
+        - left: भ
+          left_iast: bha
+          right: bh, a b with a puff of air
+          audio_key: cons_bha
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
+        - left: आ
+          left_iast: ā
+          right: ā as in father
+          audio_key: vowel_aa
         explanation:
           en: Say each one aloud as you match it. The short line under a new letter is its sound.
-    - slug: ls-sk-pa-row-3-7
-      type: script_recognize
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      payload:
-        prompt:
-          en: What sound does म make?
-          sa: म
-        glyph: म
-        iast: ma
-        audio_key: cons_ma
-        script_units: *id025
-        introduce: false
-        options:
-        - id: a
-          label: ma
-          label_iast: ma
-        - id: b
-          label: ha
-          label_iast: ha
-        - id: c
-          label: sa
-          label_iast: sa
-        correct_option_id: a
-        explanation:
-          en: म (ma) — m as in moon. म is the labial nasal, the m of नमः.
-    - slug: ls-sk-pa-row-3-8
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: cons_ma
-        input: type
-        expected_script: either
-        script_units: *id025
-        accepted_answers:
-        - म
-        accepted_iast:
-        - ma
-        hints:
-        - It is m as in moon.
-        explanation:
-          en: म is ma. m as in moon.
 - slug: sk-ya-row
   title: य र ल व श ष स ह
   sort_order: 6
@@ -3621,11 +3555,11 @@ skills:
           label: ya
           label_iast: ya
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: य (ya) — y as in yes. य glides, like y in yes.
@@ -3649,68 +3583,15 @@ skills:
           label: य
           label_iast: ya
         - id: b
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         - id: c
-          label: ख
-          label_iast: kha
+          label: आ
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: 'You heard य (ya): y as in yes.'
     - slug: ls-sk-ya-row-1-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: cons_ya
-        input: type
-        expected_script: either
-        script_units: *id026
-        accepted_answers:
-        - य
-        accepted_iast:
-        - ya
-        hints:
-        - It is y as in yes.
-        explanation:
-          en: य is ya. y as in yes.
-    - slug: ls-sk-ya-row-1-4
-      type: script_trace
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - trace
-      payload:
-        prompt:
-          en: Watch the strokes, then choose the shape you just followed.
-          sa: null
-        glyph: य
-        iast: ya
-        mode: reveal_then_recognize
-        audio_key: cons_ya
-        script_units: *id026
-        options:
-        - id: a
-          label: य
-          label_iast: ya
-        - id: b
-          label: क
-          label_iast: ka
-        - id: c
-          label: ख
-          label_iast: kha
-        correct_option_id: a
-        explanation:
-          en: That shape is य (ya). y as in yes.
-    - slug: ls-sk-ya-row-1-5
       type: script_recognize
       xp: 10
       difficulty: 1
@@ -3732,15 +3613,45 @@ skills:
           label: ra
           label_iast: ra
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: र (ra) — a tapped r. र is a quick tap. ऋ is a vowel; र is a consonant.
-    - slug: ls-sk-ya-row-1-6
+    - slug: ls-sk-ya-row-1-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      - slot-practice
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: य
+        iast: ya
+        mode: reveal_then_recognize
+        audio_key: cons_ya
+        script_units: *id026
+        options:
+        - id: a
+          label: य
+          label_iast: ya
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is य (ya). y as in yes.
+    - slug: ls-sk-ya-row-1-5
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -3750,6 +3661,7 @@ skills:
       - listen_choice
       - minimal_pair
       - sounds_similar
+      - slot-contrast
       payload:
         prompt:
           en: These sounds are easy to mix up. Which one is ra?
@@ -3766,12 +3678,12 @@ skills:
           label: य
           label_iast: ya
         - id: c
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         correct_option_id: a
         explanation:
           en: र is a quick tap. ऋ is a vowel; र is a consonant.
-    - slug: ls-sk-ya-row-1-7
+    - slug: ls-sk-ya-row-1-6
       type: listen_type
       xp: 10
       difficulty: 1
@@ -3795,6 +3707,35 @@ skills:
         - It is a tapped r.
         explanation:
           en: र is ra. a tapped r.
+    - slug: ls-sk-ya-row-1-7
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - review
+      payload:
+        prompt:
+          en: Review. Listen, then pick a letter you already know.
+          sa: null
+        audio_key: cons_ma
+        script_units:
+        - cons-ma
+        options:
+        - id: a
+          label: म
+          label_iast: ma
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard म (ma): m as in moon.'
     - slug: ls-sk-ya-row-1-8
       type: match_pairs
       xp: 10
@@ -3802,6 +3743,7 @@ skills:
       tags:
       - script
       - match
+      - slot-closer
       payload:
         prompt:
           en: Match each letter to its sound.
@@ -3809,8 +3751,9 @@ skills:
         script_units:
         - cons-ya
         - cons-ra
-        - cons-ka
-        - cons-kha
+        - cons-ma
+        - vowel-a
+        - vowel-aa
         pairs:
         - left: य
           left_iast: ya
@@ -3820,14 +3763,18 @@ skills:
           left_iast: ra
           right: a tapped r
           audio_key: cons_ra
-        - left: क
-          left_iast: ka
-          right: k as in skin, with a short a
-          audio_key: cons_ka
-        - left: ख
-          left_iast: kha
-          right: kh, a k with a puff of air
-          audio_key: cons_kha
+        - left: म
+          left_iast: ma
+          right: m as in moon
+          audio_key: cons_ma
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
+        - left: आ
+          left_iast: ā
+          right: ā as in father
+          audio_key: vowel_aa
         explanation:
           en: Say each one aloud as you match it. The short line under a new letter is its sound.
   - slug: ls-sk-ya-row-2
@@ -3858,11 +3805,11 @@ skills:
           label: la
           label_iast: la
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: ल (la) — l as in let. ल touches the teeth, like a clear l.
@@ -3886,68 +3833,15 @@ skills:
           label: ल
           label_iast: la
         - id: b
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         - id: c
-          label: ख
-          label_iast: kha
+          label: आ
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: 'You heard ल (la): l as in let.'
     - slug: ls-sk-ya-row-2-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: cons_la
-        input: type
-        expected_script: either
-        script_units: *id028
-        accepted_answers:
-        - ल
-        accepted_iast:
-        - la
-        hints:
-        - It is l as in let.
-        explanation:
-          en: ल is la. l as in let.
-    - slug: ls-sk-ya-row-2-4
-      type: script_trace
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - trace
-      payload:
-        prompt:
-          en: Watch the strokes, then choose the shape you just followed.
-          sa: null
-        glyph: ल
-        iast: la
-        mode: reveal_then_recognize
-        audio_key: cons_la
-        script_units: *id028
-        options:
-        - id: a
-          label: ल
-          label_iast: la
-        - id: b
-          label: क
-          label_iast: ka
-        - id: c
-          label: ख
-          label_iast: kha
-        correct_option_id: a
-        explanation:
-          en: That shape is ल (la). l as in let.
-    - slug: ls-sk-ya-row-2-5
       type: script_recognize
       xp: 10
       difficulty: 1
@@ -3969,16 +3863,46 @@ skills:
           label: va
           label_iast: va
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: व (va) — a soft v, between v and w. व is softer than English v. The lips come close, and
             the teeth barely touch.
-    - slug: ls-sk-ya-row-2-6
+    - slug: ls-sk-ya-row-2-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      - slot-practice
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: ल
+        iast: la
+        mode: reveal_then_recognize
+        audio_key: cons_la
+        script_units: *id028
+        options:
+        - id: a
+          label: ल
+          label_iast: la
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is ल (la). l as in let.
+    - slug: ls-sk-ya-row-2-5
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -3988,6 +3912,7 @@ skills:
       - listen_choice
       - minimal_pair
       - sounds_similar
+      - slot-contrast
       payload:
         prompt:
           en: These sounds are easy to mix up. Which one is va?
@@ -4004,12 +3929,12 @@ skills:
           label: ल
           label_iast: la
         - id: c
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         correct_option_id: a
         explanation:
           en: व is softer than English v. The lips come close, and the teeth barely touch.
-    - slug: ls-sk-ya-row-2-7
+    - slug: ls-sk-ya-row-2-6
       type: listen_type
       xp: 10
       difficulty: 1
@@ -4033,6 +3958,35 @@ skills:
         - It is a soft v, between v and w.
         explanation:
           en: व is va. a soft v, between v and w.
+    - slug: ls-sk-ya-row-2-7
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - review
+      payload:
+        prompt:
+          en: Review. Listen, then pick a letter you already know.
+          sa: null
+        audio_key: cons_ra
+        script_units:
+        - cons-ra
+        options:
+        - id: a
+          label: र
+          label_iast: ra
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard र (ra): a tapped r.'
     - slug: ls-sk-ya-row-2-8
       type: match_pairs
       xp: 10
@@ -4040,6 +3994,7 @@ skills:
       tags:
       - script
       - match
+      - slot-closer
       payload:
         prompt:
           en: Match each letter to its sound.
@@ -4047,8 +4002,9 @@ skills:
         script_units:
         - cons-la
         - cons-va
-        - cons-ka
-        - cons-kha
+        - cons-ra
+        - vowel-a
+        - vowel-aa
         pairs:
         - left: ल
           left_iast: la
@@ -4058,14 +4014,18 @@ skills:
           left_iast: va
           right: a soft v, between v and w
           audio_key: cons_va
-        - left: क
-          left_iast: ka
-          right: k as in skin, with a short a
-          audio_key: cons_ka
-        - left: ख
-          left_iast: kha
-          right: kh, a k with a puff of air
-          audio_key: cons_kha
+        - left: र
+          left_iast: ra
+          right: a tapped r
+          audio_key: cons_ra
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
+        - left: आ
+          left_iast: ā
+          right: ā as in father
+          audio_key: vowel_aa
         explanation:
           en: Say each one aloud as you match it. The short line under a new letter is its sound.
   - slug: ls-sk-ya-row-3
@@ -4096,11 +4056,11 @@ skills:
           label: śa
           label_iast: śa
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: श (śa) — sh as in ship, with the tongue forward. श is a forward sh. ष curls the tongue back.
@@ -4125,68 +4085,15 @@ skills:
           label: श
           label_iast: śa
         - id: b
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         - id: c
-          label: ख
-          label_iast: kha
+          label: आ
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: 'You heard श (śa): sh as in ship, with the tongue forward.'
     - slug: ls-sk-ya-row-3-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: cons_sha
-        input: type
-        expected_script: either
-        script_units: *id030
-        accepted_answers:
-        - श
-        accepted_iast:
-        - śa
-        hints:
-        - It is sh as in ship, with the tongue forward.
-        explanation:
-          en: श is śa. sh as in ship, with the tongue forward.
-    - slug: ls-sk-ya-row-3-4
-      type: script_trace
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - trace
-      payload:
-        prompt:
-          en: Watch the strokes, then choose the shape you just followed.
-          sa: null
-        glyph: श
-        iast: śa
-        mode: reveal_then_recognize
-        audio_key: cons_sha
-        script_units: *id030
-        options:
-        - id: a
-          label: श
-          label_iast: śa
-        - id: b
-          label: क
-          label_iast: ka
-        - id: c
-          label: ख
-          label_iast: kha
-        correct_option_id: a
-        explanation:
-          en: That shape is श (śa). sh as in ship, with the tongue forward.
-    - slug: ls-sk-ya-row-3-5
       type: script_recognize
       xp: 10
       difficulty: 1
@@ -4208,16 +4115,46 @@ skills:
           label: ṣa
           label_iast: ṣa
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: ष (ṣa) — ṣ, an sh with the tongue curled back. ष is cerebral. श is palatal. स is a dental
             s.
-    - slug: ls-sk-ya-row-3-6
+    - slug: ls-sk-ya-row-3-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      - slot-practice
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: श
+        iast: śa
+        mode: reveal_then_recognize
+        audio_key: cons_sha
+        script_units: *id030
+        options:
+        - id: a
+          label: श
+          label_iast: śa
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is श (śa). sh as in ship, with the tongue forward.
+    - slug: ls-sk-ya-row-3-5
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -4227,6 +4164,7 @@ skills:
       - listen_choice
       - minimal_pair
       - sounds_similar
+      - slot-contrast
       payload:
         prompt:
           en: These sounds are easy to mix up. Which one is ṣa?
@@ -4243,12 +4181,12 @@ skills:
           label: श
           label_iast: śa
         - id: c
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         correct_option_id: a
         explanation:
           en: ष is cerebral. श is palatal. स is a dental s.
-    - slug: ls-sk-ya-row-3-7
+    - slug: ls-sk-ya-row-3-6
       type: listen_type
       xp: 10
       difficulty: 1
@@ -4272,6 +4210,35 @@ skills:
         - It is ṣ, an sh with the tongue curled back.
         explanation:
           en: ष is ṣa. ṣ, an sh with the tongue curled back.
+    - slug: ls-sk-ya-row-3-7
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - review
+      payload:
+        prompt:
+          en: Review. Listen, then pick a letter you already know.
+          sa: null
+        audio_key: cons_va
+        script_units:
+        - cons-va
+        options:
+        - id: a
+          label: व
+          label_iast: va
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard व (va): a soft v, between v and w.'
     - slug: ls-sk-ya-row-3-8
       type: match_pairs
       xp: 10
@@ -4279,6 +4246,7 @@ skills:
       tags:
       - script
       - match
+      - slot-closer
       payload:
         prompt:
           en: Match each letter to its sound.
@@ -4286,8 +4254,9 @@ skills:
         script_units:
         - cons-sha
         - cons-ssa
-        - cons-ka
-        - cons-kha
+        - cons-va
+        - vowel-a
+        - vowel-aa
         pairs:
         - left: श
           left_iast: śa
@@ -4297,14 +4266,18 @@ skills:
           left_iast: ṣa
           right: ṣ, an sh with the tongue curled back
           audio_key: cons_ssa
-        - left: क
-          left_iast: ka
-          right: k as in skin, with a short a
-          audio_key: cons_ka
-        - left: ख
-          left_iast: kha
-          right: kh, a k with a puff of air
-          audio_key: cons_kha
+        - left: व
+          left_iast: va
+          right: a soft v, between v and w
+          audio_key: cons_va
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
+        - left: आ
+          left_iast: ā
+          right: ā as in father
+          audio_key: vowel_aa
         explanation:
           en: Say each one aloud as you match it. The short line under a new letter is its sound.
   - slug: ls-sk-ya-row-4
@@ -4335,11 +4308,11 @@ skills:
           label: sa
           label_iast: sa
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: स (sa) — s as in sun. स is a sharp s. श and ष are both sh sounds, made in different places.
@@ -4363,68 +4336,15 @@ skills:
           label: स
           label_iast: sa
         - id: b
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         - id: c
-          label: ख
-          label_iast: kha
+          label: आ
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: 'You heard स (sa): s as in sun.'
     - slug: ls-sk-ya-row-4-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: cons_sa
-        input: type
-        expected_script: either
-        script_units: *id032
-        accepted_answers:
-        - स
-        accepted_iast:
-        - sa
-        hints:
-        - It is s as in sun.
-        explanation:
-          en: स is sa. s as in sun.
-    - slug: ls-sk-ya-row-4-4
-      type: script_trace
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - trace
-      payload:
-        prompt:
-          en: Watch the strokes, then choose the shape you just followed.
-          sa: null
-        glyph: स
-        iast: sa
-        mode: reveal_then_recognize
-        audio_key: cons_sa
-        script_units: *id032
-        options:
-        - id: a
-          label: स
-          label_iast: sa
-        - id: b
-          label: क
-          label_iast: ka
-        - id: c
-          label: ख
-          label_iast: kha
-        correct_option_id: a
-        explanation:
-          en: That shape is स (sa). s as in sun.
-    - slug: ls-sk-ya-row-4-5
       type: script_recognize
       xp: 10
       difficulty: 1
@@ -4446,15 +4366,45 @@ skills:
           label: ha
           label_iast: ha
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: ह (ha) — h as in home. ह is a voiced breath from the throat. ः is only an echo after a vowel.
-    - slug: ls-sk-ya-row-4-6
+    - slug: ls-sk-ya-row-4-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      - slot-practice
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: स
+        iast: sa
+        mode: reveal_then_recognize
+        audio_key: cons_sa
+        script_units: *id032
+        options:
+        - id: a
+          label: स
+          label_iast: sa
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is स (sa). s as in sun.
+    - slug: ls-sk-ya-row-4-5
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -4464,6 +4414,7 @@ skills:
       - listen_choice
       - minimal_pair
       - sounds_similar
+      - slot-contrast
       payload:
         prompt:
           en: These sounds are easy to mix up. Which one is ha?
@@ -4480,12 +4431,12 @@ skills:
           label: स
           label_iast: sa
         - id: c
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         correct_option_id: a
         explanation:
           en: ह is a voiced breath from the throat. ः is only an echo after a vowel.
-    - slug: ls-sk-ya-row-4-7
+    - slug: ls-sk-ya-row-4-6
       type: listen_type
       xp: 10
       difficulty: 1
@@ -4509,6 +4460,35 @@ skills:
         - It is h as in home.
         explanation:
           en: ह is ha. h as in home.
+    - slug: ls-sk-ya-row-4-7
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - review
+      payload:
+        prompt:
+          en: Review. Listen, then pick a letter you already know.
+          sa: null
+        audio_key: cons_ssa
+        script_units:
+        - cons-ssa
+        options:
+        - id: a
+          label: ष
+          label_iast: ṣa
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard ष (ṣa): ṣ, an sh with the tongue curled back.'
     - slug: ls-sk-ya-row-4-8
       type: match_pairs
       xp: 10
@@ -4516,6 +4496,7 @@ skills:
       tags:
       - script
       - match
+      - slot-closer
       payload:
         prompt:
           en: Match each letter to its sound.
@@ -4523,8 +4504,9 @@ skills:
         script_units:
         - cons-sa
         - cons-ha
-        - cons-ka
-        - cons-kha
+        - cons-ssa
+        - vowel-a
+        - vowel-aa
         pairs:
         - left: स
           left_iast: sa
@@ -4534,14 +4516,18 @@ skills:
           left_iast: ha
           right: h as in home
           audio_key: cons_ha
-        - left: क
-          left_iast: ka
-          right: k as in skin, with a short a
-          audio_key: cons_ka
-        - left: ख
-          left_iast: kha
-          right: kh, a k with a puff of air
-          audio_key: cons_kha
+        - left: ष
+          left_iast: ṣa
+          right: ṣ, an sh with the tongue curled back
+          audio_key: cons_ssa
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
+        - left: आ
+          left_iast: ā
+          right: ā as in father
+          audio_key: vowel_aa
         explanation:
           en: Say each one aloud as you match it. The short line under a new letter is its sound.
 - slug: sk-sounds-similar
@@ -4580,11 +4566,11 @@ skills:
           label: ta
           label_iast: ta
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: त (ta) — t with the tongue on the teeth, no puff. त touches the teeth and has no puff. ट
@@ -4609,68 +4595,15 @@ skills:
           label: त
           label_iast: ta
         - id: b
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         - id: c
-          label: ख
-          label_iast: kha
+          label: आ
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: 'You heard त (ta): t with the tongue on the teeth, no puff.'
     - slug: ls-sk-sounds-similar-1-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: cons_ta
-        input: type
-        expected_script: either
-        script_units: *id034
-        accepted_answers:
-        - त
-        accepted_iast:
-        - ta
-        hints:
-        - It is t with the tongue on the teeth, no puff.
-        explanation:
-          en: त is ta. t with the tongue on the teeth, no puff.
-    - slug: ls-sk-sounds-similar-1-4
-      type: script_trace
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - trace
-      payload:
-        prompt:
-          en: Watch the strokes, then choose the shape you just followed.
-          sa: null
-        glyph: त
-        iast: ta
-        mode: reveal_then_recognize
-        audio_key: cons_ta
-        script_units: *id034
-        options:
-        - id: a
-          label: त
-          label_iast: ta
-        - id: b
-          label: क
-          label_iast: ka
-        - id: c
-          label: ख
-          label_iast: kha
-        correct_option_id: a
-        explanation:
-          en: That shape is त (ta). t with the tongue on the teeth, no puff.
-    - slug: ls-sk-sounds-similar-1-5
       type: script_recognize
       xp: 10
       difficulty: 1
@@ -4692,16 +4625,46 @@ skills:
           label: ṭa
           label_iast: ṭa
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: ट (ṭa) — ṭ, a t with the tongue curled back. ट curls the tongue back to the roof of the
             mouth. त touches the teeth. They are different letters.
-    - slug: ls-sk-sounds-similar-1-6
+    - slug: ls-sk-sounds-similar-1-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      - slot-practice
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: त
+        iast: ta
+        mode: reveal_then_recognize
+        audio_key: cons_ta
+        script_units: *id034
+        options:
+        - id: a
+          label: त
+          label_iast: ta
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is त (ta). t with the tongue on the teeth, no puff.
+    - slug: ls-sk-sounds-similar-1-5
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -4711,6 +4674,7 @@ skills:
       - listen_choice
       - minimal_pair
       - sounds_similar
+      - slot-contrast
       payload:
         prompt:
           en: These sounds are easy to mix up. Which one is ṭa?
@@ -4727,13 +4691,13 @@ skills:
           label: त
           label_iast: ta
         - id: c
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         correct_option_id: a
         explanation:
           en: ट curls the tongue back to the roof of the mouth. त touches the teeth. They are different
             letters.
-    - slug: ls-sk-sounds-similar-1-7
+    - slug: ls-sk-sounds-similar-1-6
       type: listen_type
       xp: 10
       difficulty: 1
@@ -4757,6 +4721,35 @@ skills:
         - It is ṭ, a t with the tongue curled back.
         explanation:
           en: ट is ṭa. ṭ, a t with the tongue curled back.
+    - slug: ls-sk-sounds-similar-1-7
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - review
+      payload:
+        prompt:
+          en: Review. Listen, then pick a letter you already know.
+          sa: null
+        audio_key: cons_ha
+        script_units:
+        - cons-ha
+        options:
+        - id: a
+          label: ह
+          label_iast: ha
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard ह (ha): h as in home.'
     - slug: ls-sk-sounds-similar-1-8
       type: match_pairs
       xp: 10
@@ -4764,6 +4757,7 @@ skills:
       tags:
       - script
       - match
+      - slot-closer
       payload:
         prompt:
           en: Match each letter to its sound.
@@ -4771,8 +4765,9 @@ skills:
         script_units:
         - cons-ta
         - cons-tta
-        - cons-ka
-        - cons-kha
+        - cons-ha
+        - vowel-a
+        - vowel-aa
         pairs:
         - left: त
           left_iast: ta
@@ -4782,14 +4777,18 @@ skills:
           left_iast: ṭa
           right: ṭ, a t with the tongue curled back
           audio_key: cons_tta
-        - left: क
-          left_iast: ka
-          right: k as in skin, with a short a
-          audio_key: cons_ka
-        - left: ख
-          left_iast: kha
-          right: kh, a k with a puff of air
-          audio_key: cons_kha
+        - left: ह
+          left_iast: ha
+          right: h as in home
+          audio_key: cons_ha
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
+        - left: आ
+          left_iast: ā
+          right: ā as in father
+          audio_key: vowel_aa
         explanation:
           en: Say each one aloud as you match it. The short line under a new letter is its sound.
   - slug: ls-sk-sounds-similar-2
@@ -4820,11 +4819,11 @@ skills:
           label: sa
           label_iast: sa
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: स (sa) — s as in sun. स is a sharp s. श and ष are both sh sounds, made in different places.
@@ -4848,68 +4847,15 @@ skills:
           label: स
           label_iast: sa
         - id: b
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         - id: c
-          label: ख
-          label_iast: kha
+          label: आ
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: 'You heard स (sa): s as in sun.'
     - slug: ls-sk-sounds-similar-2-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: cons_sa
-        input: type
-        expected_script: either
-        script_units: *id036
-        accepted_answers:
-        - स
-        accepted_iast:
-        - sa
-        hints:
-        - It is s as in sun.
-        explanation:
-          en: स is sa. s as in sun.
-    - slug: ls-sk-sounds-similar-2-4
-      type: script_trace
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - trace
-      payload:
-        prompt:
-          en: Watch the strokes, then choose the shape you just followed.
-          sa: null
-        glyph: स
-        iast: sa
-        mode: reveal_then_recognize
-        audio_key: cons_sa
-        script_units: *id036
-        options:
-        - id: a
-          label: स
-          label_iast: sa
-        - id: b
-          label: क
-          label_iast: ka
-        - id: c
-          label: ख
-          label_iast: kha
-        correct_option_id: a
-        explanation:
-          en: That shape is स (sa). s as in sun.
-    - slug: ls-sk-sounds-similar-2-5
       type: script_recognize
       xp: 10
       difficulty: 1
@@ -4931,15 +4877,45 @@ skills:
           label: śa
           label_iast: śa
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: श (śa) — sh as in ship, with the tongue forward. श is a forward sh. ष curls the tongue back.
             स is a plain s.
+    - slug: ls-sk-sounds-similar-2-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      - slot-practice
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: स
+        iast: sa
+        mode: reveal_then_recognize
+        audio_key: cons_sa
+        script_units: *id036
+        options:
+        - id: a
+          label: स
+          label_iast: sa
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is स (sa). s as in sun.
     - slug: ex-ssa-trio
       type: listen_choice
       xp: 10
@@ -4950,6 +4926,7 @@ skills:
       - listen_choice
       - minimal_pair
       - sounds_similar
+      - slot-contrast
       payload:
         prompt:
           en: These sounds are easy to mix up. Which one is ṣa?
@@ -4966,12 +4943,12 @@ skills:
           label: स
           label_iast: sa
         - id: c
-          label: स
-          label_iast: sa
+          label: श
+          label_iast: śa
         correct_option_id: a
         explanation:
           en: ष is cerebral. श is palatal. स is a dental s.
-    - slug: ls-sk-sounds-similar-2-7
+    - slug: ls-sk-sounds-similar-2-6
       type: listen_type
       xp: 10
       difficulty: 1
@@ -4995,6 +4972,35 @@ skills:
         - It is sh as in ship, with the tongue forward.
         explanation:
           en: श is śa. sh as in ship, with the tongue forward.
+    - slug: ls-sk-sounds-similar-2-7
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - review
+      payload:
+        prompt:
+          en: Review. Listen, then pick a letter you already know.
+          sa: null
+        audio_key: cons_tta
+        script_units:
+        - cons-tta
+        options:
+        - id: a
+          label: ट
+          label_iast: ṭa
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard ट (ṭa): ṭ, a t with the tongue curled back.'
     - slug: ls-sk-sounds-similar-2-8
       type: match_pairs
       xp: 10
@@ -5002,6 +5008,7 @@ skills:
       tags:
       - script
       - match
+      - slot-closer
       payload:
         prompt:
           en: Match each letter to its sound.
@@ -5009,8 +5016,9 @@ skills:
         script_units:
         - cons-sa
         - cons-sha
-        - cons-ka
-        - cons-kha
+        - cons-tta
+        - vowel-a
+        - vowel-aa
         pairs:
         - left: स
           left_iast: sa
@@ -5020,14 +5028,18 @@ skills:
           left_iast: śa
           right: sh as in ship, with the tongue forward
           audio_key: cons_sha
-        - left: क
-          left_iast: ka
-          right: k as in skin, with a short a
-          audio_key: cons_ka
-        - left: ख
-          left_iast: kha
-          right: kh, a k with a puff of air
-          audio_key: cons_kha
+        - left: ट
+          left_iast: ṭa
+          right: ṭ, a t with the tongue curled back
+          audio_key: cons_tta
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
+        - left: आ
+          left_iast: ā
+          right: ā as in father
+          audio_key: vowel_aa
         explanation:
           en: Say each one aloud as you match it. The short line under a new letter is its sound.
 - slug: sk-ka-matras
@@ -5067,11 +5079,11 @@ skills:
           label: kā
           label_iast: kā
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: का (kā) — kā. का uses ा, the long ā sign. का is kā, not ka.
@@ -5096,68 +5108,15 @@ skills:
           label: का
           label_iast: kā
         - id: b
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         - id: c
-          label: ख
-          label_iast: kha
+          label: आ
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: 'You heard का (kā): kā.'
     - slug: ls-sk-ka-matras-1-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: syll_kaa
-        input: type
-        expected_script: either
-        script_units: *id038
-        accepted_answers:
-        - का
-        accepted_iast:
-        - kā
-        hints:
-        - It is kā.
-        explanation:
-          en: का is kā. kā.
-    - slug: ls-sk-ka-matras-1-4
-      type: script_trace
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - trace
-      payload:
-        prompt:
-          en: Watch the strokes, then choose the shape you just followed.
-          sa: null
-        glyph: का
-        iast: kā
-        mode: reveal_then_recognize
-        audio_key: syll_kaa
-        script_units: *id038
-        options:
-        - id: a
-          label: का
-          label_iast: kā
-        - id: b
-          label: क
-          label_iast: ka
-        - id: c
-          label: ख
-          label_iast: kha
-        correct_option_id: a
-        explanation:
-          en: That shape is का (kā). kā.
-    - slug: ls-sk-ka-matras-1-5
       type: script_recognize
       xp: 10
       difficulty: 1
@@ -5180,15 +5139,45 @@ skills:
           label: ki
           label_iast: ki
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: 'कि (ki) — ki. कि uses ि. The sign is written before क, but you say it after: ki.'
-    - slug: ls-sk-ka-matras-1-6
+    - slug: ls-sk-ka-matras-1-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      - slot-practice
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: का
+        iast: kā
+        mode: reveal_then_recognize
+        audio_key: syll_kaa
+        script_units: *id038
+        options:
+        - id: a
+          label: का
+          label_iast: kā
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is का (kā). kā.
+    - slug: ls-sk-ka-matras-1-5
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -5198,6 +5187,7 @@ skills:
       - listen_choice
       - minimal_pair
       - sounds_similar
+      - slot-contrast
       payload:
         prompt:
           en: These sounds are easy to mix up. Which one is ki?
@@ -5216,12 +5206,12 @@ skills:
           label: का
           label_iast: kā
         - id: c
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         correct_option_id: a
         explanation:
           en: 'कि uses ि. The sign is written before क, but you say it after: ki.'
-    - slug: ls-sk-ka-matras-1-7
+    - slug: ls-sk-ka-matras-1-6
       type: listen_type
       xp: 10
       difficulty: 1
@@ -5245,6 +5235,35 @@ skills:
         - It is ki.
         explanation:
           en: कि is ki. ki.
+    - slug: ls-sk-ka-matras-1-7
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - review
+      payload:
+        prompt:
+          en: Review. Listen, then pick a letter you already know.
+          sa: null
+        audio_key: cons_sha
+        script_units:
+        - cons-sha
+        options:
+        - id: a
+          label: श
+          label_iast: śa
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard श (śa): sh as in ship, with the tongue forward.'
     - slug: ls-sk-ka-matras-1-8
       type: match_pairs
       xp: 10
@@ -5252,6 +5271,7 @@ skills:
       tags:
       - script
       - match
+      - slot-closer
       payload:
         prompt:
           en: Match each letter to its sound.
@@ -5261,8 +5281,9 @@ skills:
         - matra-aa
         - cons-ka
         - matra-i
-        - cons-ka
-        - cons-kha
+        - cons-sha
+        - vowel-a
+        - vowel-aa
         pairs:
         - left: का
           left_iast: kā
@@ -5272,14 +5293,18 @@ skills:
           left_iast: ki
           right: ki
           audio_key: syll_ki
-        - left: क
-          left_iast: ka
-          right: k as in skin, with a short a
-          audio_key: cons_ka
-        - left: ख
-          left_iast: kha
-          right: kh, a k with a puff of air
-          audio_key: cons_kha
+        - left: श
+          left_iast: śa
+          right: sh as in ship, with the tongue forward
+          audio_key: cons_sha
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
+        - left: आ
+          left_iast: ā
+          right: ā as in father
+          audio_key: vowel_aa
         explanation:
           en: Say each one aloud as you match it. The short line under a new letter is its sound.
   - slug: ls-sk-ka-matras-2
@@ -5311,11 +5336,11 @@ skills:
           label: kī
           label_iast: kī
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: की (kī) — kī. की is the long ī sign. Hold it longer than कि.
@@ -5340,68 +5365,15 @@ skills:
           label: की
           label_iast: kī
         - id: b
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         - id: c
-          label: ख
-          label_iast: kha
+          label: आ
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: 'You heard की (kī): kī.'
     - slug: ls-sk-ka-matras-2-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: syll_kii
-        input: type
-        expected_script: either
-        script_units: *id040
-        accepted_answers:
-        - की
-        accepted_iast:
-        - kī
-        hints:
-        - It is kī.
-        explanation:
-          en: की is kī. kī.
-    - slug: ls-sk-ka-matras-2-4
-      type: script_trace
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - trace
-      payload:
-        prompt:
-          en: Watch the strokes, then choose the shape you just followed.
-          sa: null
-        glyph: की
-        iast: kī
-        mode: reveal_then_recognize
-        audio_key: syll_kii
-        script_units: *id040
-        options:
-        - id: a
-          label: की
-          label_iast: kī
-        - id: b
-          label: क
-          label_iast: ka
-        - id: c
-          label: ख
-          label_iast: kha
-        correct_option_id: a
-        explanation:
-          en: That shape is की (kī). kī.
-    - slug: ls-sk-ka-matras-2-5
       type: script_recognize
       xp: 10
       difficulty: 1
@@ -5424,15 +5396,45 @@ skills:
           label: ku
           label_iast: ku
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: कु (ku) — ku. कु writes short u under the consonant.
-    - slug: ls-sk-ka-matras-2-6
+    - slug: ls-sk-ka-matras-2-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      - slot-practice
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: की
+        iast: kī
+        mode: reveal_then_recognize
+        audio_key: syll_kii
+        script_units: *id040
+        options:
+        - id: a
+          label: की
+          label_iast: kī
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is की (kī). kī.
+    - slug: ls-sk-ka-matras-2-5
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -5442,6 +5444,7 @@ skills:
       - listen_choice
       - minimal_pair
       - sounds_similar
+      - slot-contrast
       payload:
         prompt:
           en: These sounds are easy to mix up. Which one is ku?
@@ -5460,12 +5463,12 @@ skills:
           label: की
           label_iast: kī
         - id: c
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         correct_option_id: a
         explanation:
           en: कु writes short u under the consonant.
-    - slug: ls-sk-ka-matras-2-7
+    - slug: ls-sk-ka-matras-2-6
       type: listen_type
       xp: 10
       difficulty: 1
@@ -5489,6 +5492,36 @@ skills:
         - It is ku.
         explanation:
           en: कु is ku. ku.
+    - slug: ls-sk-ka-matras-2-7
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - review
+      payload:
+        prompt:
+          en: Review. Listen, then pick a letter you already know.
+          sa: null
+        audio_key: syll_ki
+        script_units:
+        - cons-ka
+        - matra-i
+        options:
+        - id: a
+          label: कि
+          label_iast: ki
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard कि (ki): ki.'
     - slug: ls-sk-ka-matras-2-8
       type: match_pairs
       xp: 10
@@ -5496,6 +5529,7 @@ skills:
       tags:
       - script
       - match
+      - slot-closer
       payload:
         prompt:
           en: Match each letter to its sound.
@@ -5506,7 +5540,9 @@ skills:
         - cons-ka
         - matra-u
         - cons-ka
-        - cons-kha
+        - matra-i
+        - vowel-a
+        - vowel-aa
         pairs:
         - left: की
           left_iast: kī
@@ -5516,14 +5552,18 @@ skills:
           left_iast: ku
           right: ku
           audio_key: syll_ku
-        - left: क
-          left_iast: ka
-          right: k as in skin, with a short a
-          audio_key: cons_ka
-        - left: ख
-          left_iast: kha
-          right: kh, a k with a puff of air
-          audio_key: cons_kha
+        - left: कि
+          left_iast: ki
+          right: ki
+          audio_key: syll_ki
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
+        - left: आ
+          left_iast: ā
+          right: ā as in father
+          audio_key: vowel_aa
         explanation:
           en: Say each one aloud as you match it. The short line under a new letter is its sound.
 - slug: sk-first-words
@@ -5994,11 +6034,11 @@ skills:
           label: ka
           label_iast: ka
         - id: b
-          label: kha
-          label_iast: kha
+          label: a
+          label_iast: a
         - id: c
-          label: ga
-          label_iast: ga
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: क (ka) — k as in skin, with a short a. क has no puff of air. ख adds a clear puff. English
@@ -6023,68 +6063,15 @@ skills:
           label: क
           label_iast: ka
         - id: b
-          label: ख
-          label_iast: kha
+          label: अ
+          label_iast: a
         - id: c
-          label: ग
-          label_iast: ga
+          label: आ
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: 'You heard क (ka): k as in skin, with a short a.'
     - slug: ls-sk-consonants-checkpoint-1-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: cons_ka
-        input: type
-        expected_script: either
-        script_units: *id001
-        accepted_answers:
-        - क
-        accepted_iast:
-        - ka
-        hints:
-        - It is k as in skin, with a short a.
-        explanation:
-          en: क is ka. k as in skin, with a short a.
-    - slug: ls-sk-consonants-checkpoint-1-4
-      type: script_trace
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - trace
-      payload:
-        prompt:
-          en: Watch the strokes, then choose the shape you just followed.
-          sa: null
-        glyph: क
-        iast: ka
-        mode: reveal_then_recognize
-        audio_key: cons_ka
-        script_units: *id001
-        options:
-        - id: a
-          label: क
-          label_iast: ka
-        - id: b
-          label: ख
-          label_iast: kha
-        - id: c
-          label: ग
-          label_iast: ga
-        correct_option_id: a
-        explanation:
-          en: That shape is क (ka). k as in skin, with a short a.
-    - slug: ls-sk-consonants-checkpoint-1-5
       type: script_recognize
       xp: 10
       difficulty: 1
@@ -6105,16 +6092,46 @@ skills:
           label: kha
           label_iast: kha
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: ga
-          label_iast: ga
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: ख (kha) — kh, a k with a puff of air. ख is क plus a puff of breath. Hold a hand in front
             of your mouth and feel it.
-    - slug: ls-sk-consonants-checkpoint-1-6
+    - slug: ls-sk-consonants-checkpoint-1-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      - slot-practice
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: क
+        iast: ka
+        mode: reveal_then_recognize
+        audio_key: cons_ka
+        script_units: *id001
+        options:
+        - id: a
+          label: क
+          label_iast: ka
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is क (ka). k as in skin, with a short a.
+    - slug: ls-sk-consonants-checkpoint-1-5
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -6124,6 +6141,7 @@ skills:
       - listen_choice
       - minimal_pair
       - sounds_similar
+      - slot-contrast
       payload:
         prompt:
           en: These sounds are easy to mix up. Which one is kha?
@@ -6140,12 +6158,12 @@ skills:
           label: क
           label_iast: ka
         - id: c
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         correct_option_id: a
         explanation:
           en: ख is क plus a puff of breath. Hold a hand in front of your mouth and feel it.
-    - slug: ls-sk-consonants-checkpoint-1-7
+    - slug: ls-sk-consonants-checkpoint-1-6
       type: listen_type
       xp: 10
       difficulty: 1
@@ -6169,6 +6187,36 @@ skills:
         - It is kh, a k with a puff of air.
         explanation:
           en: ख is kha. kh, a k with a puff of air.
+    - slug: ls-sk-consonants-checkpoint-1-7
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - review
+      payload:
+        prompt:
+          en: Review. Listen, then pick a letter you already know.
+          sa: null
+        audio_key: syll_ku
+        script_units:
+        - cons-ka
+        - matra-u
+        options:
+        - id: a
+          label: कु
+          label_iast: ku
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard कु (ku): ku.'
     - slug: ls-sk-consonants-checkpoint-1-8
       type: match_pairs
       xp: 10
@@ -6176,6 +6224,7 @@ skills:
       tags:
       - script
       - match
+      - slot-closer
       payload:
         prompt:
           en: Match each letter to its sound.
@@ -6183,8 +6232,10 @@ skills:
         script_units:
         - cons-ka
         - cons-kha
-        - cons-ga
-        - cons-gha
+        - cons-ka
+        - matra-u
+        - vowel-a
+        - vowel-aa
         pairs:
         - left: क
           left_iast: ka
@@ -6194,14 +6245,18 @@ skills:
           left_iast: kha
           right: kh, a k with a puff of air
           audio_key: cons_kha
-        - left: ग
-          left_iast: ga
-          right: g as in go, with a short a
-          audio_key: cons_ga
-        - left: घ
-          left_iast: gha
-          right: gh, a voiced g with a puff of air
-          audio_key: cons_gha
+        - left: कु
+          left_iast: ku
+          right: ku
+          audio_key: syll_ku
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
+        - left: आ
+          left_iast: ā
+          right: ā as in father
+          audio_key: vowel_aa
         explanation:
           en: Say each one aloud as you match it. The short line under a new letter is its sound.
   - slug: ls-sk-consonants-checkpoint-2
@@ -6231,11 +6286,11 @@ skills:
           label: ga
           label_iast: ga
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: ग (ga) — g as in go, with a short a. ग is voiced, like g in go. घ adds a puff of air to
@@ -6260,68 +6315,15 @@ skills:
           label: ग
           label_iast: ga
         - id: b
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         - id: c
-          label: ख
-          label_iast: kha
+          label: आ
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: 'You heard ग (ga): g as in go, with a short a.'
     - slug: ls-sk-consonants-checkpoint-2-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: cons_ga
-        input: type
-        expected_script: either
-        script_units: *id003
-        accepted_answers:
-        - ग
-        accepted_iast:
-        - ga
-        hints:
-        - It is g as in go, with a short a.
-        explanation:
-          en: ग is ga. g as in go, with a short a.
-    - slug: ls-sk-consonants-checkpoint-2-4
-      type: script_trace
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - trace
-      payload:
-        prompt:
-          en: Watch the strokes, then choose the shape you just followed.
-          sa: null
-        glyph: ग
-        iast: ga
-        mode: reveal_then_recognize
-        audio_key: cons_ga
-        script_units: *id003
-        options:
-        - id: a
-          label: ग
-          label_iast: ga
-        - id: b
-          label: क
-          label_iast: ka
-        - id: c
-          label: ख
-          label_iast: kha
-        correct_option_id: a
-        explanation:
-          en: That shape is ग (ga). g as in go, with a short a.
-    - slug: ls-sk-consonants-checkpoint-2-5
       type: script_recognize
       xp: 10
       difficulty: 1
@@ -6342,15 +6344,45 @@ skills:
           label: gha
           label_iast: gha
         - id: b
-          label: ka
-          label_iast: ka
+          label: a
+          label_iast: a
         - id: c
-          label: kha
-          label_iast: kha
+          label: ā
+          label_iast: ā
         correct_option_id: a
         explanation:
           en: घ (gha) — gh, a voiced g with a puff of air. घ is the aspirated partner of ग.
-    - slug: ls-sk-consonants-checkpoint-2-6
+    - slug: ls-sk-consonants-checkpoint-2-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      - slot-practice
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: ग
+        iast: ga
+        mode: reveal_then_recognize
+        audio_key: cons_ga
+        script_units: *id003
+        options:
+        - id: a
+          label: ग
+          label_iast: ga
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is ग (ga). g as in go, with a short a.
+    - slug: ls-sk-consonants-checkpoint-2-5
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -6360,6 +6392,7 @@ skills:
       - listen_choice
       - minimal_pair
       - sounds_similar
+      - slot-contrast
       payload:
         prompt:
           en: These sounds are easy to mix up. Which one is gha?
@@ -6376,12 +6409,12 @@ skills:
           label: ग
           label_iast: ga
         - id: c
-          label: क
-          label_iast: ka
+          label: अ
+          label_iast: a
         correct_option_id: a
         explanation:
           en: घ is the aspirated partner of ग.
-    - slug: ls-sk-consonants-checkpoint-2-7
+    - slug: ls-sk-consonants-checkpoint-2-6
       type: listen_type
       xp: 10
       difficulty: 1
@@ -6405,6 +6438,35 @@ skills:
         - It is gh, a voiced g with a puff of air.
         explanation:
           en: घ is gha. gh, a voiced g with a puff of air.
+    - slug: ls-sk-consonants-checkpoint-2-7
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - review
+      payload:
+        prompt:
+          en: Review. Listen, then pick a letter you already know.
+          sa: null
+        audio_key: cons_kha
+        script_units:
+        - cons-kha
+        options:
+        - id: a
+          label: ख
+          label_iast: kha
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard ख (kha): kh, a k with a puff of air.'
     - slug: ls-sk-consonants-checkpoint-2-8
       type: match_pairs
       xp: 10
@@ -6412,6 +6474,7 @@ skills:
       tags:
       - script
       - match
+      - slot-closer
       payload:
         prompt:
           en: Match each letter to its sound.
@@ -6419,8 +6482,9 @@ skills:
         script_units:
         - cons-ga
         - cons-gha
-        - cons-ka
         - cons-kha
+        - vowel-a
+        - vowel-aa
         pairs:
         - left: ग
           left_iast: ga
@@ -6430,13 +6494,17 @@ skills:
           left_iast: gha
           right: gh, a voiced g with a puff of air
           audio_key: cons_gha
-        - left: क
-          left_iast: ka
-          right: k as in skin, with a short a
-          audio_key: cons_ka
         - left: ख
           left_iast: kha
           right: kh, a k with a puff of air
           audio_key: cons_kha
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
+        - left: आ
+          left_iast: ā
+          right: ā as in father
+          audio_key: vowel_aa
         explanation:
           en: Say each one aloud as you match it. The short line under a new letter is its sound.

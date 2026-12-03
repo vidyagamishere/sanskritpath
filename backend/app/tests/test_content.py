@@ -76,3 +76,49 @@ def test_apply_bundle_unlocks_a_playable_path():
     assert started["heart_mode"] == "infinite"
     assert started["exercises"]
     assert started["exercises"][0]["payload"].get("audio_key") or started["exercises"][0].get("audio_url") is None or True
+
+
+def _exercise_target(exercise: dict) -> str:
+    payload = exercise.get("payload") or {}
+    prompt = payload.get("prompt") or {}
+    if exercise["type"] == "match_pairs":
+        return "match:" + ",".join(pair.get("left") or "" for pair in payload.get("pairs") or [])
+    return (
+        payload.get("glyph")
+        or (payload.get("accepted_answers") or [None])[0]
+        or prompt.get("sa")
+        or payload.get("audio_key")
+        or exercise.get("slug")
+        or ""
+    )
+
+
+def test_lessons_avoid_pointless_repetition():
+    """A new letter is practiced in 2-3 types, never the same type+target twice."""
+    special = {"ls-first-words", "ls-first-sentences"}
+    script_lessons = []
+    reviews = 0
+    for unit in _bundle()["units"]:
+        for skill in unit["skills"]:
+            for lesson in skill["lessons"]:
+                if lesson["slug"] in special:
+                    continue
+                script_lessons.append(lesson)
+                seen: dict[tuple[str, str], str] = {}
+                letter_types: dict[str, set[str]] = {}
+                for exercise in lesson["exercises"]:
+                    target = _exercise_target(exercise)
+                    key = (exercise["type"], target)
+                    assert key not in seen, f"{lesson['slug']} repeats {key}"
+                    seen[key] = exercise["slug"]
+                    if "review" in (exercise.get("tags") or []):
+                        reviews += 1
+                    if exercise["type"] != "match_pairs" and "review" not in (exercise.get("tags") or []) and "conversation" not in (exercise.get("tags") or []) and "find-letter" not in (exercise.get("tags") or []):
+                        letter_types.setdefault(target, set()).add(exercise["type"])
+                for target, types in letter_types.items():
+                    assert 1 <= len(types) <= 3, f"{lesson['slug']} uses {len(types)} types for {target}"
+    assert len(script_lessons) >= 10
+    # Every script lesson after the very first one should mix in a review.
+    later = [lesson for lesson in script_lessons[1:]]
+    assert all(any("review" in (exercise.get("tags") or []) for exercise in lesson["exercises"]) for lesson in later)
+    assert reviews >= 20

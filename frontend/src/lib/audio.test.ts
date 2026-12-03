@@ -1,4 +1,4 @@
-import { audioSource, playSpeech } from "@/lib/audio";
+import { audioSource, playSpeech, stopSpeech } from "@/lib/audio";
 import { speechFor } from "@/lib/speech";
 import type { Stem } from "@/lib/types";
 
@@ -30,6 +30,22 @@ describe("audio source order", () => {
   });
 });
 
+describe("stopSpeech", () => {
+  it("pauses the current clip", async () => {
+    const paused: string[] = [];
+    vi.spyOn(window.HTMLMediaElement.prototype, "play").mockImplementation(function (this: HTMLMediaElement) {
+      this.pause = () => {
+        paused.push(this.src);
+      };
+      return Promise.resolve();
+    });
+    await playSpeech({ audioKey: "vowel_a" });
+    stopSpeech();
+    expect(paused.length).toBe(1);
+    vi.restoreAllMocks();
+  });
+});
+
 describe("speechFor", () => {
   const base = { id: "e1", type: "listen_choice", payload: { audio_key: "vowel_a", prompt: { en: "Listen" } } } as unknown as Stem;
 
@@ -39,6 +55,6 @@ describe("speechFor", () => {
 
   it("uses visible Sanskrit text otherwise", () => {
     const stem = { ...base, type: "script_recognize", payload: { ...base.payload, glyph: "अ" } } as unknown as Stem;
-    expect(speechFor(stem)).toEqual({ text: "अ", url: null });
+    expect(speechFor(stem)).toEqual({ text: "अ", url: null, audioKey: "vowel_a" });
   });
 });

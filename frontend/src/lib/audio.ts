@@ -33,12 +33,23 @@ export function audioSource(request: SpeakRequest): string | null {
   return null;
 }
 
+export function stopSpeech() {
+  if (current) {
+    try {
+      current.pause();
+    } catch {
+      // jsdom does not implement pause.
+    }
+    current = null;
+  }
+  if (typeof window !== "undefined") window.speechSynthesis?.cancel();
+}
+
 export async function playSpeech(request: SpeakRequest): Promise<SpeechResult> {
   const src = audioSource(request);
   if (src && typeof Audio !== "undefined") {
     try {
-      current?.pause();
-      if (typeof window !== "undefined") window.speechSynthesis?.cancel();
+      stopSpeech();
       const audio = new Audio(src);
       current = audio;
       audio.preload = "auto";

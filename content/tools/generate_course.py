@@ -59,20 +59,48 @@ def exercise(slug, kind, payload, tags):
     return {"slug": slug, "type": kind, "xp": 10, "difficulty": 1, "tags": tags, "payload": payload}
 
 
-def _distractors(item: Item, pool: list[Item], count: int = 2) -> list[Item]:
-    found = []
-    for other in pool:
-        if other.glyph != item.glyph and other not in found:
-            found.append(other)
+def _unique(rows: list[Item]) -> list[Item]:
+    found: list[Item] = []
+    seen: set[str] = set()
+    for row in rows:
+        if row.glyph in seen:
+            continue
+        found.append(row)
+        seen.add(row.glyph)
+    return found
+
+
+def _distractors(item: Item, pool: list[Item], count: int = 2, exclude: list[Item] | None = None) -> list[Item]:
+    banned = {item.glyph, *((other.glyph for other in (exclude or [])))}
+    found: list[Item] = []
+    fallback: list[Item] = []
+    for slug in ("vowel-a", "vowel-aa", "vowel-i", "vowel-u", "cons-ka"):
+        if slug in BY_SLUG:
+            fallback.append(from_slug(slug))
+    for other in list(pool) + fallback:
+        if other.glyph in banned:
+            continue
+        found.append(other)
+        banned.add(other.glyph)
         if len(found) == count:
             break
-    while len(found) < count:
-        found.append(item)
     return found[:count]
+
+
+def _with_tag(row: dict, *tags: str) -> dict:
+    current = list(row.get("tags") or [])
+    for tag in tags:
+        if tag not in current:
+            current.append(tag)
+    row["tags"] = current
+    return row
 
 
 def recognize(slug, item: Item, pool: list[Item], introduce: bool):
     others = _distractors(item, pool)
+    options = [opt("a", item.iast, item.iast)]
+    for oid, other in zip("bc", others, strict=False):
+        options.append(opt(oid, other.iast, other.iast))
     payload = {
         "prompt": {"en": f"What sound does {item.glyph} make?", "sa": item.glyph},
         "glyph": item.glyph,
@@ -80,11 +108,7 @@ def recognize(slug, item: Item, pool: list[Item], introduce: bool):
         "audio_key": item.key,
         "script_units": item.slugs,
         "introduce": introduce,
-        "options": [
-            opt("a", item.iast, item.iast),
-            opt("b", others[0].iast, others[0].iast),
-            opt("c", others[1].iast, others[1].iast),
-        ],
+        "options": options,
         "correct_option_id": "a",
         "explanation": {"en": f"{item.glyph} ({item.iast}) — {item.approx}. {item.explain}"},
     }
@@ -92,10 +116,10 @@ def recognize(slug, item: Item, pool: list[Item], introduce: bool):
 
 
 def listen_choice(slug, item: Item, pool: list[Item], minimal: Item | None = None):
-    others = _distractors(item, pool)
-    labels = [item, others[0], others[1]]
+    others = _distractors(item, pool, exclude=[minimal] if minimal else None)
+    labels = [item, *others][:3]
     if minimal and minimal.glyph != item.glyph:
-        labels = [item, minimal, others[0]]
+        labels = [item, minimal, *others][:3]
     payload = {
         "prompt": {"en": "Listen, then pick the letter.", "sa": None},
         "audio_key": item.key,
@@ -129,6 +153,9 @@ def listen_type(slug, item: Item):
 
 def trace(slug, item: Item, pool: list[Item]):
     others = _distractors(item, pool)
+    options = [opt("a", item.glyph, item.iast)]
+    for oid, other in zip("bc", others, strict=False):
+        options.append(opt(oid, other.glyph, other.iast))
     payload = {
         "prompt": {"en": "Watch the strokes, then choose the shape you just followed.", "sa": None},
         "glyph": item.glyph,
@@ -136,11 +163,7 @@ def trace(slug, item: Item, pool: list[Item]):
         "mode": "reveal_then_recognize",
         "audio_key": item.key,
         "script_units": item.slugs,
-        "options": [
-            opt("a", item.glyph, item.iast),
-            opt("b", others[0].glyph, others[0].iast),
-            opt("c", others[1].glyph, others[1].iast),
-        ],
+        "options": options,
         "correct_option_id": "a",
         "explanation": {"en": f"That shape is {item.glyph} ({item.iast}). {item.approx}."},
     }
@@ -148,47 +171,61 @@ def trace(slug, item: Item, pool: list[Item]):
 
 
 def match(slug, rows: list[Item]):
-    pairs = []
-    for row in rows[:5]:
-        pairs.append({"left": row.glyph, "left_iast": row.iast, "right": row.approx, "audio_key": row.key})
-    while len(pairs) < 4:
-        pairs.append(pairs[-1])
+    unique = _unique(rows)[:5]
+    pairs = [{"left": row.glyph, "left_iast": row.iast, "right": row.approx, "audio_key": row.key} for row in unique]
     payload = {
         "prompt": {"en": "Match each letter to its sound.", "sa": None},
-        "script_units": [slug for row in rows for slug in row.slugs],
-        "pairs": pairs[:5],
+        "script_units": [slug for row in unique for slug in row.slugs],
+        "pairs": pairs,
         "explanation": {"en": "Say each one aloud as you match it. The short line under a new letter is its sound."},
     }
     return exercise(slug, "match_pairs", payload, ["script", "match"])
 
 
-def lesson_for(slug, title, items: list[Item], pool: list[Item], heart="infinite", kind="teach"):
-    exercises = []
-    neighbors = [row for row in pool if all(row.glyph != item.glyph for item in items)][:2]
+def review_listen(slug, item: Item, pool: list[Item]):
+    row = listen_choice(slug, item, pool)
+    row["payload"]["prompt"]["en"] = "Review. Listen, then pick a letter you already know."
+    return _with_tag(row, "review")
+
+
+def review_recognize(slug, item: Item, pool: list[Item]):
+    row = recognize(slug, item, pool, False)
+    row["payload"]["prompt"]["en"] = f"Review. What sound does {item.glyph} make?"
+    return _with_tag(row, "review")
+
+
+def lesson_for(slug, title, items: list[Item], pool: list[Item], heart="infinite", kind="teach", review: list[Item] | None = None):
+    prior = [row for row in (review or []) if all(row.glyph != item.glyph for item in items)]
+    # Prefer already-learned letters as distractors, then the rest of the pool.
+    mixed = _unique([*prior, *pool])
+    neighbors = [row for row in mixed if all(row.glyph != item.glyph for item in items)][:2]
     if len(items) == 1:
         item = items[0]
         exercises = [
-            recognize(f"{slug}-1", item, pool, True),
-            listen_choice(f"{slug}-2", item, pool),
-            listen_type(f"{slug}-3", item),
-            trace(f"{slug}-4", item, pool),
-            listen_choice(f"{slug}-5", item, pool),
-            match(f"{slug}-6", [item, *neighbors, pool[0]]),
-            recognize(f"{slug}-7", item, list(reversed(pool)), False),
-            listen_type(f"{slug}-8", item),
+            recognize(f"{slug}-1", item, mixed, True),
+            listen_choice(f"{slug}-2", item, mixed),
+            _with_tag(trace(f"{slug}-3", item, mixed), "slot-practice"),
         ]
+        if prior:
+            exercises.append(review_listen(f"{slug}-4", prior[-1], mixed))
+        if len(prior) > 1:
+            exercises.append(review_recognize(f"{slug}-5", prior[-2], mixed))
+        exercises.append(_with_tag(match(f"{slug}-6", [item, *prior[-2:], *neighbors]), "slot-closer"))
     else:
         first, second = items[0], items[1]
+        # Interleave the two new letters (2-3 types each) instead of drilling one
+        # letter four times in a row, then the other.
         exercises = [
-            recognize(f"{slug}-1", first, pool, True),
-            listen_choice(f"{slug}-2", first, pool),
-            listen_type(f"{slug}-3", first),
-            trace(f"{slug}-4", first, pool),
-            recognize(f"{slug}-5", second, pool, True),
-            listen_choice(f"{slug}-6", second, pool, first),
-            listen_type(f"{slug}-7", second),
-            match(f"{slug}-8", [first, second, *neighbors]),
+            recognize(f"{slug}-1", first, mixed, True),
+            listen_choice(f"{slug}-2", first, mixed),
+            recognize(f"{slug}-3", second, mixed, True),
+            _with_tag(trace(f"{slug}-4", first, mixed), "slot-practice"),
+            _with_tag(listen_choice(f"{slug}-5", second, mixed, first), "slot-contrast"),
+            listen_type(f"{slug}-6", second),
         ]
+        if prior:
+            exercises.append(review_listen(f"{slug}-7", prior[-1], mixed))
+        exercises.append(_with_tag(match(f"{slug}-8", [first, second, *prior[-1:], *neighbors]), "slot-closer"))
     return {
         "slug": slug,
         "title": title,
@@ -203,8 +240,9 @@ def chunk(rows: list[Item], size: int = 2) -> list[list[Item]]:
     return [rows[index : index + size] for index in range(0, len(rows), size)]
 
 
-def skill(slug, title, color, items: list[Item], pool: list[Item], order: int, checkpoint=False):
+def skill(slug, title, color, items: list[Item], pool: list[Item], order: int, checkpoint=False, learned: list[Item] | None = None):
     lessons = []
+    prior = learned if learned is not None else []
     groups = chunk(items) or [[]]
     for index, group in enumerate(groups, start=1):
         title_bits = " ".join(item.glyph for item in group)
@@ -215,9 +253,11 @@ def skill(slug, title, color, items: list[Item], pool: list[Item], order: int, c
             pool,
             heart="standard" if checkpoint else "infinite",
             kind="checkpoint" if checkpoint else "teach",
+            review=list(prior),
         )
         built["sort_order"] = index
         lessons.append(built)
+        prior.extend(group)
     return {
         "slug": slug,
         "title": title,
@@ -230,8 +270,13 @@ def skill(slug, title, color, items: list[Item], pool: list[Item], order: int, c
     }
 
 
-def replace_exercise(skill_row, lesson_index, exercise_index, replacement):
-    skill_row["lessons"][lesson_index]["exercises"][exercise_index] = replacement
+def replace_slot(skill_row, lesson_index, tag, replacement):
+    exercises = skill_row["lessons"][lesson_index]["exercises"]
+    for index, row in enumerate(exercises):
+        if tag in (row.get("tags") or []):
+            exercises[index] = _with_tag(replacement, tag)
+            return
+    raise KeyError(f"Lesson {lesson_index} of {skill_row.get('slug')} has no {tag} slot")
 
 
 def conversation(slug, prompt, sa, audio_key, options, correct, explanation, units):
@@ -267,17 +312,18 @@ def build_units():
         syllable("कु", "ku", ["cons-ka", "matra-u"], "syll_ku", "कु writes short u under the consonant."),
     ]
     pool_v = vowels + rare + marks + matras
+    learned_v: list[Item] = []
     unit1_skills = [
-        skill("sk-vowels-a-i", "अ आ इ ई", "#2B8A6E", vowels[:4], pool_v, 1),
-        skill("sk-vowels-u-au", "उ ऊ ए ऐ ओ औ", "#1F6F5B", vowels[4:10], pool_v, 2),
-        skill("sk-r-and-marks", "ऋ and the marks", "#0F3D33", [vowels[10], *marks, *rare], pool_v, 3),
-        skill("sk-matra-preview", "A first look at vowel signs", "#E07A3D", matras, pool_v, 4),
-        skill("sk-vowels-checkpoint", "Checkpoint: vowels", "#D4A017", [vowels[0], vowels[1], vowels[4], vowels[6]], pool_v, 5, checkpoint=True),
+        skill("sk-vowels-a-i", "अ आ इ ई", "#2B8A6E", vowels[:4], pool_v, 1, learned=learned_v),
+        skill("sk-vowels-u-au", "उ ऊ ए ऐ ओ औ", "#1F6F5B", vowels[4:10], pool_v, 2, learned=learned_v),
+        skill("sk-r-and-marks", "ऋ and the marks", "#0F3D33", [vowels[10], *marks, *rare], pool_v, 3, learned=learned_v),
+        skill("sk-matra-preview", "A first look at vowel signs", "#E07A3D", matras, pool_v, 4, learned=learned_v),
+        skill("sk-vowels-checkpoint", "Checkpoint: vowels", "#D4A017", [vowels[0], vowels[1], vowels[4], vowels[6]], pool_v, 5, checkpoint=True, learned=learned_v),
     ]
-    replace_exercise(
+    replace_slot(
         unit1_skills[0],
         0,
-        7,
+        "slot-closer",
         conversation(
             "ex-conv-aam",
             "Sītā answers a small question with one warm word: yes. Which line is it?",
@@ -289,13 +335,13 @@ def build_units():
             ["vowel-aa", "cons-ma", "mark-anusvara"],
         ),
     )
-    replace_exercise(
+    replace_slot(
         unit1_skills[0],
         0,
-        3,
+        "slot-practice",
         exercise(
             "ex-find-a",
-            "script_recognize",
+            "multiple_choice",
             {
                 "prompt": {"en": "The word अस्ति begins with a vowel you know. Which letter is first?", "sa": "अस्ति"},
                 "glyph": "अ",
@@ -308,10 +354,10 @@ def build_units():
             ["script", "find-letter"],
         ),
     )
-    replace_exercise(
+    replace_slot(
         unit1_skills[1],
         2,
-        7,
+        "slot-closer",
         conversation(
             "ex-conv-om",
             "A devotee begins a quiet prayer with one syllable. Which line is it?",
@@ -323,10 +369,10 @@ def build_units():
             ["vowel-o", "mark-anusvara"],
         ),
     )
-    replace_exercise(
+    replace_slot(
         unit1_skills[2],
         0,
-        7,
+        "slot-closer",
         conversation(
             "ex-conv-namah",
             "Choose the short word of reverence you hear. It ends with a soft breath.",
@@ -338,10 +384,10 @@ def build_units():
             ["cons-na", "cons-ma", "mark-visarga"],
         ),
     )
-    replace_exercise(
+    replace_slot(
         unit1_skills[3],
         0,
-        3,
+        "slot-practice",
         exercise(
             "ex-find-aa",
             "multiple_choice",
@@ -359,10 +405,10 @@ def build_units():
             ["script", "find-letter"],
         ),
     )
-    replace_exercise(
+    replace_slot(
         unit1_skills[4],
         0,
-        7,
+        "slot-closer",
         conversation(
             "ex-conv-namaste",
             "Rāma greets Sītā. Choose his greeting.",
@@ -403,23 +449,24 @@ def build_units():
     consonant_items = {key: [from_slug(slug) for slug in slugs] for key, slugs in rows.items()}
     pool_c = [item for group in consonant_items.values() for item in group]
     unit2_skills = []
+    learned_c: list[Item] = list(vowels[:4])
     for index, key in enumerate(["ka", "ca", "tta", "ta", "pa", "ya"], start=1):
-        unit2_skills.append(skill(f"sk-{key}-row", titles[key], colors[index - 1], consonant_items[key], pool_c, index))
+        unit2_skills.append(skill(f"sk-{key}-row", titles[key], colors[index - 1], consonant_items[key], pool_c, index, learned=learned_c))
     similar_items = [from_slug("cons-ta"), from_slug("cons-tta"), from_slug("cons-sa"), from_slug("cons-sha")]
-    similar = skill("sk-sounds-similar", "Sounds that are easy to mix up", "#8C3A3A", similar_items, pool_c, 7)
-    # A three-way स श ष drill in place of the last exercise of the second lesson.
-    replace_exercise(
+    similar = skill("sk-sounds-similar", "Sounds that are easy to mix up", "#8C3A3A", similar_items, pool_c, 7, learned=learned_c)
+    # A three-way स श ष drill in the contrast slot of the second lesson.
+    replace_slot(
         similar,
         1,
-        5,
+        "slot-contrast",
         listen_choice("ex-ssa-trio", from_slug("cons-ssa"), [from_slug("cons-sa"), from_slug("cons-sha"), from_slug("cons-ssa")], from_slug("cons-sa")),
     )
     unit2_skills.append(similar)
-    unit2_skills.append(skill("sk-ka-matras", "Mātrās on क", "#2B8A6E", matras, pool_c + matras, 8))
+    unit2_skills.append(skill("sk-ka-matras", "Mātrās on क", "#2B8A6E", matras, pool_c + matras, 8, learned=learned_c))
     unit2_skills.append(_words_skill())
     unit2_skills.append(_sentence_skill())
     unit2_skills.append(
-        skill("sk-consonants-checkpoint", "Checkpoint: consonants", "#D4A017", pool_c[:4], pool_c, 11, checkpoint=True)
+        skill("sk-consonants-checkpoint", "Checkpoint: consonants", "#D4A017", pool_c[:4], pool_c, 11, checkpoint=True, learned=learned_c)
     )
     unit2 = {
         "slug": "unit-script-consonants",

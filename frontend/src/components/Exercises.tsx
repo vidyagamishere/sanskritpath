@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { AudioControls } from "@/components/AudioControls";
 import type { Stem } from "@/lib/types";
 
 const KEYS = ["अ", "आ", "इ", "ई", "उ", "ऊ", "ए", "ओ", "क", "ा", "ि", "ी", "ु", "्", "ं", "ः"];
@@ -130,7 +129,6 @@ export function TraceOrReveal({ glyph, iast }: { glyph: string; iast?: string })
       <p className="text-sm text-pine">Watch the shape, then choose it below.</p>
       <p lang="sa" className="deva text-7xl">{glyph}</p>
       {iast && <p lang="en">{iast}</p>}
-      <AudioControls text={glyph} />
     </div>
   );
 }
