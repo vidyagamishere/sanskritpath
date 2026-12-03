@@ -201,6 +201,9 @@ def _import_skills(store, unit_id: str, skills: list[dict], prune: bool) -> None
                     "is_published": bool(lesson.get("is_published", True)),
                 }
             )
+            # Vacate unique (lesson_id, sort_order) before rewriting the list,
+            # otherwise moving a kept slug onto a leftover's slot fails the import.
+            _vacate_exercise_sorts(store, lesson_row["id"])
             exercise_slugs = set()
             lexeme_tags = [f"lexeme:{slug}" for slug in (lesson.get("lexemes") or [])]
             for exercise_index, exercise in enumerate(lesson.get("exercises") or [], start=1):
@@ -230,6 +233,24 @@ def _import_skills(store, unit_id: str, skills: list[dict], prune: bool) -> None
             store.unpublish_missing("lessons", "skill_id", row["id"], lesson_slugs)
     if prune:
         store.unpublish_missing("skills", "unit_id", unit_id, keep)
+
+
+
+def _vacate_exercise_sorts(store, lesson_id: str, offset: int = 1000) -> None:
+    """Move existing exercises out of the low sort_order range.
+
+    Exercises have a unique (lesson_id, sort_order) constraint. A re-import that
+    shortens a lesson (or swaps a replacement slug into an earlier slot) would
+    otherwise collide with a leftover row before --prune can unpublish it.
+    Rows already at or above the offset are left alone. Updates go from the
+    highest sort_order down so the shift itself cannot collide.
+    """
+    rows = list(store.exercises_for_lesson(lesson_id) or [])
+    for row in sorted(rows, key=lambda item: int(item.get("sort_order") or 0), reverse=True):
+        current = int(row.get("sort_order") or 0)
+        if current >= offset:
+            continue
+        store.update_exercise_sort_order(row["id"], current + offset)
 
 
 def _ensure_review_lesson(store, course_id: str) -> None:

@@ -32,7 +32,7 @@ skills:
         glyph: अ
         iast: a
         audio_key: vowel_a
-        script_units: &id001
+        script_units: &id020
         - vowel-a
         introduce: true
         options:
@@ -77,36 +77,43 @@ skills:
         explanation:
           en: 'You heard अ (a): a as in alone.'
     - slug: ls-sk-vowels-a-i-1-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: vowel_a
-        input: type
-        expected_script: either
-        script_units: *id001
-        accepted_answers:
-        - अ
-        accepted_iast:
-        - a
-        hints:
-        - It is a as in alone.
-        explanation:
-          en: अ is a. a as in alone.
-    - slug: ex-find-a
       type: script_recognize
       xp: 10
       difficulty: 1
       tags:
       - script
+      - introduce
+      payload:
+        prompt:
+          en: What sound does आ make?
+          sa: आ
+        glyph: आ
+        iast: ā
+        audio_key: vowel_aa
+        script_units: &id001
+        - vowel-aa
+        introduce: true
+        options:
+        - id: a
+          label: ā
+          label_iast: ā
+        - id: b
+          label: a
+          label_iast: a
+        - id: c
+          label: i
+          label_iast: i
+        correct_option_id: a
+        explanation:
+          en: आ (ā) — ā as in father. आ is long. Do not shorten it to the quick अ of alone.
+    - slug: ex-find-a
+      type: multiple_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
       - find-letter
+      - slot-practice
       payload:
         prompt:
           en: The word अस्ति begins with a vowel you know. Which letter is first?
@@ -129,36 +136,6 @@ skills:
         explanation:
           en: अस्ति starts with अ. You do not need to read the whole word yet.
     - slug: ls-sk-vowels-a-i-1-5
-      type: script_recognize
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - introduce
-      payload:
-        prompt:
-          en: What sound does आ make?
-          sa: आ
-        glyph: आ
-        iast: ā
-        audio_key: vowel_aa
-        script_units: &id002
-        - vowel-aa
-        introduce: true
-        options:
-        - id: a
-          label: ā
-          label_iast: ā
-        - id: b
-          label: a
-          label_iast: a
-        - id: c
-          label: i
-          label_iast: i
-        correct_option_id: a
-        explanation:
-          en: आ (ā) — ā as in father. आ is long. Do not shorten it to the quick अ of alone.
-    - slug: ls-sk-vowels-a-i-1-6
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -168,6 +145,7 @@ skills:
       - listen_choice
       - minimal_pair
       - sounds_similar
+      - slot-contrast
       payload:
         prompt:
           en: These sounds are easy to mix up. Which one is ā?
@@ -184,12 +162,12 @@ skills:
           label: अ
           label_iast: a
         - id: c
-          label: अ
-          label_iast: a
+          label: इ
+          label_iast: i
         correct_option_id: a
         explanation:
           en: आ is long. Do not shorten it to the quick अ of alone.
-    - slug: ls-sk-vowels-a-i-1-7
+    - slug: ls-sk-vowels-a-i-1-6
       type: listen_type
       xp: 10
       difficulty: 1
@@ -204,7 +182,7 @@ skills:
         audio_key: vowel_aa
         input: type
         expected_script: either
-        script_units: *id002
+        script_units: *id001
         accepted_answers:
         - आ
         accepted_iast:
@@ -221,6 +199,7 @@ skills:
       - conversation
       - script
       - listen
+      - slot-closer
       payload:
         prompt:
           en: 'Sītā answers a small question with one warm word: yes. Which line is it?'
@@ -263,7 +242,7 @@ skills:
         glyph: इ
         iast: i
         audio_key: vowel_i
-        script_units: &id003
+        script_units: &id002
         - vowel-i
         introduce: true
         options:
@@ -308,59 +287,6 @@ skills:
         explanation:
           en: 'You heard इ (i): i as in pin.'
     - slug: ls-sk-vowels-a-i-2-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: vowel_i
-        input: type
-        expected_script: either
-        script_units: *id003
-        accepted_answers:
-        - इ
-        accepted_iast:
-        - i
-        hints:
-        - It is i as in pin.
-        explanation:
-          en: इ is i. i as in pin.
-    - slug: ls-sk-vowels-a-i-2-4
-      type: script_trace
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - trace
-      payload:
-        prompt:
-          en: Watch the strokes, then choose the shape you just followed.
-          sa: null
-        glyph: इ
-        iast: i
-        mode: reveal_then_recognize
-        audio_key: vowel_i
-        script_units: *id003
-        options:
-        - id: a
-          label: इ
-          label_iast: i
-        - id: b
-          label: अ
-          label_iast: a
-        - id: c
-          label: आ
-          label_iast: ā
-        correct_option_id: a
-        explanation:
-          en: That shape is इ (i). i as in pin.
-    - slug: ls-sk-vowels-a-i-2-5
       type: script_recognize
       xp: 10
       difficulty: 1
@@ -374,7 +300,7 @@ skills:
         glyph: ई
         iast: ī
         audio_key: vowel_ii
-        script_units: &id004
+        script_units: &id003
         - vowel-ii
         introduce: true
         options:
@@ -390,7 +316,37 @@ skills:
         correct_option_id: a
         explanation:
           en: ई (ī) — ī as in machine. ई is long. इ is the short partner.
-    - slug: ls-sk-vowels-a-i-2-6
+    - slug: ls-sk-vowels-a-i-2-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      - slot-practice
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: इ
+        iast: i
+        mode: reveal_then_recognize
+        audio_key: vowel_i
+        script_units: *id002
+        options:
+        - id: a
+          label: इ
+          label_iast: i
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is इ (i). i as in pin.
+    - slug: ls-sk-vowels-a-i-2-5
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -400,6 +356,7 @@ skills:
       - listen_choice
       - minimal_pair
       - sounds_similar
+      - slot-contrast
       payload:
         prompt:
           en: These sounds are easy to mix up. Which one is ī?
@@ -421,7 +378,7 @@ skills:
         correct_option_id: a
         explanation:
           en: ई is long. इ is the short partner.
-    - slug: ls-sk-vowels-a-i-2-7
+    - slug: ls-sk-vowels-a-i-2-6
       type: listen_type
       xp: 10
       difficulty: 1
@@ -436,7 +393,7 @@ skills:
         audio_key: vowel_ii
         input: type
         expected_script: either
-        script_units: *id004
+        script_units: *id003
         accepted_answers:
         - ई
         accepted_iast:
@@ -445,6 +402,35 @@ skills:
         - It is ī as in machine.
         explanation:
           en: ई is ī. ī as in machine.
+    - slug: ls-sk-vowels-a-i-2-7
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - review
+      payload:
+        prompt:
+          en: Review. Listen, then pick a letter you already know.
+          sa: null
+        audio_key: vowel_aa
+        script_units:
+        - vowel-aa
+        options:
+        - id: a
+          label: आ
+          label_iast: ā
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: इ
+          label_iast: i
+        correct_option_id: a
+        explanation:
+          en: 'You heard आ (ā): ā as in father.'
     - slug: ls-sk-vowels-a-i-2-8
       type: match_pairs
       xp: 10
@@ -452,6 +438,7 @@ skills:
       tags:
       - script
       - match
+      - slot-closer
       payload:
         prompt:
           en: Match each letter to its sound.
@@ -459,8 +446,8 @@ skills:
         script_units:
         - vowel-i
         - vowel-ii
-        - vowel-a
         - vowel-aa
+        - vowel-a
         pairs:
         - left: इ
           left_iast: i
@@ -470,14 +457,14 @@ skills:
           left_iast: ī
           right: ī as in machine
           audio_key: vowel_ii
-        - left: अ
-          left_iast: a
-          right: a as in alone
-          audio_key: vowel_a
         - left: आ
           left_iast: ā
           right: ā as in father
           audio_key: vowel_aa
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
         explanation:
           en: Say each one aloud as you match it. The short line under a new letter is its sound.
 - slug: sk-vowels-u-au
@@ -508,7 +495,7 @@ skills:
         glyph: उ
         iast: u
         audio_key: vowel_u
-        script_units: &id005
+        script_units: &id004
         - vowel-u
         introduce: true
         options:
@@ -553,59 +540,6 @@ skills:
         explanation:
           en: 'You heard उ (u): u as in put.'
     - slug: ls-sk-vowels-u-au-1-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: vowel_u
-        input: type
-        expected_script: either
-        script_units: *id005
-        accepted_answers:
-        - उ
-        accepted_iast:
-        - u
-        hints:
-        - It is u as in put.
-        explanation:
-          en: उ is u. u as in put.
-    - slug: ls-sk-vowels-u-au-1-4
-      type: script_trace
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - trace
-      payload:
-        prompt:
-          en: Watch the strokes, then choose the shape you just followed.
-          sa: null
-        glyph: उ
-        iast: u
-        mode: reveal_then_recognize
-        audio_key: vowel_u
-        script_units: *id005
-        options:
-        - id: a
-          label: उ
-          label_iast: u
-        - id: b
-          label: अ
-          label_iast: a
-        - id: c
-          label: आ
-          label_iast: ā
-        correct_option_id: a
-        explanation:
-          en: That shape is उ (u). u as in put.
-    - slug: ls-sk-vowels-u-au-1-5
       type: script_recognize
       xp: 10
       difficulty: 1
@@ -619,7 +553,7 @@ skills:
         glyph: ऊ
         iast: ū
         audio_key: vowel_uu
-        script_units: &id006
+        script_units: &id005
         - vowel-uu
         introduce: true
         options:
@@ -635,7 +569,37 @@ skills:
         correct_option_id: a
         explanation:
           en: ऊ (ū) — ū as in rule. ऊ is the long partner of उ.
-    - slug: ls-sk-vowels-u-au-1-6
+    - slug: ls-sk-vowels-u-au-1-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      - slot-practice
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: उ
+        iast: u
+        mode: reveal_then_recognize
+        audio_key: vowel_u
+        script_units: *id004
+        options:
+        - id: a
+          label: उ
+          label_iast: u
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is उ (u). u as in put.
+    - slug: ls-sk-vowels-u-au-1-5
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -645,6 +609,7 @@ skills:
       - listen_choice
       - minimal_pair
       - sounds_similar
+      - slot-contrast
       payload:
         prompt:
           en: These sounds are easy to mix up. Which one is ū?
@@ -666,7 +631,7 @@ skills:
         correct_option_id: a
         explanation:
           en: ऊ is the long partner of उ.
-    - slug: ls-sk-vowels-u-au-1-7
+    - slug: ls-sk-vowels-u-au-1-6
       type: listen_type
       xp: 10
       difficulty: 1
@@ -681,7 +646,7 @@ skills:
         audio_key: vowel_uu
         input: type
         expected_script: either
-        script_units: *id006
+        script_units: *id005
         accepted_answers:
         - ऊ
         accepted_iast:
@@ -690,6 +655,35 @@ skills:
         - It is ū as in rule.
         explanation:
           en: ऊ is ū. ū as in rule.
+    - slug: ls-sk-vowels-u-au-1-7
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - review
+      payload:
+        prompt:
+          en: Review. Listen, then pick a letter you already know.
+          sa: null
+        audio_key: vowel_ii
+        script_units:
+        - vowel-ii
+        options:
+        - id: a
+          label: ई
+          label_iast: ī
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard ई (ī): ī as in machine.'
     - slug: ls-sk-vowels-u-au-1-8
       type: match_pairs
       xp: 10
@@ -697,6 +691,7 @@ skills:
       tags:
       - script
       - match
+      - slot-closer
       payload:
         prompt:
           en: Match each letter to its sound.
@@ -704,6 +699,7 @@ skills:
         script_units:
         - vowel-u
         - vowel-uu
+        - vowel-ii
         - vowel-a
         - vowel-aa
         pairs:
@@ -715,6 +711,10 @@ skills:
           left_iast: ū
           right: ū as in rule
           audio_key: vowel_uu
+        - left: ई
+          left_iast: ī
+          right: ī as in machine
+          audio_key: vowel_ii
         - left: अ
           left_iast: a
           right: a as in alone
@@ -745,7 +745,7 @@ skills:
         glyph: ए
         iast: e
         audio_key: vowel_e
-        script_units: &id007
+        script_units: &id006
         - vowel-e
         introduce: true
         options:
@@ -790,59 +790,6 @@ skills:
         explanation:
           en: 'You heard ए (e): e as in they.'
     - slug: ls-sk-vowels-u-au-2-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: vowel_e
-        input: type
-        expected_script: either
-        script_units: *id007
-        accepted_answers:
-        - ए
-        accepted_iast:
-        - e
-        hints:
-        - It is e as in they.
-        explanation:
-          en: ए is e. e as in they.
-    - slug: ls-sk-vowels-u-au-2-4
-      type: script_trace
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - trace
-      payload:
-        prompt:
-          en: Watch the strokes, then choose the shape you just followed.
-          sa: null
-        glyph: ए
-        iast: e
-        mode: reveal_then_recognize
-        audio_key: vowel_e
-        script_units: *id007
-        options:
-        - id: a
-          label: ए
-          label_iast: e
-        - id: b
-          label: अ
-          label_iast: a
-        - id: c
-          label: आ
-          label_iast: ā
-        correct_option_id: a
-        explanation:
-          en: That shape is ए (e). e as in they.
-    - slug: ls-sk-vowels-u-au-2-5
       type: script_recognize
       xp: 10
       difficulty: 1
@@ -856,7 +803,7 @@ skills:
         glyph: ऐ
         iast: ai
         audio_key: vowel_ai
-        script_units: &id008
+        script_units: &id007
         - vowel-ai
         introduce: true
         options:
@@ -872,7 +819,37 @@ skills:
         correct_option_id: a
         explanation:
           en: ऐ (ai) — ai as in aisle. ऐ is a glide. ए is a steady e, as in they.
-    - slug: ls-sk-vowels-u-au-2-6
+    - slug: ls-sk-vowels-u-au-2-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      - slot-practice
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: ए
+        iast: e
+        mode: reveal_then_recognize
+        audio_key: vowel_e
+        script_units: *id006
+        options:
+        - id: a
+          label: ए
+          label_iast: e
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is ए (e). e as in they.
+    - slug: ls-sk-vowels-u-au-2-5
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -882,6 +859,7 @@ skills:
       - listen_choice
       - minimal_pair
       - sounds_similar
+      - slot-contrast
       payload:
         prompt:
           en: These sounds are easy to mix up. Which one is ai?
@@ -903,7 +881,7 @@ skills:
         correct_option_id: a
         explanation:
           en: ऐ is a glide. ए is a steady e, as in they.
-    - slug: ls-sk-vowels-u-au-2-7
+    - slug: ls-sk-vowels-u-au-2-6
       type: listen_type
       xp: 10
       difficulty: 1
@@ -918,7 +896,7 @@ skills:
         audio_key: vowel_ai
         input: type
         expected_script: either
-        script_units: *id008
+        script_units: *id007
         accepted_answers:
         - ऐ
         accepted_iast:
@@ -927,6 +905,35 @@ skills:
         - It is ai as in aisle.
         explanation:
           en: ऐ is ai. ai as in aisle.
+    - slug: ls-sk-vowels-u-au-2-7
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - review
+      payload:
+        prompt:
+          en: Review. Listen, then pick a letter you already know.
+          sa: null
+        audio_key: vowel_uu
+        script_units:
+        - vowel-uu
+        options:
+        - id: a
+          label: ऊ
+          label_iast: ū
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard ऊ (ū): ū as in rule.'
     - slug: ls-sk-vowels-u-au-2-8
       type: match_pairs
       xp: 10
@@ -934,6 +941,7 @@ skills:
       tags:
       - script
       - match
+      - slot-closer
       payload:
         prompt:
           en: Match each letter to its sound.
@@ -941,6 +949,7 @@ skills:
         script_units:
         - vowel-e
         - vowel-ai
+        - vowel-uu
         - vowel-a
         - vowel-aa
         pairs:
@@ -952,6 +961,10 @@ skills:
           left_iast: ai
           right: ai as in aisle
           audio_key: vowel_ai
+        - left: ऊ
+          left_iast: ū
+          right: ū as in rule
+          audio_key: vowel_uu
         - left: अ
           left_iast: a
           right: a as in alone
@@ -982,7 +995,7 @@ skills:
         glyph: ओ
         iast: o
         audio_key: vowel_o
-        script_units: &id009
+        script_units: &id008
         - vowel-o
         introduce: true
         options:
@@ -1027,59 +1040,6 @@ skills:
         explanation:
           en: 'You heard ओ (o): o as in go.'
     - slug: ls-sk-vowels-u-au-3-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: vowel_o
-        input: type
-        expected_script: either
-        script_units: *id009
-        accepted_answers:
-        - ओ
-        accepted_iast:
-        - o
-        hints:
-        - It is o as in go.
-        explanation:
-          en: ओ is o. o as in go.
-    - slug: ls-sk-vowels-u-au-3-4
-      type: script_trace
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - trace
-      payload:
-        prompt:
-          en: Watch the strokes, then choose the shape you just followed.
-          sa: null
-        glyph: ओ
-        iast: o
-        mode: reveal_then_recognize
-        audio_key: vowel_o
-        script_units: *id009
-        options:
-        - id: a
-          label: ओ
-          label_iast: o
-        - id: b
-          label: अ
-          label_iast: a
-        - id: c
-          label: आ
-          label_iast: ā
-        correct_option_id: a
-        explanation:
-          en: That shape is ओ (o). o as in go.
-    - slug: ls-sk-vowels-u-au-3-5
       type: script_recognize
       xp: 10
       difficulty: 1
@@ -1093,7 +1053,7 @@ skills:
         glyph: औ
         iast: au
         audio_key: vowel_au
-        script_units: &id010
+        script_units: &id009
         - vowel-au
         introduce: true
         options:
@@ -1109,7 +1069,37 @@ skills:
         correct_option_id: a
         explanation:
           en: औ (au) — au as in cow. औ is a glide. ओ is the steady o of go.
-    - slug: ls-sk-vowels-u-au-3-6
+    - slug: ls-sk-vowels-u-au-3-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      - slot-practice
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: ओ
+        iast: o
+        mode: reveal_then_recognize
+        audio_key: vowel_o
+        script_units: *id008
+        options:
+        - id: a
+          label: ओ
+          label_iast: o
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is ओ (o). o as in go.
+    - slug: ls-sk-vowels-u-au-3-5
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -1119,6 +1109,7 @@ skills:
       - listen_choice
       - minimal_pair
       - sounds_similar
+      - slot-contrast
       payload:
         prompt:
           en: These sounds are easy to mix up. Which one is au?
@@ -1140,7 +1131,7 @@ skills:
         correct_option_id: a
         explanation:
           en: औ is a glide. ओ is the steady o of go.
-    - slug: ls-sk-vowels-u-au-3-7
+    - slug: ls-sk-vowels-u-au-3-6
       type: listen_type
       xp: 10
       difficulty: 1
@@ -1155,7 +1146,7 @@ skills:
         audio_key: vowel_au
         input: type
         expected_script: either
-        script_units: *id010
+        script_units: *id009
         accepted_answers:
         - औ
         accepted_iast:
@@ -1164,6 +1155,35 @@ skills:
         - It is au as in cow.
         explanation:
           en: औ is au. au as in cow.
+    - slug: ls-sk-vowels-u-au-3-7
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - review
+      payload:
+        prompt:
+          en: Review. Listen, then pick a letter you already know.
+          sa: null
+        audio_key: vowel_ai
+        script_units:
+        - vowel-ai
+        options:
+        - id: a
+          label: ऐ
+          label_iast: ai
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard ऐ (ai): ai as in aisle.'
     - slug: ex-conv-om
       type: listen_choice
       xp: 10
@@ -1172,6 +1192,7 @@ skills:
       - conversation
       - script
       - listen
+      - slot-closer
       payload:
         prompt:
           en: A devotee begins a quiet prayer with one syllable. Which line is it?
@@ -1221,7 +1242,7 @@ skills:
         glyph: ऋ
         iast: ṛ
         audio_key: vowel_r
-        script_units: &id011
+        script_units: &id010
         - vowel-r
         introduce: true
         options:
@@ -1267,59 +1288,6 @@ skills:
         explanation:
           en: 'You heard ऋ (ṛ): ṛ, a short vowel like ri in rig.'
     - slug: ls-sk-r-and-marks-1-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: vowel_r
-        input: type
-        expected_script: either
-        script_units: *id011
-        accepted_answers:
-        - ऋ
-        accepted_iast:
-        - ṛ
-        hints:
-        - It is ṛ, a short vowel like ri in rig.
-        explanation:
-          en: ऋ is ṛ. ṛ, a short vowel like ri in rig.
-    - slug: ls-sk-r-and-marks-1-4
-      type: script_trace
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - trace
-      payload:
-        prompt:
-          en: Watch the strokes, then choose the shape you just followed.
-          sa: null
-        glyph: ऋ
-        iast: ṛ
-        mode: reveal_then_recognize
-        audio_key: vowel_r
-        script_units: *id011
-        options:
-        - id: a
-          label: ऋ
-          label_iast: ṛ
-        - id: b
-          label: अ
-          label_iast: a
-        - id: c
-          label: आ
-          label_iast: ā
-        correct_option_id: a
-        explanation:
-          en: That shape is ऋ (ṛ). ṛ, a short vowel like ri in rig.
-    - slug: ls-sk-r-and-marks-1-5
       type: script_recognize
       xp: 10
       difficulty: 1
@@ -1333,7 +1301,7 @@ skills:
         glyph: अं
         iast: aṃ
         audio_key: syll_am
-        script_units: &id012
+        script_units: &id011
         - vowel-a
         - mark-anusvara
         introduce: true
@@ -1350,7 +1318,37 @@ skills:
         correct_option_id: a
         explanation:
           en: अं (aṃ) — aṃ. अं adds the nasal mark ं to अ.
-    - slug: ls-sk-r-and-marks-1-6
+    - slug: ls-sk-r-and-marks-1-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      - slot-practice
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: ऋ
+        iast: ṛ
+        mode: reveal_then_recognize
+        audio_key: vowel_r
+        script_units: *id010
+        options:
+        - id: a
+          label: ऋ
+          label_iast: ṛ
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is ऋ (ṛ). ṛ, a short vowel like ri in rig.
+    - slug: ls-sk-r-and-marks-1-5
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -1360,6 +1358,7 @@ skills:
       - listen_choice
       - minimal_pair
       - sounds_similar
+      - slot-contrast
       payload:
         prompt:
           en: These sounds are easy to mix up. Which one is aṃ?
@@ -1382,7 +1381,7 @@ skills:
         correct_option_id: a
         explanation:
           en: अं adds the nasal mark ं to अ.
-    - slug: ls-sk-r-and-marks-1-7
+    - slug: ls-sk-r-and-marks-1-6
       type: listen_type
       xp: 10
       difficulty: 1
@@ -1397,7 +1396,7 @@ skills:
         audio_key: syll_am
         input: type
         expected_script: either
-        script_units: *id012
+        script_units: *id011
         accepted_answers:
         - अं
         accepted_iast:
@@ -1406,6 +1405,35 @@ skills:
         - It is aṃ.
         explanation:
           en: अं is aṃ. aṃ.
+    - slug: ls-sk-r-and-marks-1-7
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - review
+      payload:
+        prompt:
+          en: Review. Listen, then pick a letter you already know.
+          sa: null
+        audio_key: vowel_au
+        script_units:
+        - vowel-au
+        options:
+        - id: a
+          label: औ
+          label_iast: au
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard औ (au): au as in cow.'
     - slug: ex-conv-namah
       type: listen_choice
       xp: 10
@@ -1414,6 +1442,7 @@ skills:
       - conversation
       - script
       - listen
+      - slot-closer
       payload:
         prompt:
           en: Choose the short word of reverence you hear. It ends with a soft breath.
@@ -1456,7 +1485,7 @@ skills:
         glyph: अः
         iast: aḥ
         audio_key: syll_ah
-        script_units: &id013
+        script_units: &id012
         - vowel-a
         - mark-visarga
         introduce: true
@@ -1503,59 +1532,6 @@ skills:
         explanation:
           en: 'You heard अः (aḥ): aḥ.'
     - slug: ls-sk-r-and-marks-2-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: syll_ah
-        input: type
-        expected_script: either
-        script_units: *id013
-        accepted_answers:
-        - अः
-        accepted_iast:
-        - aḥ
-        hints:
-        - It is aḥ.
-        explanation:
-          en: अः is aḥ. aḥ.
-    - slug: ls-sk-r-and-marks-2-4
-      type: script_trace
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - trace
-      payload:
-        prompt:
-          en: Watch the strokes, then choose the shape you just followed.
-          sa: null
-        glyph: अः
-        iast: aḥ
-        mode: reveal_then_recognize
-        audio_key: syll_ah
-        script_units: *id013
-        options:
-        - id: a
-          label: अः
-          label_iast: aḥ
-        - id: b
-          label: अ
-          label_iast: a
-        - id: c
-          label: आ
-          label_iast: ā
-        correct_option_id: a
-        explanation:
-          en: That shape is अः (aḥ). aḥ.
-    - slug: ls-sk-r-and-marks-2-5
       type: script_recognize
       xp: 10
       difficulty: 1
@@ -1569,7 +1545,7 @@ skills:
         glyph: अँ
         iast: am̐
         audio_key: syll_acandra
-        script_units: &id014
+        script_units: &id013
         - vowel-a
         - mark-candrabindu
         introduce: true
@@ -1586,7 +1562,37 @@ skills:
         correct_option_id: a
         explanation:
           en: अँ (am̐) — am̐. अँ nasalizes the vowel itself.
-    - slug: ls-sk-r-and-marks-2-6
+    - slug: ls-sk-r-and-marks-2-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      - slot-practice
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: अः
+        iast: aḥ
+        mode: reveal_then_recognize
+        audio_key: syll_ah
+        script_units: *id012
+        options:
+        - id: a
+          label: अः
+          label_iast: aḥ
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is अः (aḥ). aḥ.
+    - slug: ls-sk-r-and-marks-2-5
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -1596,6 +1602,7 @@ skills:
       - listen_choice
       - minimal_pair
       - sounds_similar
+      - slot-contrast
       payload:
         prompt:
           en: These sounds are easy to mix up. Which one is am̐?
@@ -1619,7 +1626,7 @@ skills:
         correct_option_id: a
         explanation:
           en: अँ nasalizes the vowel itself.
-    - slug: ls-sk-r-and-marks-2-7
+    - slug: ls-sk-r-and-marks-2-6
       type: listen_type
       xp: 10
       difficulty: 1
@@ -1634,7 +1641,7 @@ skills:
         audio_key: syll_acandra
         input: type
         expected_script: either
-        script_units: *id014
+        script_units: *id013
         accepted_answers:
         - अँ
         accepted_iast:
@@ -1643,6 +1650,36 @@ skills:
         - It is am̐.
         explanation:
           en: अँ is am̐. am̐.
+    - slug: ls-sk-r-and-marks-2-7
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - review
+      payload:
+        prompt:
+          en: Review. Listen, then pick a letter you already know.
+          sa: null
+        audio_key: syll_am
+        script_units:
+        - vowel-a
+        - mark-anusvara
+        options:
+        - id: a
+          label: अं
+          label_iast: aṃ
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard अं (aṃ): aṃ.'
     - slug: ls-sk-r-and-marks-2-8
       type: match_pairs
       xp: 10
@@ -1650,6 +1687,7 @@ skills:
       tags:
       - script
       - match
+      - slot-closer
       payload:
         prompt:
           en: Match each letter to its sound.
@@ -1659,6 +1697,8 @@ skills:
         - mark-visarga
         - vowel-a
         - mark-candrabindu
+        - vowel-a
+        - mark-anusvara
         - vowel-a
         - vowel-aa
         pairs:
@@ -1670,6 +1710,10 @@ skills:
           left_iast: am̐
           right: am̐
           audio_key: syll_acandra
+        - left: अं
+          left_iast: aṃ
+          right: aṃ
+          audio_key: syll_am
         - left: अ
           left_iast: a
           right: a as in alone
@@ -1700,7 +1744,7 @@ skills:
         glyph: क्
         iast: k
         audio_key: syll_k_halant
-        script_units: &id015
+        script_units: &id014
         - cons-ka
         - mark-virama
         introduce: true
@@ -1747,59 +1791,6 @@ skills:
         explanation:
           en: 'You heard क् (k): k.'
     - slug: ls-sk-r-and-marks-3-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: syll_k_halant
-        input: type
-        expected_script: either
-        script_units: *id015
-        accepted_answers:
-        - क्
-        accepted_iast:
-        - k
-        hints:
-        - It is k.
-        explanation:
-          en: क् is k. k.
-    - slug: ls-sk-r-and-marks-3-4
-      type: script_trace
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - trace
-      payload:
-        prompt:
-          en: Watch the strokes, then choose the shape you just followed.
-          sa: null
-        glyph: क्
-        iast: k
-        mode: reveal_then_recognize
-        audio_key: syll_k_halant
-        script_units: *id015
-        options:
-        - id: a
-          label: क्
-          label_iast: k
-        - id: b
-          label: अ
-          label_iast: a
-        - id: c
-          label: आ
-          label_iast: ā
-        correct_option_id: a
-        explanation:
-          en: That shape is क् (k). k.
-    - slug: ls-sk-r-and-marks-3-5
       type: script_recognize
       xp: 10
       difficulty: 1
@@ -1813,7 +1804,7 @@ skills:
         glyph: ॠ
         iast: ṝ
         audio_key: vowel_rr
-        script_units: &id016
+        script_units: &id015
         - vowel-rr
         introduce: true
         options:
@@ -1829,7 +1820,37 @@ skills:
         correct_option_id: a
         explanation:
           en: ॠ (ṝ) — ṝ, the long form of ṛ. ॠ is rare. You only need to recognize it.
-    - slug: ls-sk-r-and-marks-3-6
+    - slug: ls-sk-r-and-marks-3-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      - slot-practice
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: क्
+        iast: k
+        mode: reveal_then_recognize
+        audio_key: syll_k_halant
+        script_units: *id014
+        options:
+        - id: a
+          label: क्
+          label_iast: k
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is क् (k). k.
+    - slug: ls-sk-r-and-marks-3-5
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -1839,6 +1860,7 @@ skills:
       - listen_choice
       - minimal_pair
       - sounds_similar
+      - slot-contrast
       payload:
         prompt:
           en: These sounds are easy to mix up. Which one is ṝ?
@@ -1861,7 +1883,7 @@ skills:
         correct_option_id: a
         explanation:
           en: ॠ is rare. You only need to recognize it.
-    - slug: ls-sk-r-and-marks-3-7
+    - slug: ls-sk-r-and-marks-3-6
       type: listen_type
       xp: 10
       difficulty: 1
@@ -1876,7 +1898,7 @@ skills:
         audio_key: vowel_rr
         input: type
         expected_script: either
-        script_units: *id016
+        script_units: *id015
         accepted_answers:
         - ॠ
         accepted_iast:
@@ -1885,6 +1907,36 @@ skills:
         - It is ṝ, the long form of ṛ.
         explanation:
           en: ॠ is ṝ. ṝ, the long form of ṛ.
+    - slug: ls-sk-r-and-marks-3-7
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - review
+      payload:
+        prompt:
+          en: Review. Listen, then pick a letter you already know.
+          sa: null
+        audio_key: syll_acandra
+        script_units:
+        - vowel-a
+        - mark-candrabindu
+        options:
+        - id: a
+          label: अँ
+          label_iast: am̐
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard अँ (am̐): am̐.'
     - slug: ls-sk-r-and-marks-3-8
       type: match_pairs
       xp: 10
@@ -1892,6 +1944,7 @@ skills:
       tags:
       - script
       - match
+      - slot-closer
       payload:
         prompt:
           en: Match each letter to its sound.
@@ -1900,6 +1953,8 @@ skills:
         - cons-ka
         - mark-virama
         - vowel-rr
+        - vowel-a
+        - mark-candrabindu
         - vowel-a
         - vowel-aa
         pairs:
@@ -1911,6 +1966,10 @@ skills:
           left_iast: ṝ
           right: ṝ, the long form of ṛ
           audio_key: vowel_rr
+        - left: अँ
+          left_iast: am̐
+          right: am̐
+          audio_key: syll_acandra
         - left: अ
           left_iast: a
           right: a as in alone
@@ -1941,7 +2000,7 @@ skills:
         glyph: ऌ
         iast: ḷ
         audio_key: vowel_l
-        script_units: &id017
+        script_units: &id016
         - vowel-l
         introduce: true
         options:
@@ -1986,36 +2045,13 @@ skills:
         explanation:
           en: 'You heard ऌ (ḷ): ḷ, a rare vowel like li.'
     - slug: ls-sk-r-and-marks-4-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: vowel_l
-        input: type
-        expected_script: either
-        script_units: *id017
-        accepted_answers:
-        - ऌ
-        accepted_iast:
-        - ḷ
-        hints:
-        - It is ḷ, a rare vowel like li.
-        explanation:
-          en: ऌ is ḷ. ḷ, a rare vowel like li.
-    - slug: ls-sk-r-and-marks-4-4
       type: script_trace
       xp: 10
       difficulty: 1
       tags:
       - script
       - trace
+      - slot-practice
       payload:
         prompt:
           en: Watch the strokes, then choose the shape you just followed.
@@ -2024,7 +2060,7 @@ skills:
         iast: ḷ
         mode: reveal_then_recognize
         audio_key: vowel_l
-        script_units: *id017
+        script_units: *id016
         options:
         - id: a
           label: ऌ
@@ -2038,7 +2074,7 @@ skills:
         correct_option_id: a
         explanation:
           en: That shape is ऌ (ḷ). ḷ, a rare vowel like li.
-    - slug: ls-sk-r-and-marks-4-5
+    - slug: ls-sk-r-and-marks-4-4
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -2046,17 +2082,18 @@ skills:
       - script
       - listen
       - listen_choice
+      - review
       payload:
         prompt:
-          en: Listen, then pick the letter.
+          en: Review. Listen, then pick a letter you already know.
           sa: null
-        audio_key: vowel_l
+        audio_key: vowel_rr
         script_units:
-        - vowel-l
+        - vowel-rr
         options:
         - id: a
-          label: ऌ
-          label_iast: ḷ
+          label: ॠ
+          label_iast: ṝ
         - id: b
           label: अ
           label_iast: a
@@ -2065,7 +2102,36 @@ skills:
           label_iast: ā
         correct_option_id: a
         explanation:
-          en: 'You heard ऌ (ḷ): ḷ, a rare vowel like li.'
+          en: 'You heard ॠ (ṝ): ṝ, the long form of ṛ.'
+    - slug: ls-sk-r-and-marks-4-5
+      type: script_recognize
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - review
+      payload:
+        prompt:
+          en: Review. What sound does क् make?
+          sa: क्
+        glyph: क्
+        iast: k
+        audio_key: syll_k_halant
+        script_units: *id014
+        introduce: false
+        options:
+        - id: a
+          label: k
+          label_iast: k
+        - id: b
+          label: a
+          label_iast: a
+        - id: c
+          label: ā
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: क् (k) — k. क् is क with the short a taken away.
     - slug: ls-sk-r-and-marks-4-6
       type: match_pairs
       xp: 10
@@ -2073,20 +2139,31 @@ skills:
       tags:
       - script
       - match
+      - slot-closer
       payload:
         prompt:
           en: Match each letter to its sound.
           sa: null
         script_units:
         - vowel-l
+        - cons-ka
+        - mark-virama
+        - vowel-rr
         - vowel-a
         - vowel-aa
-        - vowel-a
         pairs:
         - left: ऌ
           left_iast: ḷ
           right: ḷ, a rare vowel like li
           audio_key: vowel_l
+        - left: क्
+          left_iast: k
+          right: k
+          audio_key: syll_k_halant
+        - left: ॠ
+          left_iast: ṝ
+          right: ṝ, the long form of ṛ
+          audio_key: vowel_rr
         - left: अ
           left_iast: a
           right: a as in alone
@@ -2095,64 +2172,8 @@ skills:
           left_iast: ā
           right: ā as in father
           audio_key: vowel_aa
-        - left: अ
-          left_iast: a
-          right: a as in alone
-          audio_key: vowel_a
         explanation:
           en: Say each one aloud as you match it. The short line under a new letter is its sound.
-    - slug: ls-sk-r-and-marks-4-7
-      type: script_recognize
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      payload:
-        prompt:
-          en: What sound does ऌ make?
-          sa: ऌ
-        glyph: ऌ
-        iast: ḷ
-        audio_key: vowel_l
-        script_units: *id017
-        introduce: false
-        options:
-        - id: a
-          label: ḷ
-          label_iast: ḷ
-        - id: b
-          label: ku
-          label_iast: ku
-        - id: c
-          label: kī
-          label_iast: kī
-        correct_option_id: a
-        explanation:
-          en: ऌ (ḷ) — ḷ, a rare vowel like li. ऌ is rare. Recognize it; it does not block reading practice.
-    - slug: ls-sk-r-and-marks-4-8
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: vowel_l
-        input: type
-        expected_script: either
-        script_units: *id017
-        accepted_answers:
-        - ऌ
-        accepted_iast:
-        - ḷ
-        hints:
-        - It is ḷ, a rare vowel like li.
-        explanation:
-          en: ऌ is ḷ. ḷ, a rare vowel like li.
 - slug: sk-matra-preview
   title: A first look at vowel signs
   sort_order: 4
@@ -2181,7 +2202,7 @@ skills:
         glyph: का
         iast: kā
         audio_key: syll_kaa
-        script_units: &id018
+        script_units:
         - cons-ka
         - matra-aa
         introduce: true
@@ -2228,29 +2249,36 @@ skills:
         explanation:
           en: 'You heard का (kā): kā.'
     - slug: ls-sk-matra-preview-1-3
-      type: listen_type
+      type: script_recognize
       xp: 10
       difficulty: 1
       tags:
       - script
-      - listen
-      - listen_type
+      - introduce
       payload:
         prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: syll_kaa
-        input: type
-        expected_script: either
-        script_units: *id018
-        accepted_answers:
-        - का
-        accepted_iast:
-        - kā
-        hints:
-        - It is kā.
+          en: What sound does कि make?
+          sa: कि
+        glyph: कि
+        iast: ki
+        audio_key: syll_ki
+        script_units: &id017
+        - cons-ka
+        - matra-i
+        introduce: true
+        options:
+        - id: a
+          label: ki
+          label_iast: ki
+        - id: b
+          label: a
+          label_iast: a
+        - id: c
+          label: ā
+          label_iast: ā
+        correct_option_id: a
         explanation:
-          en: का is kā. kā.
+          en: 'कि (ki) — ki. कि uses ि. The sign is written before क, but you say it after: ki.'
     - slug: ex-find-aa
       type: multiple_choice
       xp: 10
@@ -2258,6 +2286,7 @@ skills:
       tags:
       - script
       - find-letter
+      - slot-practice
       payload:
         prompt:
           en: This name is राम (rāma). The long ā you know is the sign ा in the middle. Which vowel sound
@@ -2282,37 +2311,6 @@ skills:
         explanation:
           en: राम holds the long ā you practiced, written with ा. This is a preview, not a reading test.
     - slug: ls-sk-matra-preview-1-5
-      type: script_recognize
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - introduce
-      payload:
-        prompt:
-          en: What sound does कि make?
-          sa: कि
-        glyph: कि
-        iast: ki
-        audio_key: syll_ki
-        script_units: &id019
-        - cons-ka
-        - matra-i
-        introduce: true
-        options:
-        - id: a
-          label: ki
-          label_iast: ki
-        - id: b
-          label: a
-          label_iast: a
-        - id: c
-          label: ā
-          label_iast: ā
-        correct_option_id: a
-        explanation:
-          en: 'कि (ki) — ki. कि uses ि. The sign is written before क, but you say it after: ki.'
-    - slug: ls-sk-matra-preview-1-6
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -2322,6 +2320,7 @@ skills:
       - listen_choice
       - minimal_pair
       - sounds_similar
+      - slot-contrast
       payload:
         prompt:
           en: These sounds are easy to mix up. Which one is ki?
@@ -2345,7 +2344,7 @@ skills:
         correct_option_id: a
         explanation:
           en: 'कि uses ि. The sign is written before क, but you say it after: ki.'
-    - slug: ls-sk-matra-preview-1-7
+    - slug: ls-sk-matra-preview-1-6
       type: listen_type
       xp: 10
       difficulty: 1
@@ -2360,7 +2359,7 @@ skills:
         audio_key: syll_ki
         input: type
         expected_script: either
-        script_units: *id019
+        script_units: *id017
         accepted_answers:
         - कि
         accepted_iast:
@@ -2369,6 +2368,35 @@ skills:
         - It is ki.
         explanation:
           en: कि is ki. ki.
+    - slug: ls-sk-matra-preview-1-7
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - review
+      payload:
+        prompt:
+          en: Review. Listen, then pick a letter you already know.
+          sa: null
+        audio_key: vowel_l
+        script_units:
+        - vowel-l
+        options:
+        - id: a
+          label: ऌ
+          label_iast: ḷ
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard ऌ (ḷ): ḷ, a rare vowel like li.'
     - slug: ls-sk-matra-preview-1-8
       type: match_pairs
       xp: 10
@@ -2376,6 +2404,7 @@ skills:
       tags:
       - script
       - match
+      - slot-closer
       payload:
         prompt:
           en: Match each letter to its sound.
@@ -2385,6 +2414,7 @@ skills:
         - matra-aa
         - cons-ka
         - matra-i
+        - vowel-l
         - vowel-a
         - vowel-aa
         pairs:
@@ -2396,6 +2426,10 @@ skills:
           left_iast: ki
           right: ki
           audio_key: syll_ki
+        - left: ऌ
+          left_iast: ḷ
+          right: ḷ, a rare vowel like li
+          audio_key: vowel_l
         - left: अ
           left_iast: a
           right: a as in alone
@@ -2426,7 +2460,7 @@ skills:
         glyph: की
         iast: kī
         audio_key: syll_kii
-        script_units: &id020
+        script_units: &id018
         - cons-ka
         - matra-ii
         introduce: true
@@ -2473,59 +2507,6 @@ skills:
         explanation:
           en: 'You heard की (kī): kī.'
     - slug: ls-sk-matra-preview-2-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: syll_kii
-        input: type
-        expected_script: either
-        script_units: *id020
-        accepted_answers:
-        - की
-        accepted_iast:
-        - kī
-        hints:
-        - It is kī.
-        explanation:
-          en: की is kī. kī.
-    - slug: ls-sk-matra-preview-2-4
-      type: script_trace
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - trace
-      payload:
-        prompt:
-          en: Watch the strokes, then choose the shape you just followed.
-          sa: null
-        glyph: की
-        iast: kī
-        mode: reveal_then_recognize
-        audio_key: syll_kii
-        script_units: *id020
-        options:
-        - id: a
-          label: की
-          label_iast: kī
-        - id: b
-          label: अ
-          label_iast: a
-        - id: c
-          label: आ
-          label_iast: ā
-        correct_option_id: a
-        explanation:
-          en: That shape is की (kī). kī.
-    - slug: ls-sk-matra-preview-2-5
       type: script_recognize
       xp: 10
       difficulty: 1
@@ -2539,7 +2520,7 @@ skills:
         glyph: कु
         iast: ku
         audio_key: syll_ku
-        script_units: &id021
+        script_units: &id019
         - cons-ka
         - matra-u
         introduce: true
@@ -2556,7 +2537,37 @@ skills:
         correct_option_id: a
         explanation:
           en: कु (ku) — ku. कु writes short u under the consonant.
-    - slug: ls-sk-matra-preview-2-6
+    - slug: ls-sk-matra-preview-2-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      - slot-practice
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: की
+        iast: kī
+        mode: reveal_then_recognize
+        audio_key: syll_kii
+        script_units: *id018
+        options:
+        - id: a
+          label: की
+          label_iast: kī
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is की (kī). kī.
+    - slug: ls-sk-matra-preview-2-5
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -2566,6 +2577,7 @@ skills:
       - listen_choice
       - minimal_pair
       - sounds_similar
+      - slot-contrast
       payload:
         prompt:
           en: These sounds are easy to mix up. Which one is ku?
@@ -2589,7 +2601,7 @@ skills:
         correct_option_id: a
         explanation:
           en: कु writes short u under the consonant.
-    - slug: ls-sk-matra-preview-2-7
+    - slug: ls-sk-matra-preview-2-6
       type: listen_type
       xp: 10
       difficulty: 1
@@ -2604,7 +2616,7 @@ skills:
         audio_key: syll_ku
         input: type
         expected_script: either
-        script_units: *id021
+        script_units: *id019
         accepted_answers:
         - कु
         accepted_iast:
@@ -2613,6 +2625,36 @@ skills:
         - It is ku.
         explanation:
           en: कु is ku. ku.
+    - slug: ls-sk-matra-preview-2-7
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - review
+      payload:
+        prompt:
+          en: Review. Listen, then pick a letter you already know.
+          sa: null
+        audio_key: syll_ki
+        script_units:
+        - cons-ka
+        - matra-i
+        options:
+        - id: a
+          label: कि
+          label_iast: ki
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: 'You heard कि (ki): ki.'
     - slug: ls-sk-matra-preview-2-8
       type: match_pairs
       xp: 10
@@ -2620,6 +2662,7 @@ skills:
       tags:
       - script
       - match
+      - slot-closer
       payload:
         prompt:
           en: Match each letter to its sound.
@@ -2629,6 +2672,8 @@ skills:
         - matra-ii
         - cons-ka
         - matra-u
+        - cons-ka
+        - matra-i
         - vowel-a
         - vowel-aa
         pairs:
@@ -2640,6 +2685,10 @@ skills:
           left_iast: ku
           right: ku
           audio_key: syll_ku
+        - left: कि
+          left_iast: ki
+          right: ki
+          audio_key: syll_ki
         - left: अ
           left_iast: a
           right: a as in alone
@@ -2678,18 +2727,18 @@ skills:
         glyph: अ
         iast: a
         audio_key: vowel_a
-        script_units: *id001
+        script_units: *id020
         introduce: true
         options:
         - id: a
           label: a
           label_iast: a
         - id: b
-          label: ā
-          label_iast: ā
-        - id: c
           label: i
           label_iast: i
+        - id: c
+          label: ī
+          label_iast: ī
         correct_option_id: a
         explanation:
           en: अ (a) — a as in alone. अ is short and relaxed. आ is the same sound held longer, as in father.
@@ -2713,68 +2762,15 @@ skills:
           label: अ
           label_iast: a
         - id: b
-          label: आ
-          label_iast: ā
-        - id: c
           label: इ
           label_iast: i
+        - id: c
+          label: ई
+          label_iast: ī
         correct_option_id: a
         explanation:
           en: 'You heard अ (a): a as in alone.'
     - slug: ls-sk-vowels-checkpoint-1-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: vowel_a
-        input: type
-        expected_script: either
-        script_units: *id001
-        accepted_answers:
-        - अ
-        accepted_iast:
-        - a
-        hints:
-        - It is a as in alone.
-        explanation:
-          en: अ is a. a as in alone.
-    - slug: ls-sk-vowels-checkpoint-1-4
-      type: script_trace
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - trace
-      payload:
-        prompt:
-          en: Watch the strokes, then choose the shape you just followed.
-          sa: null
-        glyph: अ
-        iast: a
-        mode: reveal_then_recognize
-        audio_key: vowel_a
-        script_units: *id001
-        options:
-        - id: a
-          label: अ
-          label_iast: a
-        - id: b
-          label: आ
-          label_iast: ā
-        - id: c
-          label: इ
-          label_iast: i
-        correct_option_id: a
-        explanation:
-          en: That shape is अ (a). a as in alone.
-    - slug: ls-sk-vowels-checkpoint-1-5
       type: script_recognize
       xp: 10
       difficulty: 1
@@ -2788,22 +2784,52 @@ skills:
         glyph: आ
         iast: ā
         audio_key: vowel_aa
-        script_units: *id002
+        script_units: *id001
         introduce: true
         options:
         - id: a
           label: ā
           label_iast: ā
         - id: b
-          label: a
-          label_iast: a
-        - id: c
           label: i
           label_iast: i
+        - id: c
+          label: ī
+          label_iast: ī
         correct_option_id: a
         explanation:
           en: आ (ā) — ā as in father. आ is long. Do not shorten it to the quick अ of alone.
-    - slug: ls-sk-vowels-checkpoint-1-6
+    - slug: ls-sk-vowels-checkpoint-1-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      - slot-practice
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: अ
+        iast: a
+        mode: reveal_then_recognize
+        audio_key: vowel_a
+        script_units: *id020
+        options:
+        - id: a
+          label: अ
+          label_iast: a
+        - id: b
+          label: इ
+          label_iast: i
+        - id: c
+          label: ई
+          label_iast: ī
+        correct_option_id: a
+        explanation:
+          en: That shape is अ (a). a as in alone.
+    - slug: ls-sk-vowels-checkpoint-1-5
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -2813,6 +2839,7 @@ skills:
       - listen_choice
       - minimal_pair
       - sounds_similar
+      - slot-contrast
       payload:
         prompt:
           en: These sounds are easy to mix up. Which one is ā?
@@ -2829,12 +2856,12 @@ skills:
           label: अ
           label_iast: a
         - id: c
-          label: अ
-          label_iast: a
+          label: इ
+          label_iast: i
         correct_option_id: a
         explanation:
           en: आ is long. Do not shorten it to the quick अ of alone.
-    - slug: ls-sk-vowels-checkpoint-1-7
+    - slug: ls-sk-vowels-checkpoint-1-6
       type: listen_type
       xp: 10
       difficulty: 1
@@ -2849,7 +2876,7 @@ skills:
         audio_key: vowel_aa
         input: type
         expected_script: either
-        script_units: *id002
+        script_units: *id001
         accepted_answers:
         - आ
         accepted_iast:
@@ -2858,6 +2885,36 @@ skills:
         - It is ā as in father.
         explanation:
           en: आ is ā. ā as in father.
+    - slug: ls-sk-vowels-checkpoint-1-7
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - review
+      payload:
+        prompt:
+          en: Review. Listen, then pick a letter you already know.
+          sa: null
+        audio_key: syll_ku
+        script_units:
+        - cons-ka
+        - matra-u
+        options:
+        - id: a
+          label: कु
+          label_iast: ku
+        - id: b
+          label: इ
+          label_iast: i
+        - id: c
+          label: ई
+          label_iast: ī
+        correct_option_id: a
+        explanation:
+          en: 'You heard कु (ku): ku.'
     - slug: ex-conv-namaste
       type: listen_choice
       xp: 10
@@ -2866,6 +2923,7 @@ skills:
       - conversation
       - script
       - listen
+      - slot-closer
       payload:
         prompt:
           en: Rāma greets Sītā. Choose his greeting.
@@ -2910,7 +2968,7 @@ skills:
         glyph: उ
         iast: u
         audio_key: vowel_u
-        script_units: *id005
+        script_units: *id004
         introduce: true
         options:
         - id: a
@@ -2954,59 +3012,6 @@ skills:
         explanation:
           en: 'You heard उ (u): u as in put.'
     - slug: ls-sk-vowels-checkpoint-2-3
-      type: listen_type
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - listen
-      - listen_type
-      payload:
-        prompt:
-          en: Listen and type the letter. Devanagari or IAST both count.
-          sa: null
-        audio_key: vowel_u
-        input: type
-        expected_script: either
-        script_units: *id005
-        accepted_answers:
-        - उ
-        accepted_iast:
-        - u
-        hints:
-        - It is u as in put.
-        explanation:
-          en: उ is u. u as in put.
-    - slug: ls-sk-vowels-checkpoint-2-4
-      type: script_trace
-      xp: 10
-      difficulty: 1
-      tags:
-      - script
-      - trace
-      payload:
-        prompt:
-          en: Watch the strokes, then choose the shape you just followed.
-          sa: null
-        glyph: उ
-        iast: u
-        mode: reveal_then_recognize
-        audio_key: vowel_u
-        script_units: *id005
-        options:
-        - id: a
-          label: उ
-          label_iast: u
-        - id: b
-          label: अ
-          label_iast: a
-        - id: c
-          label: आ
-          label_iast: ā
-        correct_option_id: a
-        explanation:
-          en: That shape is उ (u). u as in put.
-    - slug: ls-sk-vowels-checkpoint-2-5
       type: script_recognize
       xp: 10
       difficulty: 1
@@ -3020,7 +3025,7 @@ skills:
         glyph: ए
         iast: e
         audio_key: vowel_e
-        script_units: *id007
+        script_units: *id006
         introduce: true
         options:
         - id: a
@@ -3035,7 +3040,37 @@ skills:
         correct_option_id: a
         explanation:
           en: ए (e) — e as in they. ए is a long e. ऐ glides, like the vowel in aisle.
-    - slug: ls-sk-vowels-checkpoint-2-6
+    - slug: ls-sk-vowels-checkpoint-2-4
+      type: script_trace
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - trace
+      - slot-practice
+      payload:
+        prompt:
+          en: Watch the strokes, then choose the shape you just followed.
+          sa: null
+        glyph: उ
+        iast: u
+        mode: reveal_then_recognize
+        audio_key: vowel_u
+        script_units: *id004
+        options:
+        - id: a
+          label: उ
+          label_iast: u
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: आ
+          label_iast: ā
+        correct_option_id: a
+        explanation:
+          en: That shape is उ (u). u as in put.
+    - slug: ls-sk-vowels-checkpoint-2-5
       type: listen_choice
       xp: 10
       difficulty: 1
@@ -3045,6 +3080,7 @@ skills:
       - listen_choice
       - minimal_pair
       - sounds_similar
+      - slot-contrast
       payload:
         prompt:
           en: These sounds are easy to mix up. Which one is e?
@@ -3066,7 +3102,7 @@ skills:
         correct_option_id: a
         explanation:
           en: ए is a long e. ऐ glides, like the vowel in aisle.
-    - slug: ls-sk-vowels-checkpoint-2-7
+    - slug: ls-sk-vowels-checkpoint-2-6
       type: listen_type
       xp: 10
       difficulty: 1
@@ -3081,7 +3117,7 @@ skills:
         audio_key: vowel_e
         input: type
         expected_script: either
-        script_units: *id007
+        script_units: *id006
         accepted_answers:
         - ए
         accepted_iast:
@@ -3090,6 +3126,35 @@ skills:
         - It is e as in they.
         explanation:
           en: ए is e. e as in they.
+    - slug: ls-sk-vowels-checkpoint-2-7
+      type: listen_choice
+      xp: 10
+      difficulty: 1
+      tags:
+      - script
+      - listen
+      - listen_choice
+      - review
+      payload:
+        prompt:
+          en: Review. Listen, then pick a letter you already know.
+          sa: null
+        audio_key: vowel_aa
+        script_units:
+        - vowel-aa
+        options:
+        - id: a
+          label: आ
+          label_iast: ā
+        - id: b
+          label: अ
+          label_iast: a
+        - id: c
+          label: इ
+          label_iast: i
+        correct_option_id: a
+        explanation:
+          en: 'You heard आ (ā): ā as in father.'
     - slug: ls-sk-vowels-checkpoint-2-8
       type: match_pairs
       xp: 10
@@ -3097,6 +3162,7 @@ skills:
       tags:
       - script
       - match
+      - slot-closer
       payload:
         prompt:
           en: Match each letter to its sound.
@@ -3104,8 +3170,8 @@ skills:
         script_units:
         - vowel-u
         - vowel-e
-        - vowel-a
         - vowel-aa
+        - vowel-a
         pairs:
         - left: उ
           left_iast: u
@@ -3115,13 +3181,13 @@ skills:
           left_iast: e
           right: e as in they
           audio_key: vowel_e
-        - left: अ
-          left_iast: a
-          right: a as in alone
-          audio_key: vowel_a
         - left: आ
           left_iast: ā
           right: ā as in father
           audio_key: vowel_aa
+        - left: अ
+          left_iast: a
+          right: a as in alone
+          audio_key: vowel_a
         explanation:
           en: Say each one aloud as you match it. The short line under a new letter is its sound.

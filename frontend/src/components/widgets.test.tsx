@@ -114,6 +114,94 @@ describe("lesson player", () => {
     expect(screen.getByText(/short a/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Continue" }));
     expect(screen.getByRole("button", { name: "Check" })).toBeDisabled();
+    expect(screen.getByText("Let's try this one again")).toBeInTheDocument();
+  });
+
+  it("labels a review exercise and hides the pronunciation guide on listen tasks", () => {
+    const listen: Stem = {
+      id: "listen-1",
+      type: "listen_choice",
+      xp: 10,
+      tags: ["listen", "review"],
+      guides: [{ slug: "vowel-a", glyph: "अ", iast: "a", kind: "vowel", seen_count: 0 }],
+      payload: {
+        prompt: { en: "Review. Listen, then pick a letter you already know." },
+        audio_key: "vowel_a",
+        options: [
+          { id: "a", label: "अ" },
+          { id: "b", label: "आ" },
+        ],
+      },
+    };
+    render(
+      <LessonPlayer
+        exercises={[listen]}
+        heartMode="infinite"
+        mastered={new Set()}
+        alwaysShow={false}
+        autoplay={false}
+        onGrade={async () => ({
+          correct: true,
+          xp_awarded: 10,
+          hearts_remaining: 5,
+          hearts_infinite: true,
+          correct_answer_presentation: "अ",
+          explanation: "",
+          session_status: "active",
+          retry: false,
+          newly_mastered: [],
+        })}
+        onFinish={() => undefined}
+        onQuit={() => undefined}
+      />,
+    );
+    expect(screen.getByText("Review")).toBeInTheDocument();
+    expect(screen.queryByLabelText(/Pronunciation of/)).not.toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: /^Play / })).toHaveLength(1);
+  });
+
+  it("shows one Play button and the guide only when a letter is introduced", () => {
+    const intro: Stem = {
+      id: "intro-1",
+      type: "script_recognize",
+      xp: 10,
+      tags: ["introduce"],
+      guides: [{ slug: "vowel-a", glyph: "अ", iast: "a", kind: "vowel", approx_en: "a as in alone", seen_count: 0 }],
+      payload: {
+        prompt: { en: "What sound does अ make?", sa: "अ" },
+        glyph: "अ",
+        introduce: true,
+        audio_key: "vowel_a",
+        options: [
+          { id: "a", label: "a" },
+          { id: "b", label: "ā" },
+        ],
+      },
+    };
+    render(
+      <LessonPlayer
+        exercises={[intro]}
+        heartMode="infinite"
+        mastered={new Set()}
+        alwaysShow={false}
+        autoplay={false}
+        onGrade={async () => ({
+          correct: true,
+          xp_awarded: 10,
+          hearts_remaining: 5,
+          hearts_infinite: true,
+          correct_answer_presentation: "a",
+          explanation: "",
+          session_status: "active",
+          retry: false,
+          newly_mastered: [],
+        })}
+        onFinish={() => undefined}
+        onQuit={() => undefined}
+      />,
+    );
+    expect(screen.getByLabelText("Pronunciation of अ")).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: /^Play / })).toHaveLength(1);
   });
 });
 

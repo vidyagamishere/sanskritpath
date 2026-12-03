@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AudioControls } from "@/components/AudioControls";
 import { DevanagariText } from "@/components/DevanagariText";
 import { AksharaKeyboard, ChoiceGrid, MatchBoard, TraceOrReveal, WordBank, answerFrom, hasAnswer } from "@/components/Exercises";
 import { PronunciationGuide } from "@/components/PronunciationGuide";
-import { playSpeech } from "@/lib/audio";
+import { playSpeech, stopSpeech } from "@/lib/audio";
 import { speechFor } from "@/lib/speech";
 import { queueAfterAnswer } from "@/lib/mastery";
 import type { GradeResponse, Stem } from "@/lib/types";
@@ -37,16 +37,32 @@ export function LessonPlayer({
   const [grade, setGrade] = useState<GradeResponse | null>(null);
   const [confirmQuit, setConfirmQuit] = useState(false);
   const [hearts, setHearts] = useState<number | null>(null);
+  const retried = useRef(new Set<string>());
+  const lastAutoplayKey = useRef<string | null>(null);
   const exercise = exercises.find((item) => item.id === order[index]);
+  const isRetry = Boolean(exercise && retried.current.has(exercise.id));
+  const isReview = Boolean(exercise && (exercise.tags || []).includes("review"));
+  const showGuide = Boolean(exercise?.payload.introduce && exercise.guides?.[0]);
 
   useEffect(() => {
-    if (!exercise || !autoplay || grade) return;
+    if (!exercise || !autoplay) return;
     const listen = exercise.type.startsWith("listen");
-    const unseen = (exercise.guides || []).every((guide) => !guide.seen_count);
-    if (listen || (exercise.payload.introduce && unseen)) {
-      void playSpeech(speechFor(exercise));
-    }
-  }, [exercise, autoplay, grade]);
+    const introduce = Boolean(exercise.payload.introduce);
+    if (!listen && !introduce) return;
+    const speech = speechFor(exercise);
+    const key = speech.audioKey || speech.url || speech.text || "";
+    // Don't auto-play the same clip twice in a row (introduce, then listen).
+    if (listen && key && lastAutoplayKey.current === key) return;
+    let cancelled = false;
+    void playSpeech(speech).then(() => {
+      if (!cancelled && key) lastAutoplayKey.current = key;
+    });
+    return () => {
+      cancelled = true;
+      stopSpeech();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- replay only when the exercise id changes
+  }, [exercise?.id, autoplay]);
 
   if (!exercise) {
     return (
@@ -79,19 +95,28 @@ export function LessonPlayer({
         </div>
         <span>{heartMode === "infinite" ? "Unlimited hearts" : `Hearts ${hearts ?? ""}`}</span>
       </header>
+      {(isRetry || isReview) && (
+        <p className="mb-2 text-sm font-semibold text-pine" role="status">
+          {isRetry ? "Let's try this one again" : "Review"}
+        </p>
+      )}
       <p lang="en" className="text-lg">{exercise.payload.prompt?.en}</p>
       {listening && (speech.audioKey || speech.url || speech.text) && (
         <div className="my-3 flex justify-center">
           <AudioControls text={speech.text} url={speech.url} audioKey={speech.audioKey} label="the Sanskrit audio" />
         </div>
       )}
-      {spoken && !listening && (
+      {spoken && !listening && !showGuide && exercise.type !== "script_trace" && (
         <div className="my-3">
-          <AudioControls text={spoken} url={speech.url} audioKey={speech.audioKey} />
-          <div className="mt-2"><DevanagariText text={spoken} mastered={mastered} alwaysShow={alwaysShow} /></div>
+          <DevanagariText text={spoken} mastered={mastered} alwaysShow={alwaysShow} />
         </div>
       )}
-      {exercise.guides?.[0] && <PronunciationGuide guide={exercise.guides[0]} />}
+      {spoken && !listening && !showGuide && exercise.type === "script_trace" && (
+        <div className="my-3 flex justify-center">
+          <AudioControls text={spoken} url={speech.url} audioKey={speech.audioKey} />
+        </div>
+      )}
+      {showGuide && <PronunciationGuide guide={exercise.guides![0]} />}
       <div className="my-4 flex-1">
         {exercise.payload.glyph && exercise.type === "script_trace" && <TraceOrReveal glyph={exercise.payload.glyph} iast={exercise.payload.iast} />}
         {exercise.payload.options && <ChoiceGrid options={exercise.payload.options} value={optionId} onChange={setOptionId} />}
@@ -133,6 +158,7 @@ export function LessonPlayer({
             onFinish();
             return;
           }
+          if (!grade.correct) retried.current.add(exercise.id);
           const next = queueAfterAnswer(order, index, grade.correct);
           setOrder(next.queue);
           setIndex(next.index);

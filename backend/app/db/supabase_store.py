@@ -445,6 +445,9 @@ class SupabaseStore:
         self.sb.table("exercises").upsert(_in(row), on_conflict="lesson_id,slug").execute()
         return self._one("exercises", lesson_id=row["lesson_id"], slug=row["slug"])
 
+    def update_exercise_sort_order(self, exercise_id: str, sort_order: int) -> None:
+        self.sb.table("exercises").update({"sort_order": sort_order}).eq("id", exercise_id).execute()
+
     def upsert_lexeme(self, row: dict) -> dict:
         self.sb.table("lexemes").upsert(_in(row), on_conflict="language_code,slug").execute()
         return self.lexeme_by_slug(row["language_code"], row["slug"])
