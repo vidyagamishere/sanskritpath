@@ -481,11 +481,28 @@ class MemoryStore:
         )
 
     def upsert_exercise(self, row: dict) -> dict:
+        for existing in self.exercises.values():
+            if (
+                existing.get("lesson_id") == row["lesson_id"]
+                and int(existing.get("sort_order") or 0) == int(row.get("sort_order") or 0)
+                and existing.get("slug") != row["slug"]
+            ):
+                raise AppError(
+                    "Exercise sort_order already used in this lesson",
+                    "conflict",
+                    409,
+                )
         return self._upsert(
             self.exercises,
             row,
             lambda item: item["lesson_id"] == row["lesson_id"] and item["slug"] == row["slug"],
         )
+
+    def update_exercise_sort_order(self, exercise_id: str, sort_order: int) -> None:
+        row = self.exercises.get(exercise_id)
+        if not row:
+            raise AppError("Exercise not found", "not_found", 404)
+        row["sort_order"] = sort_order
 
     def upsert_lexeme(self, row: dict) -> dict:
         return self._upsert(
