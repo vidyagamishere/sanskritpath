@@ -49,6 +49,70 @@ describe("practice widgets", () => {
     expect(seen.at(-1)).toEqual([{ left_id: "l", right_id: "r" }]);
   });
 
+  describe("match board", () => {
+    const left = [
+      { id: "l1", text: "अ" },
+      { id: "l2", text: "आ" },
+    ];
+    const right = [
+      { id: "r1", text: "a as in alone" },
+      { id: "r2", text: "ā as in father" },
+    ];
+
+    it("shows which tile is picked and which tiles are paired, and tells the learner what to do next", async () => {
+      const user = userEvent.setup();
+      render(<MatchBoard left={left} right={right} onChange={() => undefined} />);
+      expect(screen.getByText(/Tap a letter, then tap its sound/)).toBeInTheDocument();
+      await user.click(screen.getByRole("button", { name: "अ" }));
+      expect(screen.getByRole("button", { name: "अ" })).toHaveAttribute("aria-pressed", "true");
+      expect(screen.getByText(/Now tap the sound/)).toBeInTheDocument();
+      await user.click(screen.getByRole("button", { name: "a as in alone" }));
+      expect(screen.getByRole("button", { name: "अ" })).toHaveAttribute("aria-pressed", "true");
+      expect(screen.getByRole("button", { name: "a as in alone" })).toHaveAttribute("aria-pressed", "true");
+      expect(screen.getByRole("button", { name: "आ" })).toHaveAttribute("aria-pressed", "false");
+      // Paired tiles stay clickable (that is how a pair is undone) and carry a number.
+      expect(screen.getByRole("button", { name: "अ" })).toBeEnabled();
+      expect(screen.getAllByText("1")).toHaveLength(2);
+    });
+
+    it("lets the learner start from the sound side", async () => {
+      const user = userEvent.setup();
+      const seen: { left_id: string; right_id: string }[][] = [];
+      render(<MatchBoard left={left} right={right} onChange={(next) => seen.push(next)} />);
+      await user.click(screen.getByRole("button", { name: "ā as in father" }));
+      expect(screen.getByText(/Now tap the letter/)).toBeInTheDocument();
+      await user.click(screen.getByRole("button", { name: "आ" }));
+      expect(seen.at(-1)).toEqual([{ left_id: "l2", right_id: "r2" }]);
+    });
+
+    it("changes the pick when another letter is tapped, and undoes a pair when a paired tile is tapped", async () => {
+      const user = userEvent.setup();
+      const seen: { left_id: string; right_id: string }[][] = [];
+      render(<MatchBoard left={left} right={right} onChange={(next) => seen.push(next)} />);
+      await user.click(screen.getByRole("button", { name: "अ" }));
+      await user.click(screen.getByRole("button", { name: "आ" }));
+      expect(screen.getByRole("button", { name: "अ" })).toHaveAttribute("aria-pressed", "false");
+      await user.click(screen.getByRole("button", { name: "ā as in father" }));
+      expect(seen.at(-1)).toEqual([{ left_id: "l2", right_id: "r2" }]);
+      await user.click(screen.getByRole("button", { name: "आ" }));
+      expect(seen.at(-1)).toEqual([]);
+      expect(screen.getByRole("button", { name: "ā as in father" })).toHaveAttribute("aria-pressed", "false");
+      // Both tiles are free again, so the learner can pair them differently.
+      await user.click(screen.getByRole("button", { name: "आ" }));
+      await user.click(screen.getByRole("button", { name: "a as in alone" }));
+      expect(seen.at(-1)).toEqual([{ left_id: "l2", right_id: "r1" }]);
+    });
+
+    it("ignores taps once locked", async () => {
+      const user = userEvent.setup();
+      const seen: unknown[] = [];
+      render(<MatchBoard left={left} right={right} onChange={(next) => seen.push(next)} locked />);
+      expect(screen.getByRole("button", { name: "अ" })).toBeDisabled();
+      await user.click(screen.getByRole("button", { name: "अ" }));
+      expect(seen).toEqual([]);
+    });
+  });
+
   it("emits vowels, ka, a mātrā, and virāma", async () => {
     const user = userEvent.setup();
     const keys: string[] = [];
@@ -115,6 +179,85 @@ describe("lesson player", () => {
     await user.click(screen.getByRole("button", { name: "Continue" }));
     expect(screen.getByRole("button", { name: "Check" })).toBeDisabled();
     expect(screen.getByText("Let's try this one again")).toBeInTheDocument();
+  });
+
+  it("gives a fresh match board when a missed match question comes back", async () => {
+    const user = userEvent.setup();
+    const match: Stem = {
+      id: "match-1",
+      type: "match_pairs",
+      xp: 10,
+      tags: ["match"],
+      guides: [],
+      payload: {
+        prompt: { en: "Match each letter to its sound." },
+        left: [
+          { id: "l1", text: "अ" },
+          { id: "l2", text: "आ" },
+        ],
+        right: [
+          { id: "r1", text: "a as in alone" },
+          { id: "r2", text: "ā as in father" },
+        ],
+      },
+    };
+    const submitted: unknown[] = [];
+    let finished = false;
+    render(
+      <LessonPlayer
+        exercises={[match]}
+        heartMode="infinite"
+        mastered={new Set()}
+        alwaysShow={false}
+        autoplay={false}
+        onGrade={async (_exercise, answer) => {
+          submitted.push(answer);
+          const correct = submitted.length > 1;
+          return {
+            correct,
+            xp_awarded: correct ? 10 : 0,
+            hearts_remaining: 5,
+            hearts_infinite: true,
+            correct_answer_presentation: "अ — a as in alone · आ — ā as in father",
+            explanation: "",
+            session_status: "active",
+            retry: !correct,
+            newly_mastered: [],
+          };
+        }}
+        onFinish={() => {
+          finished = true;
+        }}
+        onQuit={() => undefined}
+      />,
+    );
+    async function pair(letter: string, sound: string) {
+      await user.click(screen.getByRole("button", { name: letter }));
+      await user.click(screen.getByRole("button", { name: sound }));
+    }
+    expect(screen.getByRole("button", { name: "Check" })).toBeDisabled();
+    // First try: deliberately crossed.
+    await pair("अ", "ā as in father");
+    await pair("आ", "a as in alone");
+    await user.click(screen.getByRole("button", { name: "Check" }));
+    expect(screen.getByRole("status")).toHaveTextContent("Not yet");
+    // The board is frozen while the answer is on screen.
+    expect(screen.getByRole("button", { name: "अ" })).toBeDisabled();
+    await user.click(screen.getByRole("button", { name: "Continue" }));
+    // The same question again, with a clean board that can be answered.
+    expect(screen.getByText("Let's try this one again")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Check" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "अ" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "ā as in father" })).toBeEnabled();
+    await pair("अ", "a as in alone");
+    await pair("आ", "ā as in father");
+    expect(screen.getByRole("button", { name: "Check" })).toBeEnabled();
+    await user.click(screen.getByRole("button", { name: "Check" }));
+    expect(screen.getByText("Correct.")).toBeInTheDocument();
+    expect(submitted[1]).toEqual({ matches: [{ left_id: "l1", right_id: "r1" }, { left_id: "l2", right_id: "r2" }] });
+    await user.click(screen.getByRole("button", { name: "Continue" }));
+    await user.click(screen.getByRole("button", { name: "See your result" }));
+    expect(finished).toBe(true);
   });
 
   it("labels a review exercise and hides the pronunciation guide on listen tasks", () => {
