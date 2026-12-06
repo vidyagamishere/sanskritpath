@@ -67,57 +67,91 @@ export function WordBank({ tiles, value, onChange }: { tiles: string[]; value: s
   );
 }
 
+type MatchPair = { left_id: string; right_id: string };
+
+// Static class names so Tailwind keeps them. Each pair gets its own colour and number,
+// so a pair can be told apart by more than colour.
+const PAIR_STYLES = [
+  "border-leaf bg-leaf/15",
+  "border-saffron bg-saffron/15",
+  "border-gold bg-gold/20",
+  "border-rose bg-rose/15",
+  "border-pine bg-pine/15",
+  "border-ink bg-ink/10",
+];
+
 export function MatchBoard({
   left,
   right,
   onChange,
+  locked = false,
 }: {
   left: { id: string; text: string }[];
   right: { id: string; text: string }[];
-  onChange: (matches: { left_id: string; right_id: string }[]) => void;
+  onChange: (matches: MatchPair[]) => void;
+  /** Freeze the board once the answer has been checked. */
+  locked?: boolean;
 }) {
-  const [picked, setPicked] = useState<string | null>(null);
-  const [matches, setMatches] = useState<{ left_id: string; right_id: string }[]>([]);
-  const [note, setNote] = useState("");
-  const usedLeft = new Set(matches.map((item) => item.left_id));
-  const usedRight = new Set(matches.map((item) => item.right_id));
-  function chooseRight(rightId: string) {
-    if (!picked) return;
-    setMatches((current) => {
-      const next = [...current, { left_id: picked, right_id: rightId }];
-      onChange(next);
-      return next;
-    });
-    setPicked(null);
-    setNote("");
+  const [picked, setPicked] = useState<{ side: "left" | "right"; id: string } | null>(null);
+  const [matches, setMatches] = useState<MatchPair[]>([]);
+
+  function commit(next: MatchPair[]) {
+    setMatches(next);
+    onChange(next);
   }
+
+  function choose(side: "left" | "right", id: string) {
+    if (locked) return;
+    const used = matches.find((item) => (side === "left" ? item.left_id : item.right_id) === id);
+    if (used) {
+      // Tapping a paired tile takes the pair apart again.
+      setPicked(null);
+      commit(matches.filter((item) => item !== used));
+      return;
+    }
+    if (picked && picked.side !== side) {
+      const pair = side === "left" ? { left_id: id, right_id: picked.id } : { left_id: picked.id, right_id: id };
+      setPicked(null);
+      commit([...matches, pair]);
+      return;
+    }
+    setPicked(picked && picked.side === side && picked.id === id ? null : { side, id });
+  }
+
+  function tile(side: "left" | "right", item: { id: string; text: string }) {
+    const index = matches.findIndex((pair) => (side === "left" ? pair.left_id : pair.right_id) === item.id);
+    const paired = index >= 0;
+    const active = picked?.side === side && picked.id === item.id;
+    const style = paired ? `${PAIR_STYLES[index % PAIR_STYLES.length]}` : active ? "border-saffron bg-saffron text-cream ring-2 ring-saffron/40" : "border-pine/20 bg-white";
+    return (
+      <div key={item.id} className="relative mb-2">
+        <button
+          type="button"
+          aria-pressed={paired || active}
+          disabled={locked}
+          className={`${side === "left" ? "deva text-2xl" : ""} block w-full rounded-xl border-2 px-2 py-2 ${style}`}
+          onClick={() => choose(side, item.id)}
+        >
+          {item.text}
+        </button>
+        {paired && (
+          <span aria-hidden="true" className="pointer-events-none absolute right-1 top-1 grid h-5 w-5 place-items-center rounded-full bg-pine text-xs text-cream">
+            {index + 1}
+          </span>
+        )}
+      </div>
+    );
+  }
+
+  let note = "Tap a letter, then tap its sound. Tap a matched tile to undo it.";
+  if (picked) note = picked.side === "left" ? "Now tap the sound that goes with it." : "Now tap the letter that goes with it.";
+  else if (matches.length === left.length && left.length > 0) note = "All matched. Press Check.";
   return (
     <div>
-      <p aria-live="polite" className="min-h-6 text-sm">{note}</p>
+      <p aria-live="polite" className="mb-3 min-h-6 text-sm">{note}</p>
       <div className="grid grid-cols-2 gap-3">
-        <div>
-          {left.map((item) => (
-            <button key={item.id} type="button" disabled={usedLeft.has(item.id)} className="deva mb-2 block w-full rounded-xl bg-white text-2xl" onClick={() => setPicked(item.id)}>
-              {item.text}
-            </button>
-          ))}
-        </div>
-        <div>
-          {right.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              disabled={usedRight.has(item.id)}
-              className="mb-2 block w-full rounded-xl bg-white"
-              onClick={() => {
-                if (!picked) setNote("Choose a letter on the left first.");
-                else chooseRight(item.id);
-              }}
-            >
-              {item.text}
-            </button>
-          ))}
-        </div>
+        <div>{left.map((item) => tile("left", item))}</div>
+        <div>{right.map((item) => tile("right", item))}</div>
       </div>
     </div>
   );

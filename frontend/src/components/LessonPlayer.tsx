@@ -35,6 +35,8 @@ export function LessonPlayer({
   const [matches, setMatches] = useState<{ left_id: string; right_id: string }[]>([]);
   const [latin, setLatin] = useState(false);
   const [grade, setGrade] = useState<GradeResponse | null>(null);
+  // Bumped after every answer so a retry of the same question starts with a clean widget.
+  const [round, setRound] = useState(0);
   const [confirmQuit, setConfirmQuit] = useState(false);
   const [hearts, setHearts] = useState<number | null>(null);
   const retried = useRef(new Set<string>());
@@ -84,6 +86,7 @@ export function LessonPlayer({
     setSequence([]);
     setMatches([]);
     setGrade(null);
+    setRound((value) => value + 1);
   }
 
   return (
@@ -122,7 +125,14 @@ export function LessonPlayer({
         {exercise.payload.options && <ChoiceGrid options={exercise.payload.options} value={optionId} onChange={setOptionId} />}
         {exercise.payload.tiles && <WordBank tiles={exercise.payload.tiles} value={sequence} onChange={setSequence} />}
         {exercise.payload.left && exercise.payload.right && (
-          <MatchBoard left={exercise.payload.left} right={exercise.payload.right} onChange={setMatches} />
+          <MatchBoard
+            // A fresh board for every question, including a retry of the same one.
+            key={`${exercise.id}:${round}`}
+            left={exercise.payload.left}
+            right={exercise.payload.right}
+            onChange={setMatches}
+            locked={Boolean(grade)}
+          />
         )}
         {exercise.payload.blank_sentence_sa && <p lang="sa" className="deva text-3xl">{exercise.payload.blank_sentence_sa}</p>}
         {(exercise.type === "listen_type" || exercise.type === "translate_en_sa" || exercise.type === "translate_sa_en" || exercise.type === "fill_blank" || exercise.type === "table_drill") && exercise.payload.input !== "bank" && (
