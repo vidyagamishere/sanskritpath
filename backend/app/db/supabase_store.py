@@ -11,9 +11,22 @@ from app.db.memory import stable_id
 
 
 def build_supabase_store(settings: Settings) -> SupabaseStore:
-    from supabase import create_client
+    import httpx
+    from supabase import ClientOptions, create_client
 
-    client = create_client(settings.supabase_url, settings.supabase_service_role_key)
+    # supabase-py gives PostgREST/Storage an HTTP/2 httpx client by default.
+    # Sync endpoints run in FastAPI's threadpool, so several threads share that
+    # one HTTP/2 connection. When Supabase sends GOAWAY (ConnectionTerminated)
+    # or streams interleave, requests fail with httpx.RemoteProtocolError,
+    # httpx.LocalProtocolError, h2 KeyError or "deque mutated during iteration"
+    # and the API answers 500. HTTP/1.1 pooled connections are safe to share
+    # across threads.
+    http = httpx.Client(http2=False, follow_redirects=True, timeout=httpx.Timeout(120.0, connect=10.0))
+    client = create_client(
+        settings.supabase_url,
+        settings.supabase_service_role_key,
+        options=ClientOptions(httpx_client=http),
+    )
     return SupabaseStore(client, settings.supabase_url)
 
 

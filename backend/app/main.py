@@ -7,6 +7,7 @@ import time
 import uuid
 from datetime import UTC, datetime
 
+import httpx
 from fastapi import Depends, FastAPI, Header, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, RedirectResponse
@@ -41,6 +42,24 @@ class RateLimiter:
         return True
 
 
+
+def _is_upstream_transport_error(exc: BaseException) -> bool:
+    """True when exc, or an exception in its cause chain, is an httpx transport error.
+
+    One production 500 was an h2 KeyError raised while cleaning up after
+    httpcore.RemoteProtocolError (HTTP/2 ConnectionTerminated). Catching only
+    httpx.TransportError would miss that KeyError.
+    """
+    seen: set[int] = set()
+    cur: BaseException | None = exc
+    while cur is not None and id(cur) not in seen:
+        seen.add(id(cur))
+        if isinstance(cur, httpx.TransportError):
+            return True
+        cur = cur.__cause__ or cur.__context__
+    return False
+
+
 def create_app(settings: Settings | None = None, store=None) -> FastAPI:
     settings = settings or get_settings()
     app = FastAPI(title=settings.app_name, version="0.1.0")
@@ -49,6 +68,24 @@ def create_app(settings: Settings | None = None, store=None) -> FastAPI:
     app.state.limiter = RateLimiter()
     app.state.guest_limiter = RateLimiter(limit=120, window=60)
     app.state.audio_limiter = RateLimiter(limit=240, window=60)
+    # Registered before CORSMiddleware, so it sits inside it and the 503 it
+    # returns still carries Access-Control-Allow-Origin. Unhandled exceptions
+    # otherwise reach Starlette's ServerErrorMiddleware (outside CORS) and the
+    # browser reports a CORS error instead of the real failure.
+    @app.middleware("http")
+    async def upstream_errors(request: Request, call_next):
+        try:
+            return await call_next(request)
+        except Exception as exc:
+            if not _is_upstream_transport_error(exc):
+                raise
+            log.warning("upstream transport error on %s %s: %s", request.method, request.url.path, type(exc).__name__)
+            return JSONResponse(
+                status_code=503,
+                content={"detail": "The database is temporarily unavailable. Please try again.", "code": "upstream_unavailable"},
+                headers={"Retry-After": "1"},
+            )
+
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origin_list or ["http://localhost:5173"],
